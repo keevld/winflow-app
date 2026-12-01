@@ -47,8 +47,12 @@ export function buildWelcomeEmail({ to, name, agency, role, origin }: WelcomeInp
       : `<p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#1b1a18">Ya tienes acceso a Winflow con la cuenta de <strong>${esc(agency)}</strong>.</p>`
 
   const html = `<div style="background:#f4efe6;padding:24px 12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px">
-    <tr><td style="padding:32px 32px 28px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;border-collapse:collapse">
+    <tr><td style="background:#173a4c;padding:24px 32px;border-radius:16px 16px 0 0">
+      <img src="${esc(origin)}/brand/winflow-mark-light.png" width="44" alt="" style="vertical-align:middle;border:0">
+      <img src="${esc(origin)}/brand/winflow-word-light.png" width="104" alt="Winflow" style="vertical-align:middle;border:0;margin-left:10px">
+    </td></tr>
+    <tr><td style="background:#ffffff;padding:32px 32px 28px;border-radius:0 0 16px 16px">
       <p style="margin:0 0 6px;font-size:22px;font-weight:bold;color:#173a4c">Te damos la bienvenida a Winflow</p>
       <p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#1b1a18">${hello}</p>
       ${pilotLine}
