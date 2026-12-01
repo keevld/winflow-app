@@ -101,13 +101,17 @@ export default function RequestsClient({ requests, agencies }: { requests: Pilot
                 <span className="text-gray-600">Ya es agencia: <Link href="/admin/agencies" className="font-medium text-gray-900 underline">{linked}</Link></span>
               ) : confirm === r.id ? (
                 <>
-                  <span className="text-gray-700">Se crea la agencia «{r.agency_name}» en piloto y la cuenta de {r.email}. ¿Seguro?</span>
+                  <span className="text-gray-700">Se crea la agencia «{r.agency_name}» en piloto y la cuenta de {r.email}, y se le manda por correo la bienvenida con los primeros pasos. ¿Seguro?</span>
                   <button
                     disabled={busy}
                     className={btnCls}
                     onClick={() => run(
-                      () => call('/api/admin/agencies', 'POST', { company_name: r.agency_name, admin_email: r.email, admin_name: r.contact_name, website: r.website ? site(r.website) : undefined, request_id: r.id }).then(() => setConfirm(null)),
-                      `Agencia creada. Avísale a ${r.contact_name} que entre con su correo en winflowapp.com/login.`
+                      () => call('/api/admin/agencies', 'POST', { company_name: r.agency_name, admin_email: r.email, admin_name: r.contact_name, website: r.website ? site(r.website) : undefined, request_id: r.id }).then((res: { welcome?: string }) => {
+                        setConfirm(null)
+                        setMsg(res.welcome === 'sent'
+                          ? `Agencia creada y bienvenida enviada a ${r.email}.`
+                          : `Agencia creada, pero no pude mandar la bienvenida. Usa «Reenviar bienvenida» en Agencias, o avísale a ${r.contact_name} que entre en winflowapp.com/login.`)
+                      }),
                     )}
                   >Sí, crear</button>
                   <button disabled={busy} className={btnGhost} onClick={() => setConfirm(null)}>Cancelar</button>

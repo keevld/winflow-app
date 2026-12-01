@@ -18,6 +18,12 @@ const FIELDS: [string, string][] = [
   ['contact_name', 'Contacto'], ['contact_email', 'Correo de contacto'], ['contact_phone', 'Teléfono'], ['booking_url', 'Link de agenda'],
 ]
 
+// Texto del resultado del correo de bienvenida que devuelven las rutas de alta.
+const welcomeNote = (w?: string) =>
+  w === 'sent' ? 'Le mandé el correo de bienvenida con los primeros pasos.'
+  : w === 'failed' ? 'No pude mandar el correo de bienvenida: usa «Reenviar bienvenida» en sus usuarios.'
+  : 'No se envió bienvenida: avísale que entre en winflowapp.com/login.'
+
 type Filter = 'all' | AccountStage | 'demo'
 type AccountDraft = { is_demo: boolean; stage: AccountStage; plan: string; monthly_price: string; currency: 'MXN' | 'USD'; pilot_started_at: string; paying_since: string; churned_at: string; churn_reason: string; notes: string }
 
@@ -27,6 +33,8 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [adminName, setAdminName] = useState('')
+  const [sendWelcome, setSendWelcome] = useState(true)
+  const [welcomeUser, setWelcomeUser] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [msg, setMsg] = useState('')
@@ -44,9 +52,10 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
 
   const createAgency = (e: React.FormEvent) => {
     e.preventDefault()
-    run(() => call('/api/admin/agencies', 'POST', { company_name: name, admin_email: email, admin_name: adminName }), () => {
+    let welcome: string | undefined
+    run(async () => { const r = await call('/api/admin/agencies', 'POST', { company_name: name, admin_email: email, admin_name: adminName, send_welcome: sendWelcome }); welcome = r.welcome }, () => {
       setName(''); setEmail(''); setAdminName(''); setShowNew(false)
-      setMsg('Agencia creada, en piloto desde hoy. Dile a su administrador que entre con su correo en winflowapp.com/login.')
+      setMsg(`Agencia creada, en piloto desde hoy. ${welcomeNote(welcome)}`)
     })
   }
 
@@ -101,6 +110,10 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
             <input required type="email" className={inputCls} placeholder="Correo del administrador" value={email} onChange={e => setEmail(e.target.value)} />
             <input className={inputCls} placeholder="Nombre del administrador" value={adminName} onChange={e => setAdminName(e.target.value)} />
           </div>
+          <label className="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" checked={sendWelcome} onChange={e => setSendWelcome(e.target.checked)} />
+            Enviar correo de bienvenida con los primeros pasos (desmárcalo en cuentas de prueba)
+          </label>
           <button disabled={busy} className={btnCls}>Crear agencia</button>
         </form>
       )}
@@ -174,7 +187,10 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
                     {a.users.map(u => (
                       <li key={u.id} className="flex justify-between gap-2 text-gray-700">
                         <span className="truncate">{u.full_name || u.email || 'Sin nombre'} <span className="text-gray-400">· {u.role === 'admin' ? 'admin' : 'vendedor'}</span></span>
-                        <span className={`shrink-0 text-xs ${u.last_sign_in_at ? 'text-gray-400' : 'text-amber-600'}`}>{u.last_sign_in_at ? `entró ${ago(u.last_sign_in_at)}` : 'aún no entra'}</span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          <span className={`text-xs ${u.last_sign_in_at ? 'text-gray-400' : 'text-amber-600'}`}>{u.last_sign_in_at ? `entró ${ago(u.last_sign_in_at)}` : 'aún no entra'}</span>
+                          <button disabled={busy} className="text-xs text-gray-600 underline" onClick={() => run(() => call(`/api/admin/agencies/${a.id}/users/${u.id}/welcome`, 'POST'), () => setMsg(`Bienvenida reenviada a ${u.email}.`))}>Reenviar bienvenida</button>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -244,7 +260,8 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
                   <select className="border border-gray-300 rounded-lg px-2 text-sm bg-white" value={newUser.role} onChange={e => setNewUser(u => ({ ...u, role: e.target.value as 'seller' | 'admin' }))} aria-label="Rol">
                     <option value="seller">Vendedor</option><option value="admin">Admin</option>
                   </select>
-                  <button disabled={busy || !newUser.email} onClick={() => run(() => call(`/api/admin/agencies/${a.id}/users`, 'POST', newUser), () => setNewUser({ email: '', role: 'seller' }))} className={btnGhost}>Agregar usuario</button>
+                  <button disabled={busy || !newUser.email} onClick={() => { let welcome: string | undefined; run(async () => { const r = await call(`/api/admin/agencies/${a.id}/users`, 'POST', { ...newUser, send_welcome: welcomeUser }); welcome = r.welcome }, () => { setNewUser({ email: '', role: 'seller' }); setMsg(`Usuario agregado. ${welcomeNote(welcome)}`) }) }} className={btnGhost}>Agregar usuario</button>
+                  <label className="flex items-center gap-1.5 text-xs text-gray-600"><input type="checkbox" checked={welcomeUser} onChange={e => setWelcomeUser(e.target.checked)} />Enviar bienvenida</label>
                 </div>
               </div>
             )}

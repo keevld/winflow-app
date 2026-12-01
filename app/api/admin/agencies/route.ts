@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPlatformAdmin, attachUser } from '@/lib/platform-admin'
+import { appOrigin } from '@/lib/app-url'
+import { sendWelcomeEmail } from '@/lib/welcome-email'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -43,5 +45,9 @@ export async function POST(req: NextRequest) {
   if (requestId) {
     await service.from('pilot_requests').update({ status: 'accepted', client_id: client.id }).eq('id', requestId)
   }
-  return NextResponse.json({ ok: true, id: client.id })
+  // Correo de bienvenida con los siguientes pasos (de mejor esfuerzo; se puede desactivar con send_welcome: false).
+  const welcome = body.send_welcome === false
+    ? 'skipped'
+    : (await sendWelcomeEmail({ to: email, name: fullName, agency: company, role: 'admin', origin: appOrigin(req.nextUrl.origin) })) ? 'sent' : 'failed'
+  return NextResponse.json({ ok: true, id: client.id, welcome })
 }

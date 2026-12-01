@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
@@ -8,6 +8,15 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
+
+  // Desde el correo de bienvenida llegan con ?email= (ya escrito). Si el enlace mágico caducó o ya se usó, el callback
+  // los regresa con ?error=auth_callback_failed: se les explica y piden otro con un clic.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search)
+    const e = p.get('email')
+    if (e && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) setEmail(e)
+    if (p.get('error') === 'auth_callback_failed') setError('Ese enlace ya caducó o ya se usó. Pide uno nuevo con «Enviarme el enlace».')
+  }, [])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -47,7 +56,7 @@ export default function LoginPage() {
           <div className="rounded-2xl border border-white/80 bg-white p-7 text-center shadow-xl shadow-gray-900/10">
             <h1 className="text-xl font-semibold text-gray-900">Revisa tu correo</h1>
             <p className="mt-2 text-sm text-gray-500">
-              Te mandamos un enlace para entrar a <strong className="text-gray-700">{email}</strong>. Ábrelo en este mismo navegador.
+              Te mandamos un enlace para entrar a <strong className="text-gray-700">{email}</strong>. Ábrelo en este mismo navegador. Por seguridad el enlace caduca pasado un rato: si ya no funciona, pide otro desde aquí.
             </p>
           </div>
         ) : (
