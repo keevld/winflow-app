@@ -20,6 +20,9 @@ export default function ProposalPage() {
   const [previewKey, setPreviewKey] = useState(0)
   const [sending, setSending] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
+  const [retrying, setRetrying] = useState(false)
+  const [retryError, setRetryError] = useState('')
+  const retryingRef = useRef(false)
   const [sendError, setSendError] = useState('')
   const [savingText, setSavingText] = useState(false)
   const [textSaveMsg, setTextSaveMsg] = useState('')
@@ -133,6 +136,8 @@ export default function ProposalPage() {
     const t = setInterval(async () => {
       const { data } = await supabase.from('proposals').select('*').eq('id', id).single()
       if (!data) return
+      // Mientras se reinicia la generación, no pisar la pantalla de «escribiendo» con el estado viejo de la base.
+      if (retryingRef.current) return
       setProposal(data)
       setEmailHtml(data.email_html ?? '')
       setProposalText(data.proposal_text ?? '')
@@ -142,38 +147,52 @@ export default function ProposalPage() {
   }, [st, vs, id])
 
   async function handleRetry() {
-    if (!proposal) return
+    // Un solo reintento a la vez: el segundo clic no hace nada (el servidor también lo rechaza con 409).
+    if (!proposal || retryingRef.current) return
+    retryingRef.current = true
+    setRetrying(true)
+    setRetryError('')
+    if (timerRef.current) clearTimeout(timerRef.current)
     setTimedOut(false)
     setSendError('')
-    const response = await fetch('/api/proposals/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        proposal_id: proposal.id,
-        client_id: proposal.client_id,
-        prospect_name: proposal.prospect_name,
-        prospect_title: proposal.prospect_title,
-        prospect_company: proposal.prospect_company,
-        prospect_email: proposal.prospect_email,
-        prospect_website: proposal.prospect_website,
-        prospect_industry: proposal.prospect_industry,
-        prospect_company_size: proposal.prospect_company_size,
-        prospect_pain: proposal.prospect_pain,
-        product: proposal.product,
-      }),
-    })
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}))
-      setSendError(body.error ?? 'No se pudo reiniciar la generación')
-      return
-    }
+    // Feedback inmediato: la pantalla de «Winflow está escribiendo tu propuesta» aparece al hacer clic,
+    // no cuando responde el servidor (que puede tardar unos segundos).
     setProposal(p => p ? { ...p, status: 'generating', pdf_url: null } : p)
-    const supabase = createClient()
-    timerRef.current = setTimeout(async () => {
-      setTimedOut(true)
-      await supabase.from('proposals').update({ status: 'failed' }).eq('id', id).eq('status', 'generating').is('pdf_url', null)
-      setProposal(p => p && !p.pdf_url ? { ...p, status: 'failed' } : p)
-    }, TIMEOUT_MS)
+    try {
+      const response = await fetch('/api/proposals/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          proposal_id: proposal.id,
+          client_id: proposal.client_id,
+          prospect_name: proposal.prospect_name,
+          prospect_title: proposal.prospect_title,
+          prospect_company: proposal.prospect_company,
+          prospect_email: proposal.prospect_email,
+          prospect_website: proposal.prospect_website,
+          prospect_industry: proposal.prospect_industry,
+          prospect_company_size: proposal.prospect_company_size,
+          prospect_pain: proposal.prospect_pain,
+          product: proposal.product,
+        }),
+      })
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        throw new Error(body.error ?? 'No se pudo reiniciar la generación')
+      }
+      const supabase = createClient()
+      timerRef.current = setTimeout(async () => {
+        setTimedOut(true)
+        await supabase.from('proposals').update({ status: 'failed' }).eq('id', id).eq('status', 'generating').is('pdf_url', null)
+        setProposal(p => p && !p.pdf_url ? { ...p, status: 'failed' } : p)
+      }, TIMEOUT_MS)
+    } catch (err: unknown) {
+      setProposal(p => p ? { ...p, status: 'failed' } : p)
+      setRetryError(err instanceof Error ? err.message : 'No se pudo reiniciar la generación')
+    } finally {
+      retryingRef.current = false
+      setRetrying(false)
+    }
   }
 
   async function handleSaveText() {
@@ -296,7 +315,11 @@ export default function ProposalPage() {
         <div className="wf-alert wf-alert-error p-6 text-center">
           <p className="font-semibold">La generación tardó demasiado o falló</p>
           <p className="mt-1 mb-4 text-xs">Puedes reintentar: los datos del prospecto están guardados.</p>
-          <button onClick={handleRetry} className="wf-btn">Reintentar</button>
+          {retryError && <p className="mb-3 text-xs font-medium">{retryError}</p>}
+          <button onClick={handleRetry} disabled={retrying} aria-busy={retrying} className="wf-btn">
+            {retrying && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/80 border-t-transparent" />}
+            {retrying ? 'Reintentando…' : 'Reintentar'}
+          </button>
         </div>
       )}
 

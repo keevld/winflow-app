@@ -71,6 +71,19 @@ body {
 /* ── Componentes de la app ─────────────────────────────────────────
    Tarjetas, campos, botones y avisos con la marca. Las pantallas los usan
    en lugar de repetir las mismas clases largas en cada archivo. */
+@layer base {
+  /* Tailwind v4 deja los botones con cursor de flecha: lo clicable debe mostrar manita. */
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+}
+
 @layer components {
   .wf-card { @apply bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,42,55,0.04)]; }
   .wf-card-title { @apply font-display text-base font-semibold text-gray-900; }
