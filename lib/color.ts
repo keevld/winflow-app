@@ -41,3 +41,15 @@ export function inkColor(brand: string): string {
   }
   return c
 }
+
+/** Mezcla `a` con `b` (t = 0..1 de b). */
+export function mix(a: string, b: string, t: number): string {
+  const [ar, ag, ab] = rgb(a)
+  const [br, bg, bb] = rgb(b)
+  return toHex([ar + (br - ar) * t, ag + (bg - ag) * t, ab + (bb - ab) * t])
+}
+
+/** Segundo tono del degradado de marca: siempre más contrastado con el texto que va encima. */
+export function brandAlt(brand: string): string {
+  return onColor(brand) === '#ffffff' ? mix(brand, '#000000', 0.32) : mix(brand, '#ffffff', 0.4)
+}

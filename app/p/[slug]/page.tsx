@@ -4,6 +4,8 @@ import type { Metadata } from 'next'
 import ViewTracker from './ViewTracker'
 import CommercialDocument from './CommercialDocument'
 import IntroDocument from './IntroDocument'
+import DeckDocument from './DeckDocument'
+import { getTheme, resolveTheme, SURFACE_HEX, type MotionMode } from '@/lib/themes'
 import { luminance } from '@/lib/color'
 import { logoLuminance, logoBackground, logoNeedsLightVariant, logoOnDark } from '@/lib/logo'
 import { groupOptions, sanitizeContent, type PriceItem } from '@/lib/commercial'
@@ -27,7 +29,7 @@ export default async function PublicProposalPage({
 
   const { data: proposal } = await supabase
     .from('proposals')
-    .select('id, client_id, email_html, proposal_text, prospect_title, product, pdf_url, status, prospect_name, prospect_company, opened_at, proposal_type, pricing_mode, commercial, valid_until, accepted_at, accepted_by_name, accepted_option, created_at, sent_at')
+    .select('id, client_id, email_html, proposal_text, prospect_title, product, pdf_url, status, prospect_name, prospect_company, opened_at, proposal_type, pricing_mode, commercial, valid_until, accepted_at, accepted_by_name, accepted_option, created_at, sent_at, design_theme, design_motion, design_format')
     .eq('public_slug', slug)
     .single()
 
@@ -107,6 +109,45 @@ export default async function PublicProposalPage({
   }
 
   if (proposal.proposal_text?.trim()) {
+    const pdfHref = process.env.PDFSHIFT_API_KEY && !isPrint ? `/api/public/proposals/${slug}/pdf` : null
+    const contact = { name: agency?.contact_name ?? null, email: agency?.contact_email ?? null, phone: agency?.contact_phone ?? null }
+
+    // Formato por defecto: diapositivas. «Documento» queda como opción para quien prefiera la carta clásica.
+    if (proposal.design_format !== 'document') {
+      const theme = resolveTheme(proposal.design_theme, proposal.id)
+      const surface = getTheme(theme).coverSurface
+      const coverSurface = surface === 'brand' ? brandColor : SURFACE_HEX[surface]
+      const deckLogoLight = logo && logoNeedsLightVariant(luminance(coverSurface), logoLumValue, !!logoBgValue) ? await logoOnDark(logo) : null
+      const motion: MotionMode = proposal.design_motion === 'serious' ? 'serious' : 'dynamic'
+      return (
+        <>
+          <ViewTracker slug={slug} disabled={isPreview || isPrint} />
+          <DeckDocument
+            text={proposal.proposal_text}
+            color={brandColor}
+            logo={logo}
+            logoLum={logoLumValue}
+            logoLight={deckLogoLight}
+            logoBg={logoBgValue}
+            coverSurface={coverSurface}
+            theme={theme}
+            motion={motion}
+            isPrint={isPrint}
+            agencyName={agency?.company_name ?? ''}
+            prospectName={proposal.prospect_name ?? ''}
+            prospectTitle={proposal.prospect_title ?? ''}
+            prospectCompany={proposal.prospect_company ?? ''}
+            product={proposal.product ?? ''}
+            issuedAt={proposal.sent_at ?? proposal.created_at ?? null}
+            bookingUrl={bookingUrl}
+            contact={contact}
+            preview={isPreview}
+            pdfHref={pdfHref}
+          />
+        </>
+      )
+    }
+
     return (
       <>
         <ViewTracker slug={slug} disabled={isPreview || isPrint} />

@@ -19,7 +19,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   const sb = await createServiceClient()
   const { data: p } = await sb
     .from('proposals')
-    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name')
+    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name, design_theme, design_motion, design_format')
     .eq('public_slug', slug)
     .maybeSingle()
   const isIntro = p?.proposal_type !== 'commercial'
@@ -35,7 +35,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   ])
 
   const hash = createHash('sha1')
-    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, 'v6']))
+    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, 'v7']))
     .digest('hex')
     .slice(0, 16)
   const path = `commercial-pdf/${p.id}/${hash}.pdf`
@@ -47,14 +47,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     bytes = Buffer.from(await cached.arrayBuffer())
   } else {
     const origin = appOrigin(new URL(req.url).origin)
-    const res = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
+    // Diapositivas: una por página en formato 16:9 horizontal. Si PDFShift rechaza el tamaño a medida, se reintenta en Letter horizontal
+    // (las diapositivas se ajustan solas a la hoja). Documento: Letter vertical, como siempre.
+    const isDeck = isIntro && p.design_format !== 'document'
+    const convert = (opts: Record<string, unknown>) => fetch('https://api.pdfshift.io/v3/convert/pdf', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Basic ${Buffer.from(`api:${apiKey}`).toString('base64')}`,
       },
-      body: JSON.stringify({ source: `${origin}/p/${slug}?print=1`, landscape: false, use_print: true, format: 'Letter', delay: 1500 }),
+      body: JSON.stringify({ source: `${origin}/p/${slug}?print=1`, use_print: true, delay: 1500, ...opts }),
     })
+    let res = await convert(isDeck ? { format: '338mmx190mm', margin: 0 } : { landscape: false, format: 'Letter' })
+    if (!res.ok && isDeck) res = await convert({ landscape: true, format: 'Letter', margin: 0 })
     if (!res.ok) return NextResponse.json({ error: 'No se pudo generar el PDF' }, { status: 502 })
     bytes = Buffer.from(await res.arrayBuffer())
     await sb.storage.from('proposals').upload(path, bytes, { contentType: 'application/pdf', upsert: true })

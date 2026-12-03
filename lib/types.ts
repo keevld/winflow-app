@@ -37,6 +37,9 @@ export interface Proposal {
   pdf_url: string | null
   status: ProposalStatus
   public_slug: string | null
+  design_theme?: string | null
+  design_motion?: 'serious' | 'dynamic'
+  design_format?: 'deck' | 'document'
   opened_at: string | null
   view_count: number
   last_viewed_at: string | null

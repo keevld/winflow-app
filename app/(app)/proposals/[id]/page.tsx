@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import type { Proposal } from '@/lib/types'
 import { getEngagementStatus, ENGAGEMENT_TONE_CLASS } from '@/lib/engagement'
 import FollowupsCard from './FollowupsCard'
+import { THEMES, type ThemeId } from '@/lib/themes'
 import { BrowserFrame, IconAlert, IconCheck, IconSend, IconShield, Loading, PageHeader, Segmented, Steps } from '../../ui'
 
 const TIMEOUT_MS = 150_000
@@ -36,6 +37,32 @@ export default function ProposalPage() {
   const [verifyStuck, setVerifyStuck] = useState(false)
   const [verifyRun, setVerifyRun] = useState(0)
   const [emailMode, setEmailMode] = useState<'preview' | 'edit'>('preview')
+  const [designSaving, setDesignSaving] = useState(false)
+  const [designError, setDesignError] = useState('')
+
+  // Cambia formato / tema / movimiento de lo que verá el cliente y refresca la vista previa.
+  async function saveDesign(patch: { theme?: ThemeId | null; motion?: 'serious' | 'dynamic'; format?: 'deck' | 'document' }) {
+    setProposal(p => p ? {
+      ...p,
+      ...('theme' in patch ? { design_theme: patch.theme ?? null } : {}),
+      ...(patch.motion ? { design_motion: patch.motion } : {}),
+      ...(patch.format ? { design_format: patch.format } : {}),
+    } : p)
+    setDesignSaving(true)
+    setDesignError('')
+    try {
+      const res = await fetch(`/api/proposals/${id}/design`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) })
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}))
+        setDesignError(j.error || 'No se pudo guardar el diseño')
+      }
+      setPreviewKey(k => k + 1)
+    } catch {
+      setDesignError('No se pudo guardar el diseño')
+    } finally {
+      setDesignSaving(false)
+    }
+  }
 
   useEffect(() => {
     const supabase = createClient()
@@ -484,6 +511,57 @@ export default function ProposalPage() {
                 />
               )}
             </div>
+
+            {/* Diseño: formato, tema y movimiento de lo que verá el cliente */}
+            {proposal.public_slug && !isSent && proposal.proposal_type === 'intro' && (
+              <div className="wf-card">
+                <div>
+                  <h2 className="wf-card-title">Diseño</h2>
+                  <p className="wf-hint mt-0.5">Elige cómo se verá para tu cliente. Cada cambio se refleja en la vista previa de abajo.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <div>
+                    <p className="mb-1 text-xs text-gray-500">Formato</p>
+                    <Segmented value={proposal.design_format === 'document' ? 'document' : 'deck'} onChange={v => saveDesign({ format: v })} options={[['deck', 'Diapositivas'], ['document', 'Documento']]} />
+                  </div>
+                  {proposal.design_format !== 'document' && (
+                    <div>
+                      <p className="mb-1 text-xs text-gray-500">Movimiento en la web <span className="text-gray-400">(el PDF siempre es estático)</span></p>
+                      <Segmented value={proposal.design_motion === 'serious' ? 'serious' : 'dynamic'} onChange={v => saveDesign({ motion: v })} options={[['dynamic', 'Dinámico'], ['serious', 'Serio']]} />
+                    </div>
+                  )}
+                </div>
+                {proposal.design_format !== 'document' && (
+                  <div>
+                    <p className="mb-1.5 text-xs text-gray-500">Estilo</p>
+                    <div className="flex flex-wrap gap-2">
+                      {([[null, 'Automático'], ...THEMES.map(t => [t.id, t.label] as [ThemeId, string])] as [ThemeId | null, string][]).map(([tid, label]) => {
+                        const selected = (proposal.design_theme ?? null) === tid
+                        return (
+                          <button
+                            key={tid ?? 'auto'}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => saveDesign({ theme: tid })}
+                            className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${selected ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-500'}`}
+                          >
+                            {label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <p className="wf-hint mt-2">
+                      {(() => {
+                        const sel = THEMES.find(t => t.id === proposal.design_theme)
+                        return sel ? sel.blurb : 'Automático: Winflow elige un estilo distinto para cada propuesta. Cámbialo si prefieres otro.'
+                      })()}
+                    </p>
+                  </div>
+                )}
+                {designSaving && <p className="wf-hint">Guardando…</p>}
+                {designError && <p className="text-sm text-red-600">{designError}</p>}
+              </div>
+            )}
 
             {/* Así la verá tu cliente (y como saldrá en el PDF) */}
             {proposal.public_slug && (
