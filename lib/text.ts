@@ -46,3 +46,10 @@ export function injectViewLink(html: string, url: string, color: string): string
   if (body !== -1) return html.slice(0, body) + block + html.slice(body)
   return html + block
 }
+
+// Gmail y otros clientes no muestran imágenes incrustadas en base64, y además inflan el correo (lo que empeora el spam).
+// Se cambia el primer logo incrustado por una dirección pública.
+export function hostEmailLogo(html: string, logoUrl: string): string {
+  const safe = logoUrl.replace(/"/g, '%22')
+  return html.replace(/src="data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+"/i, `src="${safe}"`)
+}

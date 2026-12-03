@@ -28,7 +28,7 @@ function splitMetric(rawValue: string, rawLabel: string): { value: string; label
 export function parseIntroText(raw: string, bookingUrl: string | null): IntroParsed {
   const [bodyRaw, metricsRaw] = (raw ?? '').split('---METRICAS---')
 
-  const metrics = (metricsRaw ?? '')
+  const allMetrics = (metricsRaw ?? '')
     .split('\n')
     .filter(l => l.includes('|'))
     .slice(0, 3)
@@ -36,7 +36,9 @@ export function parseIntroText(raw: string, bookingUrl: string | null): IntroPar
       const [v, ...rest] = l.split('|')
       return splitMetric(v.trim(), humanize(rest.join('|').trim()))
     })
-    .filter(m => m.value && m.label && m.value !== '—')
+    .filter(m => m.value && m.label && m.value !== '—' && /\d/.test(m.value))
+  // Una tarjeta sin cifra («Minutos») no se entiende: con menos de 2 cifras reales se omite la sección.
+  const metrics = allMetrics.length >= 2 ? allMetrics : []
 
   const esc = (u: string) => u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const urlPart = bookingUrl ? `(?:${esc(bookingUrl)}|https?:\\/\\/(?:calendly\\.com|cal\\.com)\\S*)` : 'https?:\\/\\/(?:calendly\\.com|cal\\.com)\\S*'

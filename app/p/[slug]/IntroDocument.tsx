@@ -11,6 +11,7 @@ export interface IntroDocumentProps {
   logo: string | null
   logoLum: number | null
   logoBg?: string | null
+  logoLight?: string | null
   agencyName: string
   prospectName: string
   prospectTitle: string
@@ -47,6 +48,9 @@ export default function IntroDocument(p: IntroDocumentProps) {
   }
   // Logo con fondo sólido propio: se muestra como insignia, sin placa extra.
   if (p.logoBg) logoClass = 'pd-logo-badge'
+  // Logo oscuro sobre marca oscura: su versión en blanco va directo sobre la portada, integrado, sin placa.
+  const logoSrc = p.logoLight ?? p.logo
+  if (p.logoLight) logoClass = 'pd-logo-direct'
 
   const cta = p.bookingUrl && (
     <a href={p.bookingUrl} target="_blank" rel="noopener noreferrer" className="pd-btn pd-btn-primary">Agendar una llamada</a>
@@ -59,12 +63,12 @@ export default function IntroDocument(p: IntroDocumentProps) {
       <header className="pd-cover">
         <div className="pd-brandmark">
           {p.logo && p.logoLum !== null && p.logoLum !== undefined
-            ? <span className={logoClass}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.logo} alt={p.agencyName} /></span>
+            ? <span className={logoClass}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={logoSrc ?? undefined} alt={p.agencyName} /></span>
             : p.agencyName && <span className="pd-brandname">{p.agencyName}</span>}
         </div>
 
         <div className="pd-cover-body">
-          <h1>Una propuesta para {forWhom}</h1>
+          <h1>{forWhom}</h1>
           {p.product && <p className="pd-cover-for">{p.product}</p>}
         </div>
 

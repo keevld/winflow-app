@@ -53,3 +53,37 @@ export async function logoBackground(dataUri: string): Promise<string | null> {
     return null
   }
 }
+
+// ¿El logo es oscuro y la marca también? Entonces se pierde y hace falta su versión en blanco.
+export function logoNeedsLightVariant(brandLum: number, logoLum: number | null, hasOwnBackground: boolean): boolean {
+  if (logoLum === null || hasOwnBackground) return false
+  const ratio = (Math.max(brandLum, logoLum) + 0.05) / (Math.min(brandLum, logoLum) + 0.05)
+  return ratio < 3 && logoLum <= 0.5 && brandLum <= 0.5
+}
+
+// Versión del logo para fondos oscuros: los píxeles oscuros y casi grises (el texto del logo) pasan a blanco.
+// Se conservan la transparencia y los colores vivos (por ejemplo, el punto naranja de Winflow).
+export async function logoOnDark(dataUri: string): Promise<string | null> {
+  try {
+    const m = /^data:image\/(?:png|jpeg|webp);base64,(.+)$/.exec(dataUri)
+    if (!m) return null
+    const { default: sharp } = await import('sharp')
+    const { data, info } = await sharp(Buffer.from(m[1], 'base64'))
+      .resize({ width: 600, withoutEnlargement: true })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const out = Buffer.from(data)
+    for (let i = 0; i < info.width * info.height; i++) {
+      const r = out[i * 4], g = out[i * 4 + 1], b = out[i * 4 + 2]
+      const max = Math.max(r, g, b)
+      const sat = max === 0 ? 0 : (max - Math.min(r, g, b)) / max
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+      if (sat < 0.35 && lum < 0.55) { out[i * 4] = 255; out[i * 4 + 1] = 255; out[i * 4 + 2] = 255 }
+    }
+    const png = await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
+    return `data:image/png;base64,${png.toString('base64')}`
+  } catch {
+    return null
+  }
+}

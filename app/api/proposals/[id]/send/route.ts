@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sanitizeEmailHtml, injectViewLink } from '@/lib/text'
+import { sanitizeEmailHtml, injectViewLink, hostEmailLogo } from '@/lib/text'
+import { logoLuminance, logoBackground, logoNeedsLightVariant } from '@/lib/logo'
+import { luminance } from '@/lib/color'
 import { sanitizeContent } from '@/lib/commercial'
 import { onColor } from '@/lib/color'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
@@ -130,7 +132,7 @@ export async function POST(
 
   const [{ data: agency }, { data: brand }] = await Promise.all([
     service.from('clients').select('company_name').eq('id', profile.client_id).maybeSingle(),
-    service.from('brand_voice').select('primary_color').eq('client_id', profile.client_id).maybeSingle(),
+    service.from('brand_voice').select('primary_color, logo_base64').eq('client_id', profile.client_id).maybeSingle(),
   ])
 
   const isCommercial = full.proposal_type === 'commercial'
@@ -211,6 +213,12 @@ ${when ? `<p style="margin:0 0 6px;font-size:14px;color:#6a645c">Vigente hasta e
     html = viewUrl
       ? injectViewLink(full.email_html ?? '', viewUrl, brand?.primary_color ?? '')
       : (full.email_html ?? '')
+    if (full.public_slug && brand?.logo_base64) {
+      const lum = await logoLuminance(brand.logo_base64)
+      const bg = await logoBackground(brand.logo_base64)
+      const light = logoNeedsLightVariant(luminance(color), lum, !!bg)
+      html = hostEmailLogo(html, `${appOrigin(new URL(req.url).origin)}/api/public/proposals/${full.public_slug}/logo${light ? '?v=light' : ''}`)
+    }
     subject = full.email_subject || `Propuesta para ${full.prospect_company ?? 'tu empresa'}`
   }
 

@@ -29,6 +29,7 @@ export interface CommercialDocumentProps {
   pdfHref?: string | null
   logoLum?: number | null
   logoBg?: string | null
+  logoLight?: string | null
   acceptedOption?: string | null
 }
 
@@ -136,6 +137,9 @@ export default function CommercialDocument(p: CommercialDocumentProps) {
   }
   // Logo con fondo sólido propio: se muestra como insignia, sin placa extra.
   if (p.logoBg) logoClass = 'pd-logo-badge'
+  // Logo oscuro sobre marca oscura: versión en blanco directa, sin placa.
+  const logoSrc = p.logoLight ?? p.logo
+  if (p.logoLight) logoClass = 'pd-logo-direct'
   // El flujo de elegir y continuar se ve siempre (también en la vista previa); solo se envía si canAccept.
   const selectable = !p.acceptedAt && !p.expired
   const planOptions = options.map(o => ({ key: o.key, label: o.label, total: itemsTotalsText(o.items) }))
@@ -151,7 +155,7 @@ export default function CommercialDocument(p: CommercialDocumentProps) {
       <header className="pd-cover">
         <div className="pd-brandmark">
           {p.logo && p.logoLum !== null && p.logoLum !== undefined
-            ? <span className={logoClass}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.logo} alt={p.agencyName} /></span>
+            ? <span className={logoClass}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={logoSrc ?? undefined} alt={p.agencyName} /></span>
             : p.agencyName && <span className="pd-brandname">{p.agencyName}</span>}
         </div>
 
