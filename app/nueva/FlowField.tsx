@@ -11,8 +11,7 @@ const STOPS = {
   light: ['#173a4c', '#5fa3a0', '#8fc0ac', '#e8706f'],
 }
 const OFFS = [0, 0.42, 0.72, 1]
-const S = 34 // muestras por tramo
-const M = S * 2 + 1 // puntos por línea
+const M = 73 // puntos por línea
 const TAU = Math.PI * 2
 
 // ── Cursor compartido por todas las instancias ──
@@ -104,40 +103,31 @@ export default function FlowField({
 
     const dy = Array.from({ length: count }, () => new Float32Array(M))
     const vy = Array.from({ length: count }, () => new Float32Array(M))
+    const acc = new Float32Array(M)
     const X = new Float32Array(M)
     const Y = new Float32Array(M)
 
     const top = band[0] * 460
     const span = (band[1] - band[0]) * 460
 
-    // Forma base de la línea i en el instante t (mismo trazo que el isotipo), en coordenadas de 1440 × 460.
+    // Forma base: todas las líneas siguen la misma onda, lenta y larga, con un pequeño desfase entre una y otra.
+    // Así fluyen juntas, en paralelo y sin cruzarse (el desfase es menor que la separación entre líneas).
     const base = (i: number, t: number) => {
       const k = count > 1 ? i / (count - 1) : 0
       const y = top + k * span
-      const dur = (20 + (i % 7) * 2.3) / speed
-      const p = seed + (i % 3) * 0.7 + (TAU * (t + i * 1.7)) / dur
-      const ph = i * 0.3
-      const s = (n: number, a: number) => amp * flat * a * Math.sin(p + ph + n)
-      const y0 = y + s(0, 0.25)
-      const c1 = y - 170 * flat + k * 90 * flat + s(1, 1)
-      const c2 = y + 150 * flat - k * 110 * flat + s(2.1, 1)
-      const y3 = y - 6 * flat + k * 26 * flat + s(3.3, 0.45)
-      const c4 = y - 170 * flat + k * 120 * flat + s(4.4, 1)
-      const y5 = y - 60 * flat + k * 30 * flat + s(5.5, 0.5)
-      const c1b = 2 * y3 - c2
-      const sx = w / 1440
+      const tt = t * speed
+      const ph = i * 0.008
+      const A = amp * flat * 1.6 * (0.7 + 0.5 * k)
       const sy = (h / 460) * Math.min(1, 0.45 + (w / 1440) * 0.75)
-      for (let j = 0; j <= S; j++) {
-        const u = j / S
-        const v = 1 - u
-        X[j] = (v * v * v * -80 + 3 * v * v * u * 230 + 3 * v * u * u * 470 + u * u * u * 760) * sx
-        Y[j] = (v * v * v * y0 + 3 * v * v * u * c1 + 3 * v * u * u * c2 + u * u * u * y3) * sy
-      }
-      for (let j = 1; j <= S; j++) {
-        const u = j / S
-        const v = 1 - u
-        X[S + j] = (v * v * v * 760 + 3 * v * v * u * 1520 - 3 * v * v * u * 470 + 3 * v * u * u * 1190 + u * u * u * 1540) * sx
-        Y[S + j] = (v * v * v * y3 + 3 * v * v * u * c1b + 3 * v * u * u * c4 + u * u * u * y5) * sy
+      for (let j = 0; j < M; j++) {
+        const u = j / (M - 1)
+        const v = u + ph
+        const W =
+          0.55 * Math.sin(TAU * 0.8 * v + 0.28 * tt + seed) +
+          0.32 * Math.sin(TAU * 1.5 * v - 0.19 * tt + 1.3 + seed * 0.7) +
+          0.13 * Math.sin(TAU * 2.4 * v + 0.12 * tt + 2.1 + seed * 1.3)
+        X[j] = (-0.04 + 1.08 * u) * w
+        Y[j] = (y + A * W) * sy
       }
     }
 
@@ -145,7 +135,7 @@ export default function FlowField({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
       const stops = STOPS[toneRef.current]
-      const sh = Math.sin((TAU * t) / (26 / speed)) * w * 0.18
+      const sh = Math.sin((TAU * t) / (70 / speed)) * w * 0.14
       const g = ctx.createLinearGradient(sh, 0, w + sh, 0)
       stops.forEach((c, n) => g.addColorStop(OFFS[n], c))
       ctx.strokeStyle = g
@@ -178,13 +168,14 @@ export default function FlowField({
       const R = radius
       const maxD = Math.max(14, h * 0.17)
       const act = 0.35 + 0.65 * ptr.act
-      const rep = 0.55 * strength * act
+      const rep = 0.8 * strength * act
       const drag = 0.009 * strength
       const pvy = Math.max(-40, Math.min(40, ptr.vy))
       for (let i = 0; i < count; i++) {
         base(i, t)
         const d = dy[i]
         const v = vy[i]
+        // Primero las aceleraciones con el estado anterior; después se actualiza todo (así la onda es estable).
         for (let j = 0; j < M; j++) {
           let f = 0
           if (near) {
@@ -201,8 +192,10 @@ export default function FlowField({
           }
           const a = j > 0 ? d[j - 1] : d[j]
           const b = j < M - 1 ? d[j + 1] : d[j]
-          const acc = -0.011 * d[j] + 0.24 * (a + b - 2 * d[j]) - 0.05 * v[j] + f
-          v[j] += acc * k
+          acc[j] = -0.011 * d[j] + 0.15 * (a + b - 2 * d[j]) - 0.07 * v[j] + f
+        }
+        for (let j = 0; j < M; j++) {
+          v[j] += acc[j] * k
           let nd = d[j] + v[j] * k
           if (nd > maxD) {
             nd = maxD
@@ -270,7 +263,7 @@ export default function FlowField({
     }
     // Un golpe de viento: lo dispara la entrada cuando el logo pasa por la cámara.
     const onGust = () => {
-      const sc = Math.max(10, h * 0.045)
+      const sc = Math.max(8, h * 0.03)
       for (let i = 0; i < count; i++)
         for (let j = 0; j < M; j++) {
           const u = j / (M - 1)

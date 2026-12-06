@@ -22,7 +22,7 @@ function Edge({ className = '', fill = 'var(--paper)', flip = false }: { classNa
 
 
 // Texto que entra palabra por palabra (la animación la maneja el CSS con --i).
-function Words({ text, from = 0, cls = 'wd' }: { text: string; from?: number; cls?: string }) {
+function Words({ text, from = 0, cls = 'wz' }: { text: string; from?: number; cls?: string }) {
   return (
     <>
       {text.split(' ').map((w, i) => (
@@ -65,7 +65,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
               </h1>
               <p className="lp-lead">
                 <Words
-                  cls="wd wd-p"
+                  cls="wz wz-p"
                   text="Winflow aprende cómo habla tu agencia y convierte lo que te contó el prospecto en una propuesta hecha para él, con tu marca y precios claros. Después le da seguimiento por ti."
                 />
               </p>
@@ -260,7 +260,6 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
               </p>
             </div>
             <Reel />
-            <p className="sty-note">Ejemplos con agencias y clientes ficticios. En la web se presentan en pantalla completa; el PDF sale estático.</p>
           </div>
         </section>
 
