@@ -113,13 +113,13 @@ html:is([data-intro='launch'], [data-intro='reveal']) .in-bar { animation: in-ba
 .lp2 .lp-hero2 .lp-cta { justify-content: center; }
 .h1-wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 14px; overflow: visible; }
 .h1-wave path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.wd { display: inline-block; }
+.wz { display: inline-block; }
 
 /* Antes de la entrada, todo escondido; al revelar, cada palabra sube y se enfoca */
-html:is([data-intro='play'], [data-intro='launch']) .wd, html:is([data-intro='play'], [data-intro='launch']) .rv-fade { opacity: 0; }
+html:is([data-intro='play'], [data-intro='launch']) .wz, html:is([data-intro='play'], [data-intro='launch']) .rv-fade { opacity: 0; }
 html[data-intro='play'] .lp2 .lp-hero2 .lp-hero-ribbons { opacity: 0; }
-html:is([data-intro='reveal'], [data-intro='done']) .wd { animation: rv-word 1s var(--ease) calc(0.05s + var(--i) * 0.075s) both; }
-html:is([data-intro='reveal'], [data-intro='done']) .wd-p { animation: rv-soft 0.7s ease calc(1.35s + var(--i) * 0.036s) both; }
+html:is([data-intro='reveal'], [data-intro='done']) .wz { animation: rv-word 1s var(--ease) calc(0.05s + var(--i) * 0.075s) both; }
+html:is([data-intro='reveal'], [data-intro='done']) .wz-p { animation: rv-soft 0.7s ease calc(1.35s + var(--i) * 0.036s) both; }
 html:is([data-intro='reveal'], [data-intro='done']) .rv-fade { animation: rv-up 0.9s var(--ease) 2.85s both; }
 html:is([data-intro='reveal'], [data-intro='done']) .rv-fade + .rv-fade { animation-delay: 3.05s; }
 html:is([data-intro='reveal'], [data-intro='done']) .h1-wave path { animation: h1-draw 1.4s var(--ease) 1.25s forwards; }
@@ -248,7 +248,7 @@ html:is([data-intro='skip']) .h1-wave path, html:not([data-intro]) .h1-wave path
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none !important; }
   html { overflow: auto !important; }
-  .wd, .rv-fade, .lp2 .lp-hero2 .lp-hero-ribbons, .ff, .lp-hero-ribbons { animation: none !important; opacity: 1; }
+  .wz, .rv-fade, .lp2 .lp-hero2 .lp-hero-ribbons, .ff, .lp-hero-ribbons { animation: none !important; opacity: 1; }
   .lp2 .lp-hero2 .lp-hero-ribbons { opacity: 0.62; }
   .nv2 { transition: none; opacity: 1 !important; transform: none !important; }
   .h1-wave path { animation: none !important; stroke-dashoffset: 0; }
