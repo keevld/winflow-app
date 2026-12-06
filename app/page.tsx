@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
-import Landing from './_landing/Landing'
+import Nueva from './nueva/Nueva'
 import { outfit } from './_landing/font'
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default async function Home() {
 
   return (
     <div className={outfit.variable}>
-      <Landing loggedIn={!!user} />
+      <Nueva loggedIn={!!user} />
     </div>
   )
 }

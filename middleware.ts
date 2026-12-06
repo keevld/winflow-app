@@ -35,7 +35,7 @@ export async function middleware(request: NextRequest) {
   const isPublic =
     pathname === '/' ||
     pathname === '/privacidad' ||
-    pathname === '/nueva' || // vista previa privada de la nueva landing (sin indexar)
+    pathname === '/nueva' || // redirige a «/» (antes era la vista previa)
     pathname.startsWith('/login') ||
     pathname.startsWith('/auth/callback') ||
     pathname.startsWith('/p/') ||

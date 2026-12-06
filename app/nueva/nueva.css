@@ -10,10 +10,9 @@
 
 /* ── Barra ── */
 .nv2 { position: fixed; inset: 0 0 auto 0; z-index: 30; transition: background 0.3s, backdrop-filter 0.3s, opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.nv2[data-tone='light'] { background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(12px); }
-.nv2-in { position: relative; z-index: 1; max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-/* La onda corre por el borde inferior, debajo del texto: nunca lo cruza */
-.nv2-waves { left: 0; right: 0; bottom: 0; top: auto; height: 30px; width: 100%; opacity: 0.9; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%); pointer-events: none; }
+.nv2 { border-bottom: 1px solid transparent; }
+.nv2[data-tone='light'] { background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(12px); border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent); }
+.nv2-in { position: relative; z-index: 1; max-width: var(--wrap); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .lp .nv2-mark { height: 32px; width: auto; }
 .lp .nv2-word { height: 17px; width: auto; }
 .nv2-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
@@ -246,7 +245,7 @@ html:is([data-intro='skip']) .h1-wave .w3, html:not([data-intro]) .h1-wave .w3 {
   .rl-toggle { flex-basis: auto; margin: 8px 0 0; }
 }
 @media (max-width: 860px) {
-  .nv2-in { padding: 8px 16px 16px; }
+  .nv2-in { padding: 10px 16px; }
   .in-pop, .in-mark { width: min(78vw, 420px); }
   .lp2 .lp-hero2 .lp-hero-in { padding: 96px 20px 130px; }
   .pb { padding: 72px 20px 80px; }

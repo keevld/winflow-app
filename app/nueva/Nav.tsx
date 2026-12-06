@@ -2,9 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from 'react'
-import FlowField from './FlowField'
 
-// Barra fija: transparente sobre el azul del arranque; marfil en las secciones claras. Una onda corre por su borde inferior.
+// Barra fija: transparente sobre el azul del arranque; marfil en las secciones claras.
 export default function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
   const [tone, setTone] = useState<'dark' | 'light'>('dark')
 
@@ -48,7 +47,6 @@ export default function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
           <a className="lp-btn lp-btn-primary lp-btn-small nv2-cta" href="#solicitar">Solicitar piloto</a>
         </nav>
       </div>
-      <FlowField className="nv2-waves" count={5} tone={tone} amp={46} flat={1} seed={2.6} speed={1.1} band={[0.3, 0.7]} radius={90} strength={0.35} />
     </header>
   )
 }
