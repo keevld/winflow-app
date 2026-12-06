@@ -192,9 +192,9 @@ function Scene({ step }: { step: string }) {
           <In d={1100} className="wd-event"><i className="wd-eye" /><div><b>Mariana abrió la propuesta</b><span>Hace 5 min · 2 aperturas</span></div></In>
           <In d={1900} className="wd-l-row"><p className="wd-l">Seguimientos automáticos</p><span className="wd-badge">Ritmo ajustado al sector</span></In>
           <ul className="wd-tl">
-            <In d={2100} as="li" className="done"><b>Día 3</b><span>Enviado · «¿Pudiste revisar la propuesta?»</span></In>
-            <In d={2500} as="li" className="next"><b>Día 7</b><span>Programado · sale solo</span></In>
-            <In d={2900} as="li"><b>Día 14</b><span>Último recordatorio</span></In>
+            <In d={2100} as="li" className="done"><b>Día 3</b><span>Enviado · Pregunta si pudo revisar la propuesta</span></In>
+            <In d={2500} as="li" className="next"><b>Día 7</b><span>Programado · Sale solo</span></In>
+            <In d={2900} as="li"><b>Día 14</b><span>Programado · Último recordatorio</span></In>
           </ul>
           <In d={3700} className="wd-toast wd-toast-win"><i className="wd-ok" />Mariana aceptó la propuesta.</In>
         </div>

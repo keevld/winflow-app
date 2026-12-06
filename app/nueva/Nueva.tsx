@@ -1,218 +1,369 @@
-/* eslint-disable @next/next/no-img-element */
-import PilotCounter from './PilotCounter'
-import Run, { type RunStep } from './Run'
+import { Fragment, type CSSProperties } from 'react'
+import PilotForm from '../_landing/PilotForm'
+import ProcessDemo from '../_landing/ProcessDemo'
+import { SiteFooter } from '../_landing/Landing'
+import FlowField from './FlowField'
+import Intro from './Intro'
+import { INTRO_SCRIPT } from './introScript'
+import Nav from './Nav'
+import PbFlow from './PbFlow'
+import Reel from './Reel'
+import '../_landing/landing.css'
 import './nueva.css'
 
-// Hojas del recorrido del producto. Son ejemplos con datos ficticios (agencia y prospecto de muestra), marcados como tales.
-
-function NotesSheet() {
+// Borde ondulado entre secciones: la forma de las líneas del logo en vez de un corte recto.
+function Edge({ className = '', fill = 'var(--paper)', flip = false }: { className?: string; fill?: string; flip?: boolean }) {
   return (
-    <div className="sheet sheet--typed" style={{ '--r': '-0.8deg' } as React.CSSProperties}>
-      <p className="sheet-head">Notas de la llamada</p>
-      <table className="typed">
-        <tbody>
-          <tr><th scope="row">Prospecto</th><td>Mariana, Casa Olmo</td></tr>
-          <tr><th scope="row">Lo que dijo</th><td>Publican sin calendario. Quieren más reservas en la segunda sucursal.</td></tr>
-          <tr><th scope="row">Presupuesto</th><td>Alrededor de $10,000 al mes</td></tr>
-          <tr><th scope="row">Decide</th><td>En dos semanas</td></tr>
-        </tbody>
-      </table>
-      <p className="sheet-foot">Ejemplo con datos ficticios</p>
-    </div>
+    <svg className={`edge ${className}`} viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false" style={flip ? { transform: 'scaleY(-1)' } : undefined}>
+      <path d="M0 96 V52 C 210 8 420 104 700 56 S 1220 6 1440 58 V96 Z" fill={fill} />
+    </svg>
   )
 }
 
-function SlideSheet() {
+
+// Texto que entra palabra por palabra (la animación la maneja el CSS con --i).
+function Words({ text, from = 0, cls = 'wd' }: { text: string; from?: number; cls?: string }) {
   return (
-    <div className="sheet sheet--photo" style={{ '--r': '1.2deg' } as React.CSSProperties}>
-      <img src="/nueva/editorial.webp" width={1120} height={630} alt="Portada de una propuesta de ejemplo para Casa Olmo, en diapositivas con el color de la agencia" />
-      <p className="sheet-foot">Propuesta de ejemplo</p>
-    </div>
+    <>
+      {text.split(' ').map((w, i) => (
+        <Fragment key={i}>
+          <span className={cls} style={{ '--i': from + i } as CSSProperties}>{w}</span>{' '}
+        </Fragment>
+      ))}
+    </>
   )
 }
-
-function CheckSheet() {
-  return (
-    <div className="sheet sheet--typed" style={{ '--r': '0.6deg' } as React.CSSProperties}>
-      <p className="sheet-head">Corregimos una frase</p>
-      <table className="typed">
-        <tbody>
-          <tr><th scope="row">Decía</th><td className="strike">«Somos la agencia número uno de la región.»</td></tr>
-          <tr><th scope="row">Ahora dice</th><td>«Somos una agencia que trabaja con negocios locales.»</td></tr>
-          <tr><th scope="row">Por qué</th><td>«Número uno» no está en tus datos y no se puede comprobar.</td></tr>
-        </tbody>
-      </table>
-      <p className="sheet-foot">Ejemplo con datos ficticios</p>
-    </div>
-  )
-}
-
-function FollowSheet() {
-  return (
-    <div className="sheet sheet--typed" style={{ '--r': '-0.5deg' } as React.CSSProperties}>
-      <p className="sheet-head">Seguimiento a Casa Olmo</p>
-      <table className="typed">
-        <tbody>
-          <tr><th scope="row">Día 3</th><td>Enviado: «¿Pudiste revisar la propuesta?»</td></tr>
-          <tr><th scope="row">Día 7</th><td>Programado, sale solo</td></tr>
-          <tr><th scope="row">Día 14</th><td>Último recordatorio</td></tr>
-        </tbody>
-      </table>
-      <p className="sheet-foot">Ejemplo con datos ficticios</p>
-    </div>
-  )
-}
-
-const STEPS: RunStep[] = [
-  { title: 'Cuéntale tu llamada', text: 'Pega tus notas. Winflow ya conoce tu tono, tus servicios y tus precios.', sheet: <NotesSheet /> },
-  { title: 'Sale diseñada', text: 'Una propuesta en diapositivas, con tu logo, tus colores y página propia.', sheet: <SlideSheet /> },
-  { title: 'Se revisa antes de salir', text: 'Un segundo filtro corrige lo que no tiene respaldo. Tú tienes la última palabra.', sheet: <CheckSheet /> },
-  { title: 'Alguien le da seguimiento', text: 'Recordatorios con tu tono, al ritmo de cada cliente. Los pausas cuando quieras.', sheet: <FollowSheet /> },
-]
-
-const STYLES = [
-  { id: 'editorial', name: 'Editorial', alt: 'Propuesta de ejemplo en estilo Editorial: portada azul con tipografía serif', r: '-1.4deg' },
-  { id: 'impacto', name: 'Impacto', alt: 'Propuesta de ejemplo en estilo Impacto: fondo rojo con tipografía negra enorme', r: '0deg' },
-  { id: 'noir', name: 'Noir', alt: 'Propuesta de ejemplo en estilo Noir: fondo oscuro con un brillo violeta', r: '0.9deg' },
-  { id: 'limpio', name: 'Limpio', alt: 'Propuesta de ejemplo en estilo Limpio: fondo blanco con tarjetas suaves', r: '0deg' },
-  { id: 'degradado', name: 'Degradado', alt: 'Propuesta de ejemplo en estilo Degradado: portada rosa con manchas de color', r: '0deg' },
-]
-
-const FAQ = [
-  { q: '¿Puede la IA inventar datos?', a: 'Puede equivocarse, y por eso hay un segundo filtro: revisa que cifras, plazos y afirmaciones coincidan con lo que cargaste y con el sitio del prospecto. Lo que no tiene respaldo se corrige o se te marca. Nada sale sin que lo apruebes.' },
-  { q: '¿Salen a nombre de mi agencia?', a: 'Sí. Llevan tu logo, tus colores y tu nombre, y cuando el prospecto responde, la respuesta te llega a ti.' },
-  { q: '¿Para qué agencias es?', a: 'Para agencias y estudios pequeños que venden servicios con propuesta de por medio: marketing, redes, diseño, desarrollo web, contenido o consultoría.' },
-  { q: '¿Se conecta con mis llamadas o mi CRM?', a: 'Todavía no. Hoy pegas tus notas o la transcripción. Conectar Zoom, Meet y Teams es lo siguiente en la lista.' },
-  { q: '¿Qué pasa con mis datos?', a: 'Son tuyos. No los vendemos ni los usamos para publicidad, y puedes pedir que se borren. El detalle está en el aviso de privacidad.' },
-]
 
 export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
   return (
-    <div className="nv">
-      <a className="skip" href="#contenido">Saltar al contenido</a>
+    <div className="lp lp2">
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      <Intro />
+      <Nav loggedIn={loggedIn} />
 
-      <header className="nav">
-        <div className="nav-in">
-          <a className="nav-logo" href="/nueva" aria-label="Winflow, inicio">
-            <img src="/brand/winflow-mark.png" alt="" width={374} height={188} />
-            <img src="/brand/winflow-word-dark.png" alt="Winflow" width={582} height={114} />
-          </a>
-          <nav aria-label="Principal">
-            <a href="#como">Cómo funciona</a>
-            <a href="#estilos">Estilos</a>
-            <a href="#precio">Precio</a>
-            <a href="#preguntas">Preguntas</a>
-            <a href={loggedIn ? '/panel' : '/login'}>{loggedIn ? 'Ir a mi panel' : 'Entrar'}</a>
-            <a className="btn btn--primary btn--small" href="#solicitar">Pedir lugar</a>
-          </nav>
+      <main>
+        {/* ── Arranque: el logo ya pasó, queda el eslogan sobre las ondas ── */}
+        <div className="stage" id="stage">
+          <section className="lp-hero lp-hero2" id="inicio">
+            <FlowField className="lp-hero-ribbons" count={20} tone="dark" amp={54} seed={1.3} band={[0.2, 0.86]} radius={230} />
+            <div className="lp-hero-in lp-hero-c">
+              <h1>
+                <span className="h1-l1"><Words text="Propuestas que suenan a tu agencia." /></span>
+                <span className="lp-h1-2">
+                  <Words text="Y un seguimiento que no se olvida." from={6} />
+                  <svg className="h1-wave" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="h1w" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stopColor="#5fa3a0" />
+                        <stop offset="0.55" stopColor="#8fc0ac" />
+                        <stop offset="1" stopColor="#e8706f" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M2 14 C 40 2, 70 2, 105 12 S 170 22, 210 11 S 280 1, 318 11 S 385 20, 418 6" fill="none" stroke="url(#h1w)" strokeWidth="3" strokeLinecap="round" pathLength="1" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="lp-lead">
+                <Words
+                  cls="wd wd-p"
+                  text="Winflow aprende cómo habla tu agencia y convierte lo que te contó el prospecto en una propuesta hecha para él, con tu marca y precios claros. Después le da seguimiento por ti."
+                />
+              </p>
+              <div className="lp-cta rv-fade">
+                <a className="lp-btn lp-btn-primary" href="#solicitar">Solicitar piloto</a>
+                <a className="lp-btn lp-btn-ghost" href="#como">Ver cómo funciona</a>
+              </div>
+              <p className="lp-note rv-fade">Primer mes gratis y sin tarjeta para las agencias del piloto fundador.</p>
+            </div>
+          </section>
+          <Edge className="edge-stage" />
         </div>
-      </header>
 
-      <main id="contenido">
-        {/* Portada: el producto y el formulario del piloto */}
-        <section className="hero container">
-          <h1>Propuestas que suenan <span className="h1-end">a tu agencia.</span></h1>
-          <div className="hero-copy">
-            <p className="lead">Winflow las escribe con tu voz y les da seguimiento.</p>
-            <PilotCounter />
+        {/* ── Lo que hace ── */}
+        <ul className="st" aria-label="Lo que hace Winflow">
+          <li><b>Tu tono, tu marca, tus colores y tu logo</b><span>Aprendemos de cómo lo haces tú.</span></li>
+          <li><b>Datos verificados con filtros</b><span>Y la decisión final sigue siendo tuya.</span></li>
+          <li><b>Página propia y PDF</b><span>Tu cliente la abre desde un enlace.</span></li>
+          <li><b>Seguimiento sin que te acuerdes</b><span>Sale solo, al ritmo de cada cliente.</span></li>
+        </ul>
+
+        {/* ── Cómo funciona (recorrido animado) ── */}
+        <section className="lp-how lp-how2" id="como">
+          <FlowField count={14} tone="light" className="lp-how-ribbons" seed={2.1}/>
+          <div className="lp-how-in">
+            <h2>Tu propuesta lista en 6 simples pasos.</h2>
+            <p className="lp-sub">Se reproduce solo. También puedes dar clic en cualquier paso.</p>
+            <ProcessDemo />
           </div>
-          <div className="hero-board" aria-hidden="false">
-            <div className="sheet sheet--photo" style={{ '--r': '1.6deg' } as React.CSSProperties}>
-              <img src="/nueva/editorial.webp" width={1120} height={630} alt="Portada de una propuesta de ejemplo para Casa Olmo, hecha con Winflow" fetchPriority="high" />
+        </section>
+
+        {/* ── Problema: un hilo que se rompe ── */}
+        <section className="pb" id="problema">
+          <h2>Un trato casi nunca se pierde en la llamada. Se pierde en lo que viene después.</h2>
+          <PbFlow>
+            <svg className="pb-wave" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#173a4c" />
+                  <stop offset="0.5" stopColor="#5fa3a0" />
+                  <stop offset="1" stopColor="#e8706f" />
+                </linearGradient>
+              </defs>
+              <path className="pb-line" d="M-10 96 C 70 96, 100 40, 167 40 S 330 150, 500 150 S 760 40, 833 40 S 940 96, 1010 96" fill="none" stroke="url(#pbg)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
+              <path className="pb-line pb-line-b" d="M-10 108 C 70 108, 100 52, 167 52 S 330 162, 500 162 S 760 52, 833 52 S 940 108, 1010 108" fill="none" stroke="url(#pbg)" strokeWidth="1.2" strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <i className="pb-dot pb-d1" aria-hidden="true" />
+            <i className="pb-dot pb-d2" aria-hidden="true" />
+            <i className="pb-dot pb-d3" aria-hidden="true" />
+            <ol className="pb-items">
+              <li>
+                <h3>La propuesta tarda</h3>
+                <p>Cada una se arma desde cero entre mil pendientes, y mientras la terminas el prospecto se enfría.</p>
+              </li>
+              <li>
+                <h3>Suena a plantilla</h3>
+                <p>Un PDF genérico no le dice al prospecto que entendiste su negocio. Y uno hecho con IA genérica, menos.</p>
+              </li>
+              <li>
+                <h3>El seguimiento se cae</h3>
+                <p>Sin un recordatorio a tiempo, la propuesta enviada se queda sin respuesta y nadie se entera.</p>
+              </li>
+            </ol>
+          </PbFlow>
+        </section>
+
+        {/* ── Producto ── */}
+        <section className="lp-section lp-product" id="producto">
+          <h2>Tu voz, tu marca y datos que se sostienen.</h2>
+
+          <div className="lp-feature">
+            <div className="lp-feature-copy">
+              <h3>Suena a ti, no a una IA</h3>
+              <p>
+                Winflow escribe a partir del perfil de tu agencia: tu tono de voz, tus servicios y precios, tus casos de éxito y ejemplos
+                reales de cómo redactas. El resultado lleva tu logo y tus colores, y se lee como si lo hubieras escrito tú en un buen día.
+              </p>
+            </div>
+            <div className="lp-feature-visual" aria-hidden="true">
+              <FlowField count={13} tone="dark" className="fv-waves" seed={0.4} speed={0.8}/>
+              <div className="lp-mini">
+                <p className="lp-mini-h">Perfil de agencia</p>
+                <div className="lp-mini-row"><span className="lp-mini-logo">EB</span><div><b>Estudio Brújula</b><span>Marketing para negocios locales</span></div></div>
+                <p className="lp-mini-l">Colores de marca</p>
+                <div className="lp-swatches"><i style={{ background: '#1f3a5f' }} /><i style={{ background: '#e0a458' }} /><i style={{ background: '#f4efe6' }} /><i style={{ background: '#2b2b2b' }} /></div>
+                <p className="lp-mini-l">Tono de voz</p>
+                <div className="lp-tags"><span>Cercano</span><span>Directo</span><span>Sin tecnicismos</span><span>Tutea al cliente</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-feature lp-feature-rev">
+            <div className="lp-feature-copy">
+              <h3>Un segundo filtro antes de enviar</h3>
+              <p>
+                Cada propuesta pasa por una segunda revisión: comprobamos que las cifras, los plazos y las afirmaciones coincidan con lo
+                que tienes cargado de tu agencia y con lo que sabemos del prospecto. Si algo cambia, te mostramos automáticamente qué se
+                detectó, qué se cambió y por qué. Tú tienes la última palabra.
+              </p>
+            </div>
+            <div className="lp-feature-visual" aria-hidden="true">
+              <FlowField count={13} tone="dark" className="fv-waves" seed={2.4} speed={0.8}/>
+              <div className="lp-mini">
+                <p className="lp-mini-h"><span className="lp-badge ok">Verificada</span> Corregimos 1 frase</p>
+                <p className="lp-mini-l">Decía</p>
+                <p className="lp-quote lp-quote-old">«El 63% de los restaurantes pierde clientes por responder tarde.»</p>
+                <p className="lp-mini-l">Ahora dice</p>
+                <p className="lp-quote lp-quote-new">«Responder tarde a los mensajes te está costando reservas.»</p>
+                <p className="lp-mini-l">Por qué</p>
+                <p className="lp-mini-p">La cifra no aparecía en tus datos ni en el sitio del prospecto.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-feature">
+            <div className="lp-feature-copy">
+              <h3>Un enlace propio, con opción de PDF</h3>
+              <p>
+                Cada propuesta vive en un enlace de internet con tu marca, y tu cliente también puede descargarla en PDF. Las opciones
+                de precio separan lo mensual de lo que se paga una sola vez, y puede aceptar o agendar una llamada desde ahí. Tú ves
+                cuándo la abre.
+              </p>
+            </div>
+            <div className="lp-feature-visual" aria-hidden="true">
+              <FlowField count={13} tone="dark" className="fv-waves" seed={4.1} speed={0.8}/>
+              <div className="lp-mini">
+                <p className="lp-mini-h">Opciones de inversión</p>
+                <div className="lp-opts">
+                  <div><span>Esencial</span><b>$9,500<small>/mes</small></b></div>
+                  <div className="rec"><em>Recomendada</em><span>Crecimiento</span><b>$17,500<small>/mes</small></b><small>+ $14,500 una sola vez</small></div>
+                </div>
+                <div className="lp-mock-actions"><span className="p">Aceptar propuesta</span><span>Descargar PDF</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-feature lp-feature-rev">
+            <div className="lp-feature-copy">
+              <h3>Seguimiento automático, al ritmo de cada cliente</h3>
+              <p>
+                Recordatorios escritos con tu tono. Tú eliges el ritmo (rápido, normal o pausado) o dejas que Winflow lo ajuste solo
+                según el sector y el tipo de prospecto, porque no todos los clientes deciden igual. Se detienen cuando el prospecto
+                acepta o cuando le envías una propuesta nueva, y puedes pausarlos cuando quieras.
+              </p>
+            </div>
+            <div className="lp-feature-visual" aria-hidden="true">
+              <FlowField count={13} tone="dark" className="fv-waves" seed={5.2} speed={0.8}/>
+              <div className="lp-mini">
+                <p className="lp-mini-h">Seguimientos de Casa Olmo</p>
+                <ul className="lp-timeline">
+                  <li className="done"><b>Día 3</b><span>Enviado · Pregunta si pudo revisar la propuesta</span></li>
+                  <li className="next"><b>Día 7</b><span>Programado · Sale solo</span></li>
+                  <li><b>Día 14</b><span>Programado · Último recordatorio</span></li>
+                </ul>
+                <div className="lp-tags"><span>Ritmo ajustado al sector</span><span>Pausar</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-feature">
+            <div className="lp-feature-copy">
+              <h3>Tus llamadas y videollamadas, conectadas <span className="lp-soon-tag">Próximamente</span></h3>
+              <p>
+                Hacia allá vamos: que Winflow tome los datos directo de tu llamada por Zoom, Meet o Teams, y la propuesta esté lista al
+                colgar. Hoy ya puedes pegar tus notas o la transcripción y obtener el mismo resultado. Cuéntanos en el formulario cómo
+                registras tus llamadas y lo priorizamos con eso.
+              </p>
+            </div>
+            <div className="lp-feature-visual" aria-hidden="true">
+              <FlowField count={13} tone="dark" className="fv-waves" seed={1.1} speed={0.8}/>
+              <div className="lp-mini">
+                <p className="lp-mini-h">De la llamada a la propuesta</p>
+                <div className="lp-conns">
+                  <div><b>Zoom</b><em>Próximamente</em></div>
+                  <div><b>Google Meet</b><em>Próximamente</em></div>
+                  <div><b>Teams</b><em>Próximamente</em></div>
+                </div>
+                <div className="lp-conn-now"><span className="lp-badge ok">Disponible hoy</span><b>Notas o transcripción pegadas</b></div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ¿Por qué se pierde un trato? */}
-        <section className="wall container" aria-labelledby="h-trato">
-          <h2 id="h-trato">¿Por qué se pierde un trato?</h2>
-          <div className="wall-sheets">
-            <article className="sheet wall-a" style={{ '--r': '-1.2deg' } as React.CSSProperties}>
-              <h3 className="poster">La propuesta tarda</h3>
-              <p>Cada una se arma desde cero y, mientras la terminas, el prospecto se enfría.</p>
-            </article>
-            <article className="sheet sheet--fluoro wall-b" style={{ '--r': '1deg' } as React.CSSProperties}>
-              <h3 className="poster">Suena a plantilla</h3>
-              <p>Un PDF genérico no dice que entendiste su negocio.</p>
-            </article>
-            <article className="sheet wall-c">
-              <h3 className="poster">El seguimiento se cae</h3>
-              <p>Sin un recordatorio a tiempo, nadie responde y nadie se entera.</p>
-            </article>
+        {/* ── Estilos de propuesta ── */}
+        <section className="sty" id="estilos">
+          <FlowField count={12} tone="light" className="sty-waves" seed={3.3}/>
+          <div className="sty-in">
+            <div className="sty-head">
+              <h2>Cada propuesta, con el estilo de tu marca.</h2>
+              <p className="lp-sub">
+                Cinco estilos de diapositivas, con tu logo y tus colores. Winflow propone uno según tu marca y tu prospecto, y tú puedes cambiarlo.
+              </p>
+            </div>
+            <Reel />
+            <p className="sty-note">Ejemplos con agencias y clientes ficticios. En la web se presentan en pantalla completa; el PDF sale estático.</p>
           </div>
         </section>
 
-        {/* ¿Cómo funciona? */}
-        <section className="how container" id="como" aria-labelledby="h-como">
-          <h2 id="h-como">¿Cómo funciona?</h2>
-          <Run steps={STEPS} />
-        </section>
-
-        {/* ¿Se verá como todas las demás? */}
-        <section className="styles" id="estilos" aria-labelledby="h-estilos">
-          <div className="container">
-            <h2 id="h-estilos">¿Se verá como todas las demás?</h2>
-            <p className="lead">No. Cada propuesta sale en uno de cinco estilos, con el color de tu marca. Tú eliges o dejas que Winflow elija.</p>
-            <ul className="styles-board">
-              {STYLES.map(s => (
-                <li key={s.id} className={`sheet sheet--photo style-${s.id}`} style={{ '--r': s.r } as React.CSSProperties}>
-                  <img src={`/nueva/${s.id}.webp`} width={1120} height={630} alt={s.alt} loading="lazy" />
-                  <p className="sheet-foot">{s.name}</p>
-                </li>
-              ))}
+        {/* ── Piloto fundador ── */}
+        <section className="lp-pilot" id="piloto">
+          <div className="lp-pilot-in">
+            <h2>Disfruta los beneficios del early access.</h2>
+            <p className="lp-sub">
+              Estamos abriendo Winflow a un grupo pequeño de agencias. Es un solo plan con todo incluido; lo único que cambia con el
+              tiempo es el precio.
+            </p>
+            <ol className="lp-pt">
+              <li className="now">
+                <span className="lp-pt-when">Mes 1</span>
+                <b className="lp-pt-price">Gratis</b>
+                <p>Lo pruebas con tus propios prospectos. Sin tarjeta.</p>
+              </li>
+              <li>
+                <span className="lp-pt-when">Meses 2 a 4</span>
+                <b className="lp-pt-price">~$275 <small>MXN/mes</small></b>
+                <p>La mitad del precio del plan Starter.</p>
+              </li>
+              <li>
+                <span className="lp-pt-when">Del mes 5 en adelante</span>
+                <b className="lp-pt-price">Desde $549 <small>MXN/mes</small></b>
+                <p>Precio de referencia del plan Starter. Lo confirmamos contigo antes de cobrar.</p>
+              </li>
+            </ol>
+            <ul className="lp-checks">
+              <li>Todas las funciones durante el piloto, sin los límites del plan Starter.</li>
+              <li>Te acompañamos a cargar tu marca, servicios y casos.</li>
+              <li>Cupo limitado, para atender de cerca a cada agencia.</li>
             </ul>
-            <p className="styles-note">Ejemplos con agencias y clientes ficticios. En la web se presentan en pantalla completa y con movimiento si quieres; el PDF sale estático.</p>
+            <a className="lp-btn lp-btn-primary" href="#solicitar">Quiero un lugar</a>
           </div>
         </section>
 
-        {/* Preguntas */}
-        <section className="faq container" id="preguntas" aria-labelledby="h-faq">
-          <h2 id="h-faq">¿Qué más suelen preguntar?</h2>
-          <div className="faq-list">
-            {FAQ.map(f => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+        {/* ── Preguntas ── */}
+        <section className="lp-section lp-faq" id="preguntas">
+          <div className="lp-faq-head">
+            <h2>Lo que suelen preguntarnos.</h2>
+            <p className="lp-sub">¿Tienes otra duda? Escríbenos a <a href="mailto:hola@winflowapp.com">hola@winflowapp.com</a>.</p>
+          </div>
+          <div className="lp-faq-list">
+            <details>
+              <summary>¿La IA puede inventar datos en mis propuestas?</summary>
+              <p>
+                Cualquier IA puede equivocarse, y por eso existe el segundo filtro: revisa que cifras, plazos y afirmaciones coincidan con
+                lo que tú cargaste y con el sitio del prospecto. Lo que no tiene respaldo se corrige o se te marca para que lo revises.
+                Además, nada se envía sin que tú lo apruebes.
+              </p>
+            </details>
+            <details>
+              <summary>¿Las propuestas salen a nombre de mi agencia?</summary>
+              <p>Sí. Llevan tu logo, tus colores y el nombre de tu agencia, y cuando el prospecto responde, la respuesta te llega a ti.</p>
+            </details>
+            <details>
+              <summary>¿Para qué tipo de agencias es?</summary>
+              <p>
+                Para agencias y estudios pequeños que venden servicios con propuesta de por medio: marketing, redes sociales, diseño,
+                desarrollo web, contenido o consultoría.
+              </p>
+            </details>
+            <details>
+              <summary>¿Necesito tarjeta para el piloto?</summary>
+              <p>No. El primer mes es gratis y sin tarjeta. Antes de cualquier cobro te confirmamos el precio y tú decides si sigues.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa con mis datos y los de mis prospectos?</summary>
+              <p>
+                Son tuyos. No los vendemos ni los usamos para publicidad, y puedes pedir que se borren. El detalle está en el{' '}
+                <a href="/privacidad">aviso de privacidad</a>.
+              </p>
+            </details>
+            <details>
+              <summary>¿Se conecta con mis llamadas o mi CRM?</summary>
+              <p>
+                Todavía no. Hoy capturas los datos del prospecto y pegas tus notas o la transcripción. La conexión con llamadas y
+                videollamadas es lo siguiente en la lista.
+              </p>
+            </details>
           </div>
         </section>
 
-        {/* Precio */}
-        <section className="price container" id="precio" aria-labelledby="h-precio">
-          <h2 id="h-precio">¿Cuánto cuesta el piloto?</h2>
-          <div className="sheet sheet--typed price-sheet" style={{ '--r': '0.5deg' } as React.CSSProperties}>
-            <table className="typed typed--price">
-              <tbody>
-                <tr><th scope="row">Mes 1</th><td><b>Gratis</b>, sin tarjeta.</td></tr>
-                <tr><th scope="row">Meses 2 a 4</th><td><b>~$275 MXN al mes</b>, la mitad del plan Starter.</td></tr>
-                <tr><th scope="row">Del mes 5</th><td><b>Desde $549 MXN al mes.</b> Te lo confirmamos antes de cobrar.</td></tr>
-              </tbody>
-            </table>
-            <p className="sheet-foot">Todas las funciones durante el piloto. Cupo limitado.</p>
-          </div>
-        </section>
-
-        {/* Cierre */}
-        <section className="band" aria-label="Pedir lugar">
-          <div className="container band-in">
-            <p className="band-line">Tu próxima propuesta, con diseño propio.</p>
-            <a className="btn btn--primary" href="#solicitar">Pedir mi lugar</a>
+        {/* ── Solicitar piloto ── */}
+        <section className="lp-request lp-request2" id="solicitar">
+          <FlowField count={12} tone="light" className="lp-request-ribbons" seed={4.4}/>
+          <div className="lp-request-in">
+            <div className="lp-request-copy">
+              <h2>Pide tu lugar en el piloto fundador.</h2>
+              <ol className="lp-next">
+                <li><b>Nos cuentas de tu agencia</b><span>Toma un minuto.</span></li>
+                <li><b>Te escribimos</b><span>Para agendar un arranque corto.</span></li>
+                <li><b>Cargamos tu marca juntos</b><span>Y envías tu primera propuesta.</span></li>
+              </ol>
+            </div>
+            <PilotForm />
           </div>
         </section>
       </main>
 
-      <footer className="foot container">
-        <p className="foot-line">Hecho en Lisboa, para agencias que venden en español.</p>
-        <nav aria-label="Pie">
-          <a href="#como">Cómo funciona</a>
-          <a href="#precio">Precio</a>
-          <a href="/privacidad">Aviso de privacidad</a>
-          <a href="mailto:hola@winflowapp.com">hola@winflowapp.com</a>
-          <a href={loggedIn ? '/panel' : '/login'}>{loggedIn ? 'Ir a mi panel' : 'Entrar'}</a>
-        </nav>
-        <p className="foot-legal">© 2026 Winflow</p>
-      </footer>
+      <Edge className="edge-foot" fill="#0b202b" />
+      <SiteFooter loggedIn={loggedIn} />
     </div>
   )
 }
