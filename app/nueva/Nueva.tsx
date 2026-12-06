@@ -8,6 +8,7 @@ import { INTRO_SCRIPT } from './introScript'
 import Nav from './Nav'
 import PbFlow from './PbFlow'
 import Reel from './Reel'
+import TypeLead from './TypeLead'
 import '../_landing/landing.css'
 import './nueva.css'
 
@@ -30,20 +31,6 @@ function Words({ text, from = 0, cls = 'wz' }: { text: string; from?: number; cl
           <span className={cls} style={{ '--i': from + i } as CSSProperties}>{w}</span>{' '}
         </Fragment>
       ))}
-    </>
-  )
-}
-
-// Frases con color propio, que entran en cadena (cada parte continúa el conteo de la anterior).
-function Phrases({ parts }: { parts: [string, string?][] }) {
-  let n = 0
-  return (
-    <>
-      {parts.map(([t, c], k) => {
-        const el = <Words key={k} text={t} from={n} cls={`wz wz-p ${c ?? ''}`} />
-        n += t.split(' ').length
-        return el
-      })}
     </>
   )
 }
@@ -79,21 +66,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
                   </svg>
                 </span>
               </h1>
-              <p className="lp-lead">
-                <Phrases
-                  parts={[
-                    ['Winflow aprende'],
-                    ['cómo habla tu agencia', 'em-mint'],
-                    ['y convierte lo que te contó el prospecto en'],
-                    ['una propuesta hecha para él,', 'em-white'],
-                    ['con tu marca y precios claros.'],
-                  ]}
-                />
-                <span className="lead-2">
-                  <Words cls="wz wz-p" text="Después le da" from={26} />
-                  <Words cls="wz wz-p em-coral" text="seguimiento por ti." from={29} />
-                </span>
-              </p>
+              <TypeLead />
               <div className="lp-cta rv-fade">
                 <a className="lp-btn lp-btn-primary lp-btn-go" href="#solicitar">Solicitar piloto<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.500-4.500L15 10l-4.500 4.500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
                 <a className="lp-btn lp-btn-ghost" href="#como">Ver cómo funciona</a>
@@ -117,7 +90,6 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
           <FlowField count={14} tone="light" className="lp-how-ribbons" seed={2.1}/>
           <div className="lp-how-in">
             <h2>Tu propuesta lista en 6 simples pasos.</h2>
-            <p className="lp-sub">Se reproduce solo. También puedes dar clic en cualquier paso.</p>
             <ProcessDemo />
           </div>
         </section>
@@ -209,9 +181,8 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <div className="lp-feature-copy">
               <h3>Un enlace propio, con opción de PDF</h3>
               <p>
-                Cada propuesta vive en un enlace de internet con tu marca, y tu cliente también puede descargarla en PDF. Las opciones
-                de precio separan lo mensual de lo que se paga una sola vez, y puede aceptar o agendar una llamada desde ahí. Tú ves
-                cuándo la abre.
+                Cada propuesta vive en un enlace de internet con tu marca, y tu cliente también puede descargarla en PDF. Puede aceptar
+                o agendar una llamada desde ahí. Tú ves cuándo la abre.
               </p>
             </div>
             <div className="lp-feature-visual" aria-hidden="true">
@@ -279,9 +250,9 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
           <FlowField count={12} tone="light" className="sty-waves" seed={3.3}/>
           <div className="sty-in">
             <div className="sty-head">
-              <h2>Cada propuesta, con el estilo de tu marca.</h2>
+              <h2>Cada propuesta, hecha para la industria de tu prospecto.</h2>
               <p className="lp-sub">
-                Cinco estilos de diapositivas, con tu logo y tus colores. Winflow propone uno según tu marca y tu prospecto, y tú puedes cambiarlo.
+                Winflow lee a qué se dedica tu prospecto y propone un diseño propio para su sector, con tu logo y tus colores. Tú puedes cambiarlo.
               </p>
             </div>
             <Reel />

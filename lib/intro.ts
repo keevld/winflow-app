@@ -15,6 +15,8 @@ const BULLET = /^\s*[-•—–]\s*/
 
 // "12 publicaciones/mes|Publicaciones mensuales" → cifra corta "12" + etiqueta; así nunca desborda la tarjeta.
 function splitMetric(rawValue: string, rawLabel: string): { value: string; label: string } {
+  // «1er mes gratis»: la cifra va pegada a letras que no son una unidad; se deja completa en vez de partirla.
+  if (/^\d+[a-záéíóúñ]{2,}/i.test(rawValue)) return { value: rawValue, label: rawLabel }
   const m = rawValue.match(/^([$€£]?\s?\d[\d.,]*\s?(?:%|x|[kKmM]\b|MXN|USD|EUR|COP|ARS|CLP|PEN)?)\s*(.*)$/)
   if (!m || !m[2]) return { value: rawValue, label: rawLabel }
   const value = m[1].trim()

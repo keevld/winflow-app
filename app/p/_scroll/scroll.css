@@ -1,0 +1,137 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+
+/* ── Propuesta en scroll ───────────────────────────────────────────
+   Una página vertical, a pantalla completa, con un «mundo» visual por sector (banco, calzado, restaurante,
+   constructora…). Aquí vive lo común: reveal al hacer scroll, controles, logo, botón y modo PDF.
+   Cada mundo pone sus propias variables, formas y gráficos generados en su archivo. */
+
+.sx {
+  --hanken: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --newsreader: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --fraunces: 'Fraunces Variable', Georgia, serif;
+  --grotesk: 'Space Grotesk Variable', system-ui, sans-serif;
+  --bricolage: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --pad-x: clamp(20px, 5.2vw, 84px);
+  --pad-y: clamp(68px, 10vw, 150px);
+
+  position: relative;
+  color: var(--fg, #111);
+  background: var(--bg, #fff);
+  font-family: var(--hanken);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  overflow-x: clip;
+}
+.sx *, .sx *::before, .sx *::after { box-sizing: border-box; }
+:where(.sx) :where(p, ul, ol, dl, dd, h1, h2, h3, figure) { margin: 0; padding: 0; }
+:where(.sx) :where(ul, ol) { list-style: none; }
+.sx .num { font-variant-numeric: tabular-nums lining-nums; }
+.sx ::selection { background: color-mix(in srgb, var(--brand) 32%, white); color: #111; }
+.sx :focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 3px; border-radius: 4px; }
+.sx svg { display: block; }
+
+.sx-sec { position: relative; overflow: hidden; isolation: isolate; }
+.sx-in { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: var(--pad-y) var(--pad-x); }
+.sx-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sx-w { display: inline-block; }
+.sx-ringtext { fill: currentColor; font-family: var(--grotesk); font-weight: 600; text-transform: uppercase; }
+
+/* ── Logo de la agencia ──────────────────────────────────────── */
+.sx-brandname { font-weight: 700; letter-spacing: -.01em; font-size: 1.15rem; }
+.sx-logo-plate { background: #fff; border-radius: 10px; padding: 9px 16px; display: inline-flex; }
+.sx-logo-plate--dark { background: #14110f; }
+.sx-logo-direct { display: inline-flex; }
+.sx-logo-badge { display: inline-flex; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+.sx-logo-direct img { height: 44px; max-width: 220px; object-fit: contain; display: block; }
+.sx-logo-badge img { height: 48px; max-width: 240px; object-fit: contain; display: block; }
+.sx-logo-plate img { height: 34px; max-width: 190px; object-fit: contain; display: block; }
+
+/* ── Botón y contacto (cada mundo los viste) ─────────────────── */
+.sx-btn {
+  display: inline-flex; align-items: center; gap: .6em; text-decoration: none; cursor: pointer;
+  font-family: var(--btn-font, var(--hanken)); font-weight: 650; font-size: clamp(16px, 1.25vw, 19px);
+  padding: .95em 1.7em; border-radius: var(--btn-r, 999px);
+  background: var(--btn-bg, var(--brand)); color: var(--btn-fg, var(--on-brand));
+  border: var(--btn-bd, 0); box-shadow: var(--btn-sh, none);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .2s;
+}
+.sx-btn:hover { transform: translateY(-3px); }
+.sx-btn:active { transform: scale(.97); }
+.sx-btn svg { width: 1.1em; height: 1.1em; transition: transform .35s var(--ease); }
+.sx-btn:hover svg { transform: translateX(4px); }
+.sx-contact { display: flex; flex-direction: column; gap: 4px; font-size: clamp(15px, 1.1vw, 17px); color: var(--muted, #666); }
+.sx-contact strong { color: var(--fg, #111); font-weight: 650; }
+.sx-contact a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); width: fit-content; }
+.sx-contact a:hover { border-bottom-color: currentColor; }
+
+/* ── Controles flotantes ─────────────────────────────────────── */
+.sx-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.sx-progress span { display: block; height: 100%; width: 100%; background: var(--brand); transform-origin: 0 50%; transform: scaleX(var(--prog, 0)); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+.sx-dock {
+  position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+  background: rgba(14, 14, 16, .86); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 10px 34px -10px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08);
+  transform: translateY(24px); opacity: 0; pointer-events: none; transition: transform .5s var(--ease), opacity .4s;
+}
+.sx.is-past .sx-dock { transform: none; opacity: 1; pointer-events: auto; }
+.sx-dock a, .sx-dock button {
+  appearance: none; border: 0; cursor: pointer; text-decoration: none; font: inherit; font-size: 14px; font-weight: 600;
+  height: 38px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; color: #fff; background: transparent;
+  transition: background .2s;
+}
+.sx-dock a:hover, .sx-dock button:hover { background: rgba(255, 255, 255, .14); }
+.sx-dock .is-cta { background: #fff; color: #111; }
+.sx-dock .is-cta:hover { background: #ececec; }
+
+.sx-preview { position: sticky; top: 0; z-index: 70; padding: 8px 16px; text-align: center; font-size: 13px; background: #111; color: #fff; }
+
+/* ── Entrada al hacer scroll ─────────────────────────────────── */
+@keyframes sx-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes sx-word { from { opacity: 0; transform: translateY(.55em); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes sx-draw { to { stroke-dashoffset: 0; } }
+@keyframes sx-spin { to { transform: rotate(360deg); } }
+@keyframes sx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.sx[data-motion='dynamic']:not([data-print]) .sx-cover .sx-r { animation: sx-rise .95s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 200ms); }
+.sx[data-motion='dynamic']:not([data-print]) .sx-cover .sx-w { animation: sx-word .85s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 160ms); }
+.sx-root[data-ready] .sx-sec:not([data-seen]) :is(.sx-r, .sx-w) { opacity: 0; }
+.sx-root[data-ready] .sx-sec[data-seen]:not(.sx-cover) .sx-r { animation: sx-rise .95s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + 60ms); }
+.sx-root[data-ready] .sx-sec[data-seen]:not(.sx-cover) .sx-w { animation: sx-word .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 38ms + 40ms); }
+/* Trazos que se dibujan solos (se usa pathLength="1" en el SVG). */
+.sx[data-motion='dynamic']:not([data-print]) .sx-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sx[data-motion='dynamic']:not([data-print]) .sx-cover .sx-draw,
+.sx-root[data-ready] .sx-sec[data-seen] .sx-draw { animation: sx-draw 2.4s var(--ease) both; animation-delay: calc(var(--d, 0) * 120ms + 100ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx *, .sx *::before, .sx *::after { animation: none !important; transition: none !important; }
+  .sx :is(.sx-r, .sx-w) { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .sx .sx-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
+
+@media (max-width: 760px) {
+  .sx-logo-direct img { height: 36px; max-width: 170px; }
+  .sx-dock { left: 16px; right: 16px; justify-content: center; }
+  .sx-dock a, .sx-dock button { flex: 1; justify-content: center; padding: 0 10px; height: 34px; font-size: 13px; }
+}
+
+/* ── PDF / impresión: estático, una sección tras otra, sin cortes dentro ── */
+.sx[data-print] .sx-dock, .sx[data-print] .sx-progress, .sx[data-print] .sx-preview { display: none !important; }
+.sx[data-print] *, .sx[data-print] *::before, .sx[data-print] *::after { animation: none !important; transition: none !important; }
+.sx[data-print] :is(.sx-r, .sx-w) { opacity: 1 !important; transform: none !important; filter: none !important; }
+.sx[data-print] .sx-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.sx[data-print] .sx-sec { break-inside: avoid; page-break-inside: avoid; }
+@media print {
+  .sx-dock, .sx-progress, .sx-preview { display: none !important; }
+  .sx-sec { break-inside: avoid; page-break-inside: avoid; }
+}
