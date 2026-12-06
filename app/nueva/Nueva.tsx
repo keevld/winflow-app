@@ -34,6 +34,20 @@ function Words({ text, from = 0, cls = 'wz' }: { text: string; from?: number; cl
   )
 }
 
+// Frases con color propio, que entran en cadena (cada parte continúa el conteo de la anterior).
+function Phrases({ parts }: { parts: [string, string?][] }) {
+  let n = 0
+  return (
+    <>
+      {parts.map(([t, c], k) => {
+        const el = <Words key={k} text={t} from={n} cls={`wz wz-p ${c ?? ''}`} />
+        n += t.split(' ').length
+        return el
+      })}
+    </>
+  )
+}
+
 export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
   return (
     <div className="lp lp2">
@@ -51,7 +65,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
                 <span className="h1-l1"><Words text="Propuestas que suenan a tu agencia." /></span>
                 <span className="lp-h1-2">
                   <Words text="Y un seguimiento que no se olvida." from={6} />
-                  <svg className="h1-wave" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <svg className="h1-wave" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                     <defs>
                       <linearGradient id="h1w" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0" stopColor="#5fa3a0" />
@@ -59,18 +73,29 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
                         <stop offset="1" stopColor="#e8706f" />
                       </linearGradient>
                     </defs>
-                    <path d="M2 14 C 40 2, 70 2, 105 12 S 170 22, 210 11 S 280 1, 318 11 S 385 20, 418 6" fill="none" stroke="url(#h1w)" strokeWidth="3" strokeLinecap="round" pathLength="1" />
+                    <path className="w1" d="M2 12 C 40 0, 70 0, 105 10 S 170 20, 210 9 S 280 -1, 318 9 S 385 18, 418 4" fill="none" stroke="url(#h1w)" strokeWidth="3.6" strokeLinecap="round" pathLength="1" />
+                    <path className="w2" d="M2 20 C 40 8, 70 8, 105 18 S 170 28, 210 17 S 280 7, 318 17 S 385 26, 418 12" fill="none" stroke="url(#h1w)" strokeWidth="2" strokeLinecap="round" pathLength="1" />
+                    <path className="w3" d="M2 28 C 40 16, 70 16, 105 26 S 170 36, 210 25 S 280 15, 318 25 S 385 34, 418 20" fill="none" stroke="url(#h1w)" strokeWidth="1.2" strokeLinecap="round" pathLength="1" />
                   </svg>
                 </span>
               </h1>
               <p className="lp-lead">
-                <Words
-                  cls="wz wz-p"
-                  text="Winflow aprende cómo habla tu agencia y convierte lo que te contó el prospecto en una propuesta hecha para él, con tu marca y precios claros. Después le da seguimiento por ti."
+                <Phrases
+                  parts={[
+                    ['Winflow aprende'],
+                    ['cómo habla tu agencia', 'em-mint'],
+                    ['y convierte lo que te contó el prospecto en'],
+                    ['una propuesta hecha para él,', 'em-white'],
+                    ['con tu marca y precios claros.'],
+                  ]}
                 />
+                <span className="lead-2">
+                  <Words cls="wz wz-p" text="Después le da" from={26} />
+                  <Words cls="wz wz-p em-coral" text="seguimiento por ti." from={29} />
+                </span>
               </p>
               <div className="lp-cta rv-fade">
-                <a className="lp-btn lp-btn-primary" href="#solicitar">Solicitar piloto</a>
+                <a className="lp-btn lp-btn-primary lp-btn-go" href="#solicitar">Solicitar piloto<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.500-4.500L15 10l-4.500 4.500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
                 <a className="lp-btn lp-btn-ghost" href="#como">Ver cómo funciona</a>
               </div>
               <p className="lp-note rv-fade">Primer mes gratis y sin tarjeta para las agencias del piloto fundador.</p>

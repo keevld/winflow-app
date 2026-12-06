@@ -104,28 +104,47 @@ html:is([data-intro='launch'], [data-intro='reveal']) .in-bar { animation: in-ba
 .lp2 .lp-hero2 { min-height: 100svh; display: flex; background: radial-gradient(900px 520px at 82% 18%, rgba(79, 147, 161, 0.26), transparent 70%), radial-gradient(700px 420px at 4% 96%, rgba(232, 112, 111, 0.1), transparent 70%), #0f2a37; }
 .lp2 .lp-hero2::before { display: none; }
 .lp2 .lp-hero2 .lp-hero-ribbons { top: auto; bottom: 0; height: 66%; opacity: 0.62; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%); }
-.lp2 .lp-hero2 .lp-hero-in { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1260px; margin: 0 auto; padding: 120px 24px 170px; text-align: center; }
-.lp2 .lp-hero2 h1 { font-size: clamp(36px, 4.5vw, 66px); line-height: 1.05; }
+.lp2 .lp-hero2 .lp-hero-in { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1400px; margin: 0 auto; padding: 120px 24px 170px; text-align: center; }
+.lp2 .lp-hero2 h1 { font-size: clamp(38px, 5.4vw, 84px); line-height: 1.03; letter-spacing: -0.036em; }
 @media (min-width: 900px) { .lp2 .lp-hero2 h1 span.h1-l1, .lp2 .lp-hero2 .lp-h1-2 { white-space: nowrap; } }
 .lp2 .lp-hero2 .h1-l1 { display: block; }
-.lp2 .lp-hero2 .lp-h1-2 { position: relative; display: block; width: fit-content; max-width: 100%; margin: 6px auto 0; padding-bottom: 22px; color: #f6b9b1; }
-.lp2 .lp-hero2 .lp-lead { text-wrap: balance; max-width: 33em; margin: 26px auto 0; font-size: clamp(17px, 1.65vw, 20.5px); }
+.lp2 .lp-hero2 .lp-h1-2 { position: relative; display: block; width: fit-content; max-width: 100%; margin: 8px auto 0; padding-bottom: 38px; color: #f6b9b1; }
+.lp2 .lp-hero2 .lp-lead { text-wrap: balance; max-width: 30em; margin: 30px auto 0; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.5; color: #cfdfe3; }
+.lp2 .lp-hero2 .lead-2 { display: block; margin-top: 0.45em; }
+.lp2 .lp-hero2 .em-mint { color: #9fd3bf; font-weight: 600; }
+.lp2 .lp-hero2 .em-white { color: #fff; font-weight: 600; }
+.lp2 .lp-hero2 .em-coral { color: #f6b9b1; font-weight: 600; }
 .lp2 .lp-hero2 .lp-cta { justify-content: center; }
-.h1-wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 14px; overflow: visible; }
+.h1-wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; overflow: visible; }
 .h1-wave path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.h1-wave .w2 { opacity: 0.6; }
+.h1-wave .w3 { opacity: 0.35; }
 .wz { display: inline-block; }
+
+/* Un resplandor detrás del eslogan y un botón principal con presencia */
+.lp2 .lp-hero2 .lp-hero-in { position: relative; }
+.lp2 .lp-hero2 .lp-hero-in::before { content: ''; position: absolute; left: 50%; top: 4%; width: min(1100px, 92%); height: 46%; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(95, 163, 160, 0.26), transparent 72%), radial-gradient(40% 50% at 78% 70%, rgba(232, 112, 111, 0.09), transparent 72%); filter: blur(10px); z-index: -1; }
+.lp2 .lp-hero2 .lp-btn-go { display: inline-flex; align-items: center; gap: 10px; padding: 17px 30px; font-size: 17px; box-shadow: 0 20px 44px -16px rgba(232, 112, 111, 0.6); }
+.lp2 .lp-hero2 .lp-btn-go svg { width: 18px; height: 18px; transition: transform 0.25s var(--ease); }
+.lp2 .lp-hero2 .lp-btn-go:hover svg { transform: translateX(4px); }
+.lp2 .lp-hero2 .lp-btn-ghost { padding: 17px 28px; font-size: 17px; }
+.lp2 .lp-hero2 .lp-note { color: #a9bec5; }
 
 /* Antes de la entrada, todo escondido; al revelar, cada palabra sube y se enfoca */
 html:is([data-intro='play'], [data-intro='launch']) .wz, html:is([data-intro='play'], [data-intro='launch']) .rv-fade { opacity: 0; }
 html[data-intro='play'] .lp2 .lp-hero2 .lp-hero-ribbons { opacity: 0; }
 html:is([data-intro='reveal'], [data-intro='done']) .wz { animation: rv-word 1s var(--ease) calc(0.05s + var(--i) * 0.075s) both; }
-html:is([data-intro='reveal'], [data-intro='done']) .wz-p { animation: rv-soft 0.7s ease calc(1.35s + var(--i) * 0.036s) both; }
-html:is([data-intro='reveal'], [data-intro='done']) .rv-fade { animation: rv-up 0.9s var(--ease) 2.85s both; }
-html:is([data-intro='reveal'], [data-intro='done']) .rv-fade + .rv-fade { animation-delay: 3.05s; }
-html:is([data-intro='reveal'], [data-intro='done']) .h1-wave path { animation: h1-draw 1.4s var(--ease) 1.25s forwards; }
+html:is([data-intro='reveal'], [data-intro='done']) .wz-p { animation: rv-soft 0.7s ease calc(1.35s + var(--i) * 0.045s) both; }
+html:is([data-intro='reveal'], [data-intro='done']) .rv-fade { animation: rv-up 0.9s var(--ease) 3.0s both; }
+html:is([data-intro='reveal'], [data-intro='done']) .rv-fade + .rv-fade { animation-delay: 3.25s; }
+html:is([data-intro='reveal'], [data-intro='done']) .h1-wave path { animation: h1-draw 1.5s var(--ease) 1.25s forwards; }
+html:is([data-intro='reveal'], [data-intro='done']) .h1-wave .w2 { animation-delay: 1.5s; }
+html:is([data-intro='reveal'], [data-intro='done']) .h1-wave .w3 { animation-delay: 1.75s; }
 html:is([data-intro='reveal'], [data-intro='done']) .lp-hero-ribbons { animation: hero-in 2.2s var(--ease) both; }
 html:is([data-intro='launch'], [data-intro='reveal']) .lp-hero-ribbons { animation: hero-in 2.2s var(--ease) both; }
 html:is([data-intro='skip']) .h1-wave path, html:not([data-intro]) .h1-wave path { animation: h1-draw 1.3s var(--ease) 0.4s forwards; }
+html:is([data-intro='skip']) .h1-wave .w2, html:not([data-intro]) .h1-wave .w2 { animation-delay: 0.6s; }
+html:is([data-intro='skip']) .h1-wave .w3, html:not([data-intro]) .h1-wave .w3 { animation-delay: 0.8s; }
 @keyframes rv-word { from { opacity: 0; transform: translateY(0.6em) rotate(2.5deg); filter: blur(9px); } 60% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes rv-soft { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes rv-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
