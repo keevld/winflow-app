@@ -20,7 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   const sb = await createServiceClient()
   const { data: p } = await sb
     .from('proposals')
-    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name, prospect_industry, prospect_website, design_theme, design_motion, design_format, design_world, design_seed')
+    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name, prospect_title, prospect_industry, prospect_website, design_theme, design_motion, design_format, design_world, design_seed')
     .eq('public_slug', slug)
     .maybeSingle()
   const isIntro = p?.proposal_type !== 'commercial'
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     : null
 
   const hash = createHash('sha1')
-    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, art, 'v8']))
+    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, art, p.prospect_title, p.prospect_name, 'v9']))
     .digest('hex')
     .slice(0, 16)
   const path = `commercial-pdf/${p.id}/${hash}.pdf`

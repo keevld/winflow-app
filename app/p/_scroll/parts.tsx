@@ -47,6 +47,8 @@ export interface Ctx {
 export interface WorldDef {
   /** Variables CSS propias del mundo (paleta, rotaciones, etc.), derivadas de la semilla. */
   vars: (seed: string, brand: string) => Style
+  /** Color de fondo de la portada (para decidir si el logo va directo, en versión clara o sobre placa). */
+  surface: (seed: string, brand: string) => string
   Cover: (props: { c: Ctx }) => ReactNode
   Section: (props: { s: Slide; i: number; k: number; c: Ctx }) => ReactNode
 }

@@ -5,7 +5,7 @@ import ViewTracker from './ViewTracker'
 import CommercialDocument from './CommercialDocument'
 import IntroDocument from './IntroDocument'
 import DeckDocument from './DeckDocument'
-import ScrollDocument from '../_scroll/ScrollDocument'
+import ScrollDocument, { coverSurface } from '../_scroll/ScrollDocument'
 import { resolveArt } from '@/lib/art'
 import { getTheme, resolveTheme, SURFACE_HEX, type MotionMode } from '@/lib/themes'
 import { luminance } from '@/lib/color'
@@ -123,6 +123,8 @@ export default async function PublicProposalPage({
         sender: { industry: agency?.industry, company: agency?.company_name, website: agency?.website },
       })
       if (art) {
+        // El logo va directo sobre el color de la portada; si es oscuro y la portada también, se usa su versión en blanco (sin placa).
+        const scrollLogoLight = logo && logoNeedsLightVariant(luminance(coverSurface(art, brandColor)), logoLumValue, !!logoBgValue) ? await logoOnDark(logo) : null
         return (
           <>
             <ViewTracker slug={slug} disabled={isPreview || isPrint} />
@@ -132,6 +134,7 @@ export default async function PublicProposalPage({
               logo={logo}
               logoLum={logoLumValue}
               logoBg={logoBgValue}
+              logoLight={scrollLogoLight}
               art={art}
               motion={proposal.design_motion === 'serious' ? 'serious' : 'dynamic'}
               isPrint={isPrint}

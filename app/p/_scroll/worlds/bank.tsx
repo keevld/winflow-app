@@ -51,17 +51,15 @@ function Cover({ c }: { c: Ctx }) {
       <div className="sx-in bk-cover-in">
         <div className="bk-top">
           <LogoMark p={p} surface={pal.dark} />
-          <span className="bk-doctype sx-r" style={d(0)}>Propuesta de servicios</span>
         </div>
         <div className="bk-cover-main">
-          <p className="bk-label sx-r" style={d(2)}>Preparada para</p>
           <h1 className={`bk-title${forWhom.length > 14 ? ' bk-title--long' : forWhom.length <= 6 ? ' bk-title--short' : ''}`}><Words text={forWhom} /></h1>
           <span className="bk-rule sx-r" style={d(6)} aria-hidden />
           {p.product && <p className="bk-product sx-r" style={d(7)}>{p.product}</p>}
         </div>
         <dl className="bk-ledger sx-r" style={d(8)}>
           {p.prospectName && <div><dt>Atención</dt><dd>{p.prospectName}{p.prospectTitle ? <small>{p.prospectTitle}</small> : null}</dd></div>}
-          {p.agencyName && <div><dt>Preparada por</dt><dd>{p.agencyName}</dd></div>}
+          {p.agencyName && <div><dt>De parte de</dt><dd>{p.agencyName}</dd></div>}
           {p.issuedAt && <div><dt>Fecha</dt><dd>{longDate(p.issuedAt)}</dd></div>}
         </dl>
         <span className="bk-scroll" aria-hidden><i /></span>
@@ -207,4 +205,4 @@ function bankVars(seed: string): Style {
   } as Style
 }
 
-export const bank: WorldDef = { vars: bankVars, Cover, Section: props => Section(props) }
+export const bank: WorldDef = { vars: bankVars, surface: seed => palette(seed).dark, Cover, Section: props => Section(props) }

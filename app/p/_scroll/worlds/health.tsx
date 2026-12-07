@@ -93,7 +93,6 @@ function Cover({ c }: { c: Ctx }) {
       <div className="sx-in hl-cover-in">
         <div className="hl-cover-text">
           <div className="hl-top"><LogoMark p={p} surface={pal.paper} /></div>
-          <p className="hl-chip sx-r" style={d(0)}><i aria-hidden />Propuesta</p>
           <h1 className={`hl-title${forWhom.length > 14 ? ' hl-title--long' : ''}`}><Words text={forWhom} /></h1>
           {p.product && <p className="hl-product sx-r" style={d(6)}>{p.product}</p>}
           <dl className="hl-meta sx-r" style={d(8)}>
@@ -228,4 +227,4 @@ function vars(seed: string): Style {
   } as Style
 }
 
-export const health: WorldDef = { vars, Cover, Section: props => Section(props) }
+export const health: WorldDef = { vars, surface: seed => palette(seed).paper, Cover, Section: props => Section(props) }

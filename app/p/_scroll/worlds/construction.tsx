@@ -46,7 +46,6 @@ function Cover({ c }: { c: Ctx }) {
       <div className="sx-in cn-cover-in">
         <div className="cn-top">
           <LogoMark p={p} surface={pal.concrete} />
-          <span className="cn-chip sx-r" style={d(0)}>Plano de propuesta</span>
         </div>
         <div className="cn-cover-main">
           <h1 className={`cn-title${forWhom.length > 16 ? ' cn-title--long' : ''}`}><Words text={forWhom} /></h1>
@@ -205,4 +204,4 @@ function vars(seed: string): Style {
   return { '--cn-ink': pal.ink, '--cn-concrete': pal.concrete, '--cn-concrete2': pal.concrete2, '--cn-sig': pal.sig } as Style
 }
 
-export const construction: WorldDef = { vars, Cover, Section: props => Section(props) }
+export const construction: WorldDef = { vars, surface: seed => palette(seed).concrete, Cover, Section: props => Section(props) }

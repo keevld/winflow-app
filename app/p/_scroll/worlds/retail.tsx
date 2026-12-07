@@ -78,7 +78,6 @@ function Cover({ c }: { c: Ctx }) {
       <div className="sx-in rt-cover-in">
         <div className="rt-top">
           <LogoMark p={p} surface={p.color} />
-          <span className="rt-chip sx-r" style={d(0)}>Propuesta para {c.first || forWhom}</span>
         </div>
         <h1 className={`rt-title${forWhom.length > 12 ? ' rt-title--long' : forWhom.length <= 8 && words.length === 1 ? ' rt-title--short' : ''}`}>
           {words.map((w, j) => <span key={j} className="rt-line"><Words text={w} start={j * 3} /></span>)}
@@ -220,5 +219,5 @@ function retailVars(seed: string, brand: string): Style {
   return { '--r-a': pp.a, '--r-b': pp.b, '--r-ink': '#0c0c0e', '--r-paper': '#f4efe6', '--r-a-on': onColor(pp.a), '--r-b-on': onColor(pp.b) } as Style
 }
 
-export const retail: WorldDef = { vars: retailVars, Cover, Section: props => Section(props) }
+export const retail: WorldDef = { vars: retailVars, surface: () => '#ffffff', Cover, Section: props => Section(props) }
 void pick

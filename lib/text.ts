@@ -85,3 +85,38 @@ export function hostEmailLogo(html: string, logoUrl: string): string {
   const safe = logoUrl.replace(/"/g, '%22')
   return html.replace(/src="data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+"/i, `src="${safe}"`)
 }
+
+const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// Correo de respaldo para cuando la generación no trajo cuerpo (email_html vacío): saludo corto, una línea de contexto y
+// el pie con el marcador que injectViewLink usa para colocar el botón grande "Ver la propuesta". No afirma nada del prospecto.
+export function buildFallbackEmail(o: {
+  agencyName: string
+  prospectName: string | null
+  prospectCompany: string | null
+  color: string
+  logoUrl: string | null
+  hasPdf: boolean
+}): string {
+  const brand = isHex(o.color) ? o.color : '#111827'
+  const on = onColor(brand)
+  const first = (o.prospectName ?? '').trim().split(/\s+/)[0]
+  const hello = first ? `Hola ${escHtml(first)},` : 'Hola,'
+  const company = (o.prospectCompany ?? '').trim()
+  const lead = company
+    ? `Gracias por tu tiempo. Con lo que platicamos preparamos esta propuesta para ${escHtml(company)}.`
+    : 'Gracias por tu tiempo. Con lo que platicamos preparamos esta propuesta.'
+  const head = o.logoUrl
+    ? `<img src="${o.logoUrl.replace(/"/g, '%22')}" alt="${escHtml(o.agencyName)}" height="32" style="display:block;height:32px;width:auto;border:0">`
+    : `<span style="font-family:Georgia,'Times New Roman',serif;font-size:21px;color:${on}">${escHtml(o.agencyName)}</span>`
+  return `<div style="background:#f3f1ec;padding:28px 12px;font-family:Helvetica,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;margin:0 auto;border-collapse:collapse">
+<tr><td style="background:${brand};padding:24px 32px;border-radius:14px 14px 0 0">${head}</td></tr>
+<tr><td style="background:#ffffff;padding:32px 32px 30px;border-radius:0 0 14px 14px;color:#1b1a18;font-size:16px;line-height:1.6">
+<p style="margin:0 0 16px">${hello}</p>
+<p style="margin:0 0 26px;color:#36322d">${lead}</p>
+<p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#6b7280">${o.hasPdf ? 'También la encuentras adjunta en PDF. ' : ''}Si tienes dudas, responde a este correo.</p>
+</td></tr>
+<tr><td style="padding:16px 8px 0;text-align:center;font-size:12px;color:#8a847b">${escHtml(o.agencyName)}</td></tr>
+</table></div>`
+}

@@ -79,7 +79,8 @@ export async function logoOnDark(dataUri: string): Promise<string | null> {
       const max = Math.max(r, g, b)
       const sat = max === 0 ? 0 : (max - Math.min(r, g, b)) / max
       const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
-      if (sat < 0.35 && lum < 0.55) { out[i * 4] = 255; out[i * 4 + 1] = 255; out[i * 4 + 2] = 255 }
+      // Los casi negros (por ejemplo 2,2,1) dan saturación alta por redondeo: se tratan como gris aunque sat sea grande.
+      if ((sat < 0.35 && lum < 0.55) || max < 70) { out[i * 4] = 255; out[i * 4 + 1] = 255; out[i * 4 + 2] = 255 }
     }
     const png = await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer()
     return `data:image/png;base64,${png.toString('base64')}`

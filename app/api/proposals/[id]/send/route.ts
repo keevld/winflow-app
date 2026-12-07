@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sanitizeEmailHtml, injectViewLink, hostEmailLogo } from '@/lib/text'
+import { sanitizeEmailHtml, injectViewLink, hostEmailLogo, buildFallbackEmail } from '@/lib/text'
 import { logoLuminance, logoBackground, logoNeedsLightVariant } from '@/lib/logo'
 import { luminance } from '@/lib/color'
 import { sanitizeContent } from '@/lib/commercial'
@@ -210,14 +210,22 @@ ${when ? `<p style="margin:0 0 6px;font-size:14px;color:#6a645c">Vigente hasta e
       await revertToReady()
       return NextResponse.json({ error: 'La propuesta no tiene PDF generado' }, { status: 400 })
     }
+    // Si la generación no trajo cuerpo de correo, sale uno corto de respaldo en vez de un botón suelto.
+    const baseHtml = (full.email_html ?? '').trim()
+      ? (full.email_html as string)
+      : buildFallbackEmail({ agencyName: agency?.company_name ?? '', prospectName: full.prospect_name, prospectCompany: full.prospect_company, color, logoUrl: null, hasPdf: !!pdfUrl })
     html = viewUrl
-      ? injectViewLink(full.email_html ?? '', viewUrl, brand?.primary_color ?? '')
-      : (full.email_html ?? '')
+      ? injectViewLink(baseHtml, viewUrl, brand?.primary_color ?? '')
+      : baseHtml
     if (full.public_slug && brand?.logo_base64) {
       const lum = await logoLuminance(brand.logo_base64)
       const bg = await logoBackground(brand.logo_base64)
       const light = logoNeedsLightVariant(luminance(color), lum, !!bg)
-      html = hostEmailLogo(html, `${appOrigin(new URL(req.url).origin)}/api/public/proposals/${full.public_slug}/logo${light ? '?v=light' : ''}`)
+      const logoSrc = `${appOrigin(new URL(req.url).origin)}/api/public/proposals/${full.public_slug}/logo${light ? '?v=light' : ''}`
+      html = (full.email_html ?? '').trim()
+        ? hostEmailLogo(html, logoSrc)
+        : buildFallbackEmail({ agencyName: agency?.company_name ?? '', prospectName: full.prospect_name, prospectCompany: full.prospect_company, color, logoUrl: logoSrc, hasPdf: !!pdfUrl })
+      if (!(full.email_html ?? '').trim() && viewUrl) html = injectViewLink(html, viewUrl, brand?.primary_color ?? '')
     }
     subject = full.email_subject || `Propuesta para ${full.prospect_company ?? 'tu empresa'}`
   }

@@ -414,9 +414,9 @@ export default function ProposalPage() {
                         <details>
                           <summary className="cursor-pointer">
                             <span className="font-semibold">
-                              Corregimos {proposal.verification.changes.length} {proposal.verification.changes.length === 1 ? 'frase' : 'frases'} automáticamente.
+                              Corregimos {proposal.verification.changes.length} {proposal.verification.changes.length === 1 ? 'detalle' : 'detalles'} automáticamente.
                             </span>{' '}
-                            <span className="opacity-80">La IA escribió algo que no está en tu información (una cifra, un dato o una promesa) y ya lo quitamos. Ver qué cambió</span>
+                            <span className="opacity-80">Quitamos o arreglamos cifras, promesas o frases sin respaldo, y errores de ortografía en los datos del prospecto. Ver qué cambió</span>
                           </summary>
                           <ul className="mt-3 space-y-3">
                             {proposal.verification.changes.map((c, i) => (

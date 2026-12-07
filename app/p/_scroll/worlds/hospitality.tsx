@@ -106,7 +106,6 @@ function Cover({ c }: { c: Ctx }) {
       <div className="sx-in hs-cover-in">
         <div className="hs-cover-text">
           <div className="hs-top"><LogoMark p={p} surface={pal.dark} /></div>
-          <p className="hs-kicker sx-r" style={d(0)}><span aria-hidden>—</span> Propuesta <span aria-hidden>—</span></p>
           <h1 className={`hs-title${forWhom.length > 14 ? ' hs-title--long' : ''}`}><Words text={forWhom} /></h1>
           {p.product && <p className="hs-product sx-r" style={d(6)}>{p.product}</p>}
           <dl className="hs-meta sx-r" style={d(8)}>
@@ -242,4 +241,4 @@ function vars(seed: string): Style {
   } as Style
 }
 
-export const hospitality: WorldDef = { vars, Cover, Section: props => Section(props) }
+export const hospitality: WorldDef = { vars, surface: seed => palette(seed).dark, Cover, Section: props => Section(props) }
