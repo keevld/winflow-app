@@ -32,6 +32,9 @@ export default function ProposalPage() {
   const [outcomeError, setOutcomeError] = useState('')
   const [lostReason, setLostReason] = useState('')
   const [askingLost, setAskingLost] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const verifyStartedRef = useRef(false)
   const [verifyError, setVerifyError] = useState('')
@@ -267,6 +270,22 @@ export default function ProposalPage() {
       setSendError(err instanceof Error ? err.message : 'Error desconocido')
     } finally {
       setSending(false)
+    }
+  }
+
+  // Borra la propuesta (y su enlace, aperturas y seguimientos). Deja de contar en las estadísticas.
+  async function handleDelete() {
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      const res = await fetch(`/api/proposals/${id}`, { method: 'DELETE' })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(json.error ?? 'No se pudo borrar la propuesta')
+      router.push('/dashboard')
+      router.refresh()
+    } catch (err: unknown) {
+      setDeleteError(err instanceof Error ? err.message : 'Error desconocido')
+      setDeleting(false)
     }
   }
 
@@ -713,6 +732,32 @@ export default function ProposalPage() {
           </aside>
         </div>
       )}
+
+      {/* Borrar propuesta */}
+      <div className="border-t border-gray-100 pt-5">
+        {!confirmingDelete ? (
+          <button type="button" onClick={() => setConfirmingDelete(true)} className="text-sm text-gray-500 underline hover:text-red-600">
+            Borrar propuesta
+          </button>
+        ) : (
+          <div className="max-w-xl rounded-xl border border-red-200 bg-red-50 p-4">
+            <p className="text-sm font-semibold text-red-800">¿Borrar la propuesta para {proposal.prospect_company}?</p>
+            <p className="mt-1 text-sm text-red-700">
+              {isSent
+                ? 'Ya se envió: el enlace que recibió tu cliente dejará de abrir. '
+                : 'Todavía no se envió. '}
+              Se eliminan también sus aperturas, seguimientos y PDF, y deja de contar en tus estadísticas. No se puede deshacer.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" disabled={deleting} onClick={handleDelete} aria-busy={deleting} className="rounded-lg bg-red-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60">
+                {deleting ? 'Borrando…' : 'Sí, borrar'}
+              </button>
+              <button type="button" disabled={deleting} onClick={() => { setConfirmingDelete(false); setDeleteError('') }} className="text-sm text-gray-600 underline hover:text-gray-900">Cancelar</button>
+            </div>
+            {deleteError && <p className="mt-2 text-sm text-red-700">{deleteError}</p>}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
