@@ -94,6 +94,26 @@ La configuración inicial parte de tu sitio web y toma unos 5 minutos. El primer
 $0 MXN|Primer mes
 1 página|Por propuesta`
 
+const CLINICA = `Dra. Velasco, en Clínica Dental Sonrisa Norte cada primera consulta es una promesa de confianza, y la propuesta que sale de una llamada con un paciente nuevo debería sentirse igual de cuidada que el consultorio.
+
+Hoy, cuando alguien pide información sobre ortodoncia, implantes o un blanqueamiento, el equipo termina la llamada y manda un presupuesto armado a mano, o peor, un mensaje suelto por WhatsApp. Mientras tanto, el paciente sigue comparando con otras clínicas. Winflow arma la propuesta con lo que se habló y con lo que ya está en tu sitio: tratamiento, etapas y condiciones claras, sin prometer resultados que no corresponden. Tu equipo la revisa antes de enviarla.
+
+Esto es lo que cambia en la práctica:
+
+- **Presupuesto al terminar la llamada:** llega mientras el paciente todavía está decidiendo, con el tono cálido de la clínica.
+- **Aviso de apertura:** sabes cuándo la vieron y a quién conviene llamar primero.
+- **Seguimiento amable:** recordatorios que tu equipo aprueba, para que ningún tratamiento se quede en pausa por falta de contacto.
+- **Un estilo para cada caso:** cada propuesta se ve cuidada y pensada para quien la recibe.
+
+La configuración parte de tu sitio web y toma unos 5 minutos. El primer mes del piloto es gratis y no pedimos tarjeta.
+
+¿Armamos esta semana el presupuesto de tu próximo paciente y lo ves terminado antes de colgar?
+
+---METRICAS---
+5 min|Config. inicial
+$0 MXN|Primer mes
+24 h|Primer seguimiento`
+
 export const FIXTURES: Record<World, Fixture> = {
   bank: {
     world: 'bank', label: 'Banco · LGT (texto real)', color: '#2d6f86', agencyName: 'Winflow',
@@ -114,5 +134,10 @@ export const FIXTURES: Record<World, Fixture> = {
     world: 'construction', label: 'Constructora · Altavista (ejemplo)', color: '#0b6bcb', agencyName: 'Winflow',
     prospectName: 'Ing. Salgado', prospectTitle: 'Director de desarrollo', prospectCompany: 'Constructora Altavista', prospectIndustry: 'Construcción',
     product: 'Piloto fundador de Winflow', text: ALTAVISTA,
+  },
+  health: {
+    world: 'health', label: 'Clínica dental · Sonrisa Norte (ejemplo)', color: '#12a3a0', agencyName: 'Winflow',
+    prospectName: 'Dra. Velasco', prospectTitle: 'Directora', prospectCompany: 'Clínica Dental Sonrisa Norte', prospectIndustry: 'Salud dental',
+    product: 'Piloto fundador de Winflow', text: CLINICA,
   },
 }

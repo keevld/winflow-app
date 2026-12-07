@@ -3,10 +3,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-// Dos propuestas de ejemplo, cada una con el diseño que Winflow propone para su industria. Se detiene con el botón o al elegir una.
+// Tres propuestas de ejemplo, cada una con el diseño que Winflow propone para su industria. Se detiene con el botón o al elegir una.
 const STYLES = [
   { key: 'altavista', name: 'Constructora Altavista', tag: 'Construcción', text: 'Winflow lee que es una constructora y arma una hoja de plano: cuadrícula, volúmenes a trazo y cotas.', alt: 'Propuesta de ejemplo para una constructora: portada tipo plano con cuadrícula, edificios a trazo y franjas de seguridad' },
   { key: 'marlen', name: 'Casa Marlén', tag: 'Restaurantes y eventos', text: 'Winflow lee que es un restaurante y propone un menú: serifas, arco dorado y mucho aire.', alt: 'Propuesta de ejemplo para un restaurante: portada oscura con un arco dorado y tipografía serif' },
+  { key: 'clinica', name: 'Clínica Sonrisa Norte', tag: 'Salud y clínicas', text: 'Winflow lee que es una clínica dental y propone un diseño sereno: aqua, formas suaves y esquinas redondeadas.', alt: 'Propuesta de ejemplo para una clínica dental: portada luminosa en tonos aqua con una muela y tarjetas de esquinas redondeadas' },
 ]
 
 const MS = 5200

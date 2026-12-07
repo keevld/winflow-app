@@ -272,11 +272,11 @@ html:is([data-intro='skip']) .h1-wave .w3, html:not([data-intro]) .h1-wave .w3 {
 }
 @media (max-width: 960px) {
   .rl { grid-template-columns: 1fr; gap: 28px; }
-  .rl-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rl-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .rl-list button span { display: none !important; }
-  .rl-list button[role='tab'] { padding: 10px 8px 13px; text-align: center; justify-items: center; }
-  .rl-list b { font-size: 14.5px; line-height: 1.2; }
-  .rl-list em { font-size: 10.5px; padding: 3px 8px; margin-bottom: 4px; }
+  .rl-list button[role='tab'] { padding: 10px 4px 13px; text-align: center; justify-items: center; }
+  .rl-list b { font-size: 14px; line-height: 1.2; }
+  .rl-list em { font-size: 9.5px; letter-spacing: 0.03em; padding: 3px 6px; margin-bottom: 4px; max-width: 100%; text-align: center; }
   .rl-toggle { grid-column: 1 / -1; justify-self: center; margin: 6px 0 0; }
 }
 @media (max-width: 860px) {

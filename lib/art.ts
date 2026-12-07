@@ -1,15 +1,16 @@
 // Dirección de arte de una propuesta: en qué «mundo» visual se presenta y la semilla que hace única a cada una.
 // Hoy el mundo lo elige un clasificador por palabras clave; después lo propondrá la IA con este mismo formato.
 
-export type World = 'bank' | 'retail' | 'hospitality' | 'construction'
+export type World = 'bank' | 'retail' | 'hospitality' | 'construction' | 'health'
 
-export const WORLDS: World[] = ['bank', 'retail', 'hospitality', 'construction']
+export const WORLDS: World[] = ['bank', 'retail', 'hospitality', 'construction', 'health']
 
 export const WORLD_LABEL: Record<World, string> = {
   bank: 'Banca y finanzas',
   retail: 'Calzado y moda',
   hospitality: 'Restaurantes y hospitalidad',
   construction: 'Construcción e inmobiliario',
+  health: 'Salud y clínicas',
 }
 
 export interface ArtDirection {
@@ -48,6 +49,7 @@ export function pick<T>(rnd: () => number, list: readonly T[]): T {
 
 const RULES: [World, RegExp][] = [
   ['bank', /banc|banco|financ|fintech|inversi|patrimon|asegur|seguro|fondo|capital|cr[eé]dito|wealth|gesti[oó]n de activos|afore|fiduci|burs[aá]til|casa de bolsa|private/i],
+  ['health', /dent[ai]|dentista|odont|ortodon|cl[ií]nic|consultorio|m[eé]dic|salud|doctor|hospital(?!idad)|pediatr|dermat|oftalm|cirug[ií]|fisioter|quiropr|psic[oó]log|nutri[cç]|veterinar|bienestar|laboratorio cl|farmac|wellness/i],
   ['hospitality', /restaur|gastron|comida|caf[eé]|cafeter|cocina|chef|hotel|hosped|pasteler|panader|taquer|cervec|vin[oí]cola|catering|food|bar\b|turismo|hospitality/i],
   ['construction', /construc|inmobil|arquitect|ingenier|desarroll|vivienda|bienes ra|infraestruct|urban|contratista|remodel|obra\b|real estate/i],
   ['retail', /calzado|zapat|sneaker|retail|moda|ropa|tienda|e-?commerce|deport|vestir|accesorio|joyer|cosm[eé]t|belleza|consumo|textil|marca de/i],
