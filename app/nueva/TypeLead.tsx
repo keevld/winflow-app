@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
 
 // El párrafo del arranque se escribe solo, letra por letra. Lo importante sale del texto corriente: cuando llega
-// una frase clave, aparece más grande y más clara, y después se marca con una pincelada del degradado de la marca.
+// una frase clave, al terminar de escribirla, salta de la pantalla (crece de golpe, rebota y se enciende) y se queda grande y clara.
 // Todo el tiempo se calcula aquí (determinista, igual en servidor y cliente) y la animación la mueve el CSS con --t.
 
 type Seg = { t: string; em?: boolean }
@@ -11,16 +11,16 @@ const LINES: Seg[][] = [
     { t: 'Winflow aprende ' },
     { t: 'cómo habla tu agencia', em: true },
     { t: ' y convierte lo que te contó el prospecto en ' },
-    { t: 'una propuesta hecha para él', em: true },
-    { t: ', con tu marca y precios claros.' },
+    { t: 'una propuesta hecha para él,', em: true },
+    { t: ' con tu marca y precios claros.' },
   ],
-  [{ t: 'Después le da ' }, { t: 'seguimiento por ti', em: true }, { t: '.' }],
+  [{ t: 'Después le da ' }, { t: 'seguimiento por ti.', em: true }],
 ]
 
 const FULL = LINES.map(l => l.map(s => s.t).join('')).join(' ')
 
-const STEP = 15 // ms por letra
-const jitter = (n: number) => ((n * 37) % 5) * 7 // un poco de irregularidad, siempre la misma
+const STEP = 13 // ms por letra
+const jitter = (n: number) => ((n * 37) % 5) * 4 // un poco de irregularidad, siempre la misma
 
 type Out = { ch: string; at: number; gap: number; last?: boolean }
 type Chunk = { em: boolean; chars: Out[]; end: number }
@@ -32,18 +32,19 @@ function plan(): { lines: Chunk[][] } {
   for (const line of LINES) {
     const chunks: Chunk[] = []
     for (const seg of line) {
-      if (seg.em) t += 150 // una pausa corta antes de la frase clave
+      if (seg.em) t += 130 // una pausa corta antes de la frase clave
       const chars: Out[] = []
       for (const ch of seg.t) {
         const at = t
-        t += STEP + jitter(n++) + (ch === ',' || ch === '.' ? 240 : 0)
+        t += STEP + jitter(n++) + (ch === ',' || ch === '.' ? 200 : 0)
         chars.push({ ch, at, gap: t - at })
       }
-      if (seg.em) t += 140
-      chunks.push({ em: !!seg.em, chars, end: t })
+      const end = t // la frase clave "salta" justo cuando se termina de escribir
+      if (seg.em) t += 330 // y se deja respirar un instante antes de seguir escribiendo
+      chunks.push({ em: !!seg.em, chars, end })
     }
     lines.push(chunks)
-    t += 420 // pausa entre renglones
+    t += 320 // pausa entre renglones
   }
   const lastLine = lines[lines.length - 1]
   const lastChunk = lastLine[lastLine.length - 1]

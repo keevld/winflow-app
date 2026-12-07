@@ -94,6 +94,20 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
           </div>
         </section>
 
+        {/* ── Estilos de propuesta ── */}
+        <section className="sty" id="estilos">
+          <FlowField count={12} tone="light" className="sty-waves" seed={3.3}/>
+          <div className="sty-in">
+            <div className="sty-head">
+              <h2>Cada propuesta, hecha para la industria de tu prospecto.</h2>
+              <p className="lp-sub">
+                Winflow lee a qué se dedica tu prospecto y propone un diseño propio para su sector, con tu logo y tus colores. Tú puedes cambiarlo.
+              </p>
+            </div>
+            <Reel />
+          </div>
+        </section>
+
         {/* ── Problema: un hilo que se rompe ── */}
         <section className="pb" id="problema">
           <h2>Un trato casi nunca se pierde en la llamada. Se pierde en lo que viene después.</h2>
@@ -242,20 +256,6 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
                 <div className="lp-conn-now"><span className="lp-badge ok">Disponible hoy</span><b>Notas o transcripción pegadas</b></div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* ── Estilos de propuesta ── */}
-        <section className="sty" id="estilos">
-          <FlowField count={12} tone="light" className="sty-waves" seed={3.3}/>
-          <div className="sty-in">
-            <div className="sty-head">
-              <h2>Cada propuesta, hecha para la industria de tu prospecto.</h2>
-              <p className="lp-sub">
-                Winflow lee a qué se dedica tu prospecto y propone un diseño propio para su sector, con tu logo y tus colores. Tú puedes cambiarlo.
-              </p>
-            </div>
-            <Reel />
           </div>
         </section>
 

@@ -39,8 +39,8 @@ export default function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
         </a>
         <nav aria-label="Principal">
           <a href="#como">Cómo funciona</a>
-          <a href="#producto">Producto</a>
           <a href="#estilos">Estilos</a>
+          <a href="#producto">Producto</a>
           <a href="#piloto">Piloto fundador</a>
           <a href="#preguntas">Preguntas</a>
           <a className="nv2-login" href={loggedIn ? '/panel' : '/login'}>{loggedIn ? 'Ir a mi panel' : 'Entrar'}</a>
