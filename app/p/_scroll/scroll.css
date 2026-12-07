@@ -135,3 +135,7 @@
   .sx-dock, .sx-progress, .sx-preview { display: none !important; }
   .sx-sec { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* PDF por industria: hoja vertical de 190 × 338 mm (más alta que A4, caben varias secciones por hoja sin cortarlas). La portada ocupa una hoja. */
+.sx[data-print] { --pad-y: clamp(40px, 6vw, 72px); }
+.sx[data-print] .sx-cover, .sx[data-print] .sx-cover .sx-in { min-height: 330mm; }

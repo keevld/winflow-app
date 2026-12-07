@@ -68,7 +68,7 @@ export default function ScrollDocument(p: ScrollProps) {
       bookingUrl={p.bookingUrl}
       agencyName={p.agencyName}
     >
-      {p.isPrint && <style>{'@page{size:A4;margin:0}'}</style>}
+      {p.isPrint && <style>{'@page{size:190mm 338mm;margin:0}'}</style>}
       {p.preview && <div className="sx-preview">Vista previa — así la verá tu cliente.</div>}
       <world.Cover c={c} />
       {all.map((s, i) => {

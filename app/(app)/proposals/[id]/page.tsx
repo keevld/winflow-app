@@ -8,6 +8,7 @@ import type { Proposal } from '@/lib/types'
 import { getEngagementStatus, ENGAGEMENT_TONE_CLASS } from '@/lib/engagement'
 import FollowupsCard from './FollowupsCard'
 import { THEMES, type ThemeId } from '@/lib/themes'
+import { WORLDS, WORLD_LABEL, type World } from '@/lib/art'
 import { BrowserFrame, IconAlert, IconCheck, IconSend, IconShield, Loading, PageHeader, Segmented, Steps } from '../../ui'
 
 const TIMEOUT_MS = 150_000
@@ -41,12 +42,14 @@ export default function ProposalPage() {
   const [designError, setDesignError] = useState('')
 
   // Cambia formato / tema / movimiento de lo que verá el cliente y refresca la vista previa.
-  async function saveDesign(patch: { theme?: ThemeId | null; motion?: 'serious' | 'dynamic'; format?: 'deck' | 'document' }) {
+  async function saveDesign(patch: { theme?: ThemeId | null; motion?: 'serious' | 'dynamic'; format?: 'scroll' | 'deck' | 'document'; world?: World | null; seed?: string | null }) {
     setProposal(p => p ? {
       ...p,
       ...('theme' in patch ? { design_theme: patch.theme ?? null } : {}),
       ...(patch.motion ? { design_motion: patch.motion } : {}),
       ...(patch.format ? { design_format: patch.format } : {}),
+      ...('world' in patch ? { design_world: patch.world ?? null } : {}),
+      ...('seed' in patch ? { design_seed: patch.seed ?? null } : {}),
     } : p)
     setDesignSaving(true)
     setDesignError('')
@@ -522,7 +525,7 @@ export default function ProposalPage() {
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   <div>
                     <p className="mb-1 text-xs text-gray-500">Formato</p>
-                    <Segmented value={proposal.design_format === 'document' ? 'document' : 'deck'} onChange={v => saveDesign({ format: v })} options={[['deck', 'Diapositivas'], ['document', 'Documento']]} />
+                    <Segmented value={proposal.design_format === 'document' ? 'document' : proposal.design_format === 'scroll' ? 'scroll' : 'deck'} onChange={v => saveDesign({ format: v })} options={[['scroll', 'Por industria'], ['deck', 'Diapositivas'], ['document', 'Documento']]} />
                   </div>
                   {proposal.design_format !== 'document' && (
                     <div>
@@ -531,7 +534,40 @@ export default function ProposalPage() {
                     </div>
                   )}
                 </div>
-                {proposal.design_format !== 'document' && (
+                {proposal.design_format === 'scroll' && (
+                  <div>
+                    <p className="mb-1.5 text-xs text-gray-500">Diseño por industria</p>
+                    <div className="flex flex-wrap gap-2">
+                      {([[null, 'Automático'], ...WORLDS.map(w => [w, WORLD_LABEL[w]] as [World, string])] as [World | null, string][]).map(([w, label]) => {
+                        const selected = (proposal.design_world ?? null) === w
+                        return (
+                          <button
+                            key={w ?? 'auto'}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => saveDesign({ world: w })}
+                            className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${selected ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-500'}`}
+                          >
+                            {label}
+                          </button>
+                        )
+                      })}
+                      <button
+                        type="button"
+                        onClick={() => saveDesign({ seed: Math.random().toString(36).slice(2, 8) })}
+                        className="rounded-full border border-dashed border-gray-300 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-gray-500"
+                      >
+                        Otra variante
+                      </button>
+                    </div>
+                    <p className="wf-hint mt-2">
+                      {proposal.design_world
+                        ? 'Diseño elegido por ti. «Otra variante» cambia colores y formas sin cambiar el estilo.'
+                        : `Automático: Winflow lee la industria${proposal.prospect_industry ? ` (${proposal.prospect_industry})` : ''} y diseña la propuesta para ella. Si no reconoce la industria usa el diseño general de diapositivas.`}
+                    </p>
+                  </div>
+                )}
+                {proposal.design_format !== 'document' && proposal.design_format !== 'scroll' && (
                   <div>
                     <p className="mb-1.5 text-xs text-gray-500">Estilo</p>
                     <div className="flex flex-wrap gap-2">

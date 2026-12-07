@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { createServiceClient } from '@/lib/supabase/server'
 import { rateLimit, clientIp, tooMany } from '@/lib/rate-limit'
 import { appOrigin } from '@/lib/app-url'
+import { resolveArt } from '@/lib/art'
 
 export const maxDuration = 60
 
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   const sb = await createServiceClient()
   const { data: p } = await sb
     .from('proposals')
-    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name, design_theme, design_motion, design_format')
+    .select('id, client_id, proposal_type, commercial, proposal_text, valid_until, prospect_company, prospect_name, prospect_industry, prospect_website, design_theme, design_motion, design_format, design_world, design_seed')
     .eq('public_slug', slug)
     .maybeSingle()
   const isIntro = p?.proposal_type !== 'commercial'
@@ -31,11 +32,20 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       .eq('proposal_id', p.id)
       .order('position'),
     sb.from('brand_voice').select('primary_color, logo_base64, about_agency').eq('client_id', p.client_id).maybeSingle(),
-    sb.from('clients').select('company_name, booking_url, calendly_url, contact_name, contact_email, contact_phone').eq('id', p.client_id).maybeSingle(),
+    sb.from('clients').select('company_name, industry, website, design_basis, booking_url, calendly_url, contact_name, contact_email, contact_phone').eq('id', p.client_id).maybeSingle(),
   ])
 
+  // Diseño por industria: mismo cálculo que la página pública, para que el PDF salga con el mismo mundo y variante.
+  const art = isIntro && p.design_format === 'scroll'
+    ? resolveArt({
+        id: p.id, basis: agency?.design_basis, world: p.design_world, seed: p.design_seed,
+        prospect: { industry: p.prospect_industry, company: p.prospect_company, website: p.prospect_website },
+        sender: { industry: agency?.industry, company: agency?.company_name, website: agency?.website },
+      })
+    : null
+
   const hash = createHash('sha1')
-    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, 'v7']))
+    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, art, 'v8']))
     .digest('hex')
     .slice(0, 16)
   const path = `commercial-pdf/${p.id}/${hash}.pdf`
@@ -49,7 +59,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     const origin = appOrigin(new URL(req.url).origin)
     // Diapositivas: una por página en formato 16:9 horizontal. Si PDFShift rechaza el tamaño a medida, se reintenta en Letter horizontal
     // (las diapositivas se ajustan solas a la hoja). Documento: Letter vertical, como siempre.
-    const isDeck = isIntro && p.design_format !== 'document'
+    const isDeck = isIntro && !art && p.design_format !== 'document'
     const convert = (opts: Record<string, unknown>) => fetch('https://api.pdfshift.io/v3/convert/pdf', {
       method: 'POST',
       headers: {
@@ -58,7 +68,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       },
       body: JSON.stringify({ source: `${origin}/p/${slug}?print=1`, use_print: true, delay: 1500, ...opts }),
     })
-    let res = await convert(isDeck ? { format: '338mmx190mm', margin: 0 } : { landscape: false, format: 'Letter' })
+    // Diseño por industria: hoja vertical 190 × 338 mm (la portada ocupa una hoja y las secciones no se cortan). Si PDFShift rechaza el tamaño, A4.
+    let res = await convert(art ? { format: '190mmx338mm', margin: 0 } : isDeck ? { format: '338mmx190mm', margin: 0 } : { landscape: false, format: 'Letter' })
+    if (!res.ok && art) res = await convert({ landscape: false, format: 'A4', margin: 0 })
     if (!res.ok && isDeck) res = await convert({ landscape: true, format: 'Letter', margin: 0 })
     if (!res.ok) return NextResponse.json({ error: 'No se pudo generar el PDF' }, { status: 502 })
     bytes = Buffer.from(await res.arrayBuffer())

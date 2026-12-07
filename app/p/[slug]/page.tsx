@@ -5,6 +5,8 @@ import ViewTracker from './ViewTracker'
 import CommercialDocument from './CommercialDocument'
 import IntroDocument from './IntroDocument'
 import DeckDocument from './DeckDocument'
+import ScrollDocument from '../_scroll/ScrollDocument'
+import { resolveArt } from '@/lib/art'
 import { getTheme, resolveTheme, SURFACE_HEX, type MotionMode } from '@/lib/themes'
 import { luminance } from '@/lib/color'
 import { logoLuminance, logoBackground, logoNeedsLightVariant, logoOnDark } from '@/lib/logo'
@@ -29,7 +31,7 @@ export default async function PublicProposalPage({
 
   const { data: proposal } = await supabase
     .from('proposals')
-    .select('id, client_id, email_html, proposal_text, prospect_title, product, pdf_url, status, prospect_name, prospect_company, opened_at, proposal_type, pricing_mode, commercial, valid_until, accepted_at, accepted_by_name, accepted_option, created_at, sent_at, design_theme, design_motion, design_format')
+    .select('id, client_id, email_html, proposal_text, prospect_title, product, pdf_url, status, prospect_name, prospect_company, opened_at, proposal_type, prospect_industry, prospect_website, pricing_mode, commercial, valid_until, accepted_at, accepted_by_name, accepted_option, created_at, sent_at, design_theme, design_motion, design_format, design_world, design_seed')
     .eq('public_slug', slug)
     .single()
 
@@ -49,7 +51,7 @@ export default async function PublicProposalPage({
   }
 
   const [{ data: agency }, { data: brand }] = await Promise.all([
-    supabase.from('clients').select('company_name, booking_url, calendly_url, contact_name, contact_email, contact_phone').eq('id', proposal.client_id).maybeSingle(),
+    supabase.from('clients').select('company_name, industry, website, design_basis, booking_url, calendly_url, contact_name, contact_email, contact_phone').eq('id', proposal.client_id).maybeSingle(),
     supabase.from('brand_voice').select('primary_color, logo_base64, about_agency').eq('client_id', proposal.client_id).maybeSingle(),
   ])
   const HEX = /^#[0-9a-fA-F]{6}$/
@@ -111,6 +113,43 @@ export default async function PublicProposalPage({
   if (proposal.proposal_text?.trim()) {
     const pdfHref = process.env.PDFSHIFT_API_KEY && !isPrint ? `/api/public/proposals/${slug}/pdf` : null
     const contact = { name: agency?.contact_name ?? null, email: agency?.contact_email ?? null, phone: agency?.contact_phone ?? null }
+
+    // Diseño por industria (formato por defecto de las propuestas nuevas): el mundo visual sale de la industria del prospecto
+    // (o de quien envía, según la cuenta). Si no hay pista clara de industria, se cae al diseño general de diapositivas.
+    if (proposal.design_format === 'scroll') {
+      const art = resolveArt({
+        id: proposal.id, basis: agency?.design_basis, world: proposal.design_world, seed: proposal.design_seed,
+        prospect: { industry: proposal.prospect_industry, company: proposal.prospect_company, website: proposal.prospect_website },
+        sender: { industry: agency?.industry, company: agency?.company_name, website: agency?.website },
+      })
+      if (art) {
+        return (
+          <>
+            <ViewTracker slug={slug} disabled={isPreview || isPrint} />
+            <ScrollDocument
+              text={proposal.proposal_text}
+              color={brandColor}
+              logo={logo}
+              logoLum={logoLumValue}
+              logoBg={logoBgValue}
+              art={art}
+              motion={proposal.design_motion === 'serious' ? 'serious' : 'dynamic'}
+              isPrint={isPrint}
+              agencyName={agency?.company_name ?? ''}
+              prospectName={proposal.prospect_name ?? ''}
+              prospectTitle={proposal.prospect_title ?? ''}
+              prospectCompany={proposal.prospect_company ?? ''}
+              product={proposal.product ?? ''}
+              issuedAt={proposal.sent_at ?? proposal.created_at ?? null}
+              bookingUrl={bookingUrl}
+              contact={contact}
+              preview={isPreview}
+              pdfHref={pdfHref}
+            />
+          </>
+        )
+      }
+    }
 
     // Formato por defecto: diapositivas. «Documento» queda como opción para quien prefiera la carta clásica.
     if (proposal.design_format !== 'document') {

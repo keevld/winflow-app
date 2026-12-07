@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { isThemeId } from '@/lib/themes'
+import { isWorld } from '@/lib/art'
 
-// Diseño de la propuesta que verá el cliente: formato (diapositivas / documento), tema y movimiento.
-// theme = null → «Automático».
+// Diseño de la propuesta que verá el cliente: formato (por industria / diapositivas / documento), estilo por industria, variante, tema y movimiento.
+// theme / world = null → «Automático».
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
@@ -27,8 +28,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     patch.design_motion = body.motion
   }
   if ('format' in body) {
-    if (body.format !== 'deck' && body.format !== 'document') return NextResponse.json({ error: 'Formato no válido' }, { status: 400 })
+    if (body.format !== 'scroll' && body.format !== 'deck' && body.format !== 'document') return NextResponse.json({ error: 'Formato no válido' }, { status: 400 })
     patch.design_format = body.format
+  }
+  if ('world' in body) {
+    if (body.world !== null && !isWorld(body.world)) return NextResponse.json({ error: 'Estilo no válido' }, { status: 400 })
+    patch.design_world = body.world as string | null
+  }
+  if ('seed' in body) {
+    if (body.seed !== null && !(typeof body.seed === 'string' && /^[a-z0-9]{1,16}$/i.test(body.seed))) return NextResponse.json({ error: 'Variante no válida' }, { status: 400 })
+    patch.design_seed = body.seed as string | null
   }
   if (!Object.keys(patch).length) return NextResponse.json({ error: 'Nada que guardar' }, { status: 400 })
 

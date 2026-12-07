@@ -50,8 +50,8 @@ export function pick<T>(rnd: () => number, list: readonly T[]): T {
 const RULES: [World, RegExp][] = [
   ['bank', /banc|banco|financ|fintech|inversi|patrimon|asegur|seguro|fondo|capital|cr[eé]dito|wealth|gesti[oó]n de activos|afore|fiduci|burs[aá]til|casa de bolsa|private/i],
   ['health', /dent[ai]|dentista|odont|ortodon|cl[ií]nic|consultorio|m[eé]dic|salud|doctor|hospital(?!idad)|pediatr|dermat|oftalm|cirug[ií]|fisioter|quiropr|psic[oó]log|nutri[cç]|veterinar|bienestar|laboratorio cl|farmac|wellness/i],
-  ['hospitality', /restaur|gastron|comida|caf[eé]|cafeter|cocina|chef|hotel|hosped|pasteler|panader|taquer|cervec|vin[oí]cola|catering|food|bar\b|turismo|hospitality/i],
-  ['construction', /construc|inmobil|arquitect|ingenier|desarroll|vivienda|bienes ra|infraestruct|urban|contratista|remodel|obra\b|real estate/i],
+  ['hospitality', /restaur|gastron|comida|alimento|bebida|abarrot|pizz|helader|mezcal|tequil|banquete|evento|caf[eé]|cafeter|cocina|chef|hotel|hosped|pasteler|panader|taquer|cervec|vin[oí]cola|catering|food|bar\b|turismo|hospitality/i],
+  ['construction', /construc|inmobil|inmueble|fraccion|terreno|arquitect|ingenier|desarroll|vivienda|bienes ra|infraestruct|urban|contratista|remodel|obra\b|real estate/i],
   ['retail', /calzado|zapat|sneaker|retail|moda|ropa|tienda|e-?commerce|deport|vestir|accesorio|joyer|cosm[eé]t|belleza|consumo|textil|marca de/i],
 ]
 
@@ -61,4 +61,31 @@ export function classifyWorld(...texts: (string | null | undefined)[]): World | 
   if (!hay.trim()) return null
   for (const [world, re] of RULES) if (re.test(hay)) return world
   return null
+}
+
+/** De quién es la industria que decide el diseño: del prospecto (la agencia presenta a sus clientes) o de quien envía (un negocio que usa Winflow para sus propias propuestas). */
+export type DesignBasis = 'prospect' | 'self'
+
+export interface Party {
+  industry?: string | null
+  company?: string | null
+  website?: string | null
+}
+
+function hostOf(url: string | null | undefined): string {
+  if (!url) return ''
+  try { return new URL(/^https?:\/\//i.test(url) ? url : `https://${url}`).hostname.replace(/^www\./, '') } catch { return '' }
+}
+
+/**
+ * Diseño de una propuesta. `world`/`seed` son lo que eligió la persona (null = automático).
+ * Automático: se lee la industria de la parte que manda (`basis`) y la semilla sale del id, así que cada propuesta
+ * se ve distinta pero siempre igual cada vez que se abre. Sin pista clara devuelve `null` (se usa el diseño general).
+ */
+export function resolveArt(o: { id: string; basis?: string | null; prospect: Party; sender: Party; world?: string | null; seed?: string | null }): ArtDirection | null {
+  const subject = o.basis === 'self' ? o.sender : o.prospect
+  const world = isWorld(o.world) ? o.world : classifyWorld(subject.industry, subject.company, hostOf(subject.website))
+  if (!world) return null
+  const seed = o.seed && /^[a-z0-9]{1,16}$/i.test(o.seed) ? o.seed : o.id.replace(/-/g, '').slice(0, 8)
+  return { world, seed }
 }
