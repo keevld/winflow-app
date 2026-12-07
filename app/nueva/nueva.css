@@ -113,7 +113,7 @@ html:is([data-intro='launch'], [data-intro='reveal']) .in-bar { animation: in-ba
 
 /* El párrafo se escribe solo; las frases clave salen del texto corriente (más grandes y claras) y se marcan con el degradado. */
 .lead-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.lp2 .lp-hero2 .lp-type { --tb: 6.05s; color: #a6bdc4; min-height: 4.6em; }
+.lp2 .lp-hero2 .lp-type { --tb: 3.5s; color: #a6bdc4; min-height: 4.6em; }
 .lp2 .lp-hero2 .lead-1 { display: inline; }
 .tc { position: relative; white-space: pre-wrap; }
 .tc::after { content: ''; position: absolute; right: -0.06em; top: 0.12em; bottom: 0.1em; width: 2px; border-radius: 1px; background: #8fc0ac; opacity: 0; }
