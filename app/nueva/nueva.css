@@ -312,3 +312,10 @@ html:is([data-intro='skip']) .h1-wave .w3, html:not([data-intro]) .h1-wave .w3 {
   .pb-flow[data-armed] .pb-line { stroke-dashoffset: 0; animation: none !important; }
   .rl-slide { transition: none; }
 }
+
+/* Conectores «Próximamente» en celular: una fila por plataforma, para que la etiqueta nunca se salga del recuadro. */
+@media (max-width: 600px) {
+  .lp2 .lp-conns { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .lp2 .lp-conns div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; text-align: left; }
+  .lp2 .lp-conns em { white-space: nowrap; }
+}
