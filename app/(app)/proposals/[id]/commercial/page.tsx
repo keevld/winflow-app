@@ -50,6 +50,7 @@ export default function CommercialEditorPage() {
   const [items, setItems] = useState<PriceItem[]>([])
   const [validUntil, setValidUntil] = useState('')
   const [saving, setSaving] = useState(false)
+  const [showAllWarn, setShowAllWarn] = useState(false)
   const [msg, setMsg] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -267,8 +268,13 @@ export default function CommercialEditorPage() {
         <div className="wf-alert wf-alert-warn space-y-1">
           <p className="font-semibold">Revisa esto antes de enviar</p>
           <ul className="list-disc pl-5 text-xs space-y-0.5">
-            {proposal.generation_warnings.map((w, i) => <li key={i}>{w}</li>)}
+            {(showAllWarn ? proposal.generation_warnings : proposal.generation_warnings.slice(0, 3)).map((w, i) => <li key={i}>{w}</li>)}
           </ul>
+          {proposal.generation_warnings.length > 3 && (
+            <button type="button" onClick={() => setShowAllWarn(x => !x)} className="text-xs font-semibold underline">
+              {showAllWarn ? 'Ver menos' : `Ver los ${proposal.generation_warnings.length - 3} avisos restantes`}
+            </button>
+          )}
         </div>
       )}
 

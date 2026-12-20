@@ -6,6 +6,7 @@ import {
   type PricingMode,
 } from '@/lib/commercial'
 import { caseAlias, makeScrubber, scrubJson } from '@/lib/confidentiality'
+import { editDistance, positiveNotes, scanRisk } from '@/lib/proposal-guard'
 
 // Genera el contenido de una propuesta comercial.
 // Regla de oro: la IA redacta y elige qué servicios incluir, pero los PRECIOS,
@@ -32,6 +33,8 @@ export interface GenerateResult {
   content: CommercialContent
   items: PriceItem[]
   warnings: string[]
+  /** Campos del prospecto con la ortografía corregida; quien llama los guarda en la propuesta. */
+  fieldFixes?: Partial<Record<'prospect_title' | 'prospect_industry', string>>
 }
 
 type Row = Record<string, unknown>
@@ -82,12 +85,46 @@ export async function callClaude(system: string, user: string): Promise<string> 
   return text
 }
 
+// Ortografía del cargo y la industria que el vendedor capturó a mano ("Directoara comrcial" → "Directora Comercial").
+// Si algo falla, no se corrige nada: es una mejora, no un requisito.
+async function correctProspectSpelling(
+  title: string | null,
+  industry: string | null,
+  name: string | null,
+): Promise<{ fixes: Partial<Record<'prospect_title' | 'prospect_industry', string>>; notes: string[] }> {
+  const fixes: Partial<Record<'prospect_title' | 'prospect_industry', string>> = {}
+  const notes: string[] = []
+  if (!title?.trim() && !industry?.trim()) return { fixes, notes }
+  try {
+    const raw = extractJson(await callClaude(
+      'Corriges faltas de ortografía y de captura en datos escritos a mano en un CRM, en español. Recibes el nombre de la persona, su cargo y la industria de su empresa. Corrige solo faltas evidentes (por ejemplo "Directoara comrcial" → "Directora Comercial") y pon mayúsculas de título en el cargo. Respeta el género que sugiere el nombre. No cambies el significado, no traduzcas ni inventes nada, y no toques lo que ya está bien escrito. Responde SOLO un JSON {"prospect_title":"...","prospect_industry":"..."} con el valor corregido, o el mismo valor si ya estaba bien.',
+      JSON.stringify({ nombre: name, prospect_title: title ?? '', prospect_industry: industry ?? '' }),
+    )) as Record<string, unknown>
+    const check = (field: 'prospect_title' | 'prospect_industry', before: string | null, label: string) => {
+      const b = (before ?? '').trim()
+      const a = typeof raw[field] === 'string' ? (raw[field] as string).trim() : ''
+      if (!b || !a || a === b || a.length > 80) return
+      if (editDistance(b.toLowerCase(), a.toLowerCase()) > Math.max(4, Math.ceil(b.length * 0.45))) return
+      fixes[field] = a
+      notes.push(`Corregimos ${label} del prospecto: «${b}» ahora dice «${a}».`)
+    }
+    check('prospect_title', title, 'el cargo')
+    check('prospect_industry', industry, 'la industria')
+  } catch { /* sin corrección */ }
+  return { fixes, notes }
+}
+
 export async function generateCommercial(
   service: SupabaseClient,
   input: GenerateInput
 ): Promise<GenerateResult> {
-  const { clientId, proposal, mode } = input
+  const { clientId, mode } = input
   const warnings: string[] = []
+
+  // Ortografía de los datos del prospecto antes de redactar, para que el texto salga con el cargo bien escrito.
+  const spelling = await correctProspectSpelling(input.proposal.prospect_title, input.proposal.prospect_industry, input.proposal.prospect_name)
+  const proposal = { ...input.proposal, ...spelling.fixes }
+  warnings.push(...spelling.notes)
 
   // ── 1. Conocimiento de la agencia (siempre filtrado por client_id) ──
   const [client, brand, products, pricing, pains, objections, stories, process] = await Promise.all([
@@ -184,6 +221,10 @@ export async function generateCommercial(
     '21. Fechas: NO escribas fechas de calendario inventadas (por ejemplo "semana del 27 de octubre", "28 de noviembre") ni en el cronograma, ni en los siguientes pasos, ni en las condiciones. Solo puedes citar la fecha_deseada tal como la dio el prospecto. El cronograma se expresa en "Semana 1", "Semana 2", etc. No condiciones el cumplimiento de la fecha a que el contrato se firme en un día concreto.',
     '22. Los casos de éxito son de OTRAS empresas. NUNCA le atribuyas al prospecto datos que solo aparecen en un caso (su público objetivo, edades, ciudades o mercados, qué materiales o contenido tiene, su tamaño o sus canales). Sobre el prospecto afirma únicamente lo que esté en <notas_llamada> y <datos_prospecto>; si falta un dato, no lo supongas. Usa los casos solo para contar qué se hizo y qué resultado tuvo en ese caso.',
     '23. CONFIDENCIALIDAD: nunca nombres a otros clientes o marcas con las que haya trabajado la agencia (ni los de los casos ni los de <sobre_la_agencia>). Si necesitas referirte a un caso, di «un cliente» o «una marca de [su sector]», sin dar el nombre.',
+    '24. CAPACIDADES Y TEMAS LEGALES: lo que digas que el servicio de la agencia hace (funciones, flujos de aprobación, registros o bitácoras para auditores, cumplimiento, seguridad, privacidad, confidencialidad, NDA, certificaciones, integraciones, residencia de datos, garantías) debe estar escrito en <catalogo>, <voz_de_marca> o <condiciones_estandar>. Si el prospecto pidió o espera algo que NO está respaldado, no lo prometas ni lo calles: dilo con honestidad en "terms" (por ejemplo "No incluido hoy: …; conviene platicarlo en una llamada para confirmar si aplica a tu caso") y llévalo a conversación en "next_steps". Nunca inventes fechas ni "próximamente". Que el prospecto tenga áreas de Cumplimiento o requisitos regulatorios es contexto suyo; no prometas que el servicio los resuelve si no está respaldado.',
+    '25. RESULTADOS: no prometas porcentajes de mejora, ahorros, reducciones de tiempo ni tasas de éxito como lo que logrará la agencia, salvo que la cifra aparezca en <casos_de_exito_disponibles>. Las metas que dijo el prospecto sí puedes citarlas como "tu meta".',
+    '26. LENGUAJE: escribe como una persona. Nunca menciones cómo se redactó o revisó la propuesta, ni de dónde salió un dato ("como dicen en su sitio", "las fuentes que apruebas", "verificamos"). Usa el contexto del prospecto sin citar de dónde lo sacaste.',
+    '27. GRATUIDAD Y PILOTOS: cualquier prueba gratis, piloto o descuento debe tener exactamente el alcance de <catalogo> y <condiciones_estandar> (a cuántos usuarios, por cuánto tiempo). Si el prospecto pide más usuarios o más tiempo que lo gratuito, aclara que lo adicional se cotiza por separado.',
     'Responde ÚNICAMENTE con un objeto JSON válido, sin texto adicional ni bloques de código.',
   ].join('\n')
 
@@ -303,6 +344,22 @@ ${mode === 'packages' ? '' : 'En este modo "packages" debe ir como lista vacía.
     }
     if (flagged.size) {
       warnings.push(`Revisa estas cifras o plazos: no aparecen en tu catálogo, notas ni datos de la agencia (${[...flagged].slice(0, 6).join(', ')}).`)
+    }
+  }
+
+  // ── Red de seguridad legal: lenguaje interno, funciones sensibles sin respaldo y gratuidad de varios usuarios ──
+  {
+    const kbSupport = supportText([
+      catalogForPrompt, storyRows, objectionRows, process.data, standardTerms,
+      { ...(brand.data ?? {}), proposal_style_notes: positiveNotes((brand.data as Row | null)?.proposal_style_notes) },
+    ])
+    const own = [
+      content.title, content.summary, content.situation, ...content.objectives, ...content.deliverables,
+      ...content.solution.flatMap(x => [x.title, x.body]), ...content.timeline.map(x => x.description),
+      ...content.terms, ...content.next_steps,
+    ].filter(t => typeof t === 'string' && t.trim())
+    for (const f of scanRisk(own.join('\n\n'), kbSupport).slice(0, 6)) {
+      warnings.push(`Revisa esta frase: «${f.quote.slice(0, 200)}». ${f.problem}`)
     }
   }
 
@@ -445,5 +502,5 @@ ${mode === 'packages' ? '' : 'En este modo "packages" debe ir como lista vacía.
   }
   content.terms = [...standardTerms, ...content.terms.filter(t => !standardTerms.includes(t)), ...extra].slice(0, 16)
 
-  return { content, items, warnings }
+  return { content, items, warnings, fieldFixes: spelling.fixes }
 }

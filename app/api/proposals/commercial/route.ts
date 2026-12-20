@@ -147,6 +147,7 @@ export async function POST(req: NextRequest) {
           status: 'ready',
           commercial: result.content,
           generation_warnings: result.warnings.length ? result.warnings : null,
+          ...(result.fieldFixes ?? {}),
           product: Array.from(new Set(productNames)).slice(0, 3).join(', ') || null,
           generated_at: new Date().toISOString(),
           failure_reason: null,
