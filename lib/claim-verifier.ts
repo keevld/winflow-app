@@ -33,7 +33,7 @@ function editDistance(a: string, b: string): number {
 }
 
 // Frases que delatan el proceso interno: nadie las escribiría en una propuesta.
-const INTERNAL_PHRASES = /como lo (?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?|menciona[n]?) en su (?:propio )?sitio|seg[uú]n (?:su|el) sitio (?:web|oficial)|en su (?:propio )?sitio (?:web )?(?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?)|fuentes que (?:t[uú]|usted) apruebas?|si el dato no est[aá] en las? fuentes|no rellena lo que no sabe|nuestro verificador|verificamos (?:cada|las|los|que)|datos (?:revisados|verificados) contra/i
+const INTERNAL_PHRASES = /como lo (?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?|menciona[n]?) en su (?:propio )?sitio|seg[uú]n (?:su|el) sitio (?:web|oficial)|en su (?:propio )?sitio (?:web )?(?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?)|fuentes que (?:t[uú]|usted) (?:apruebas?|cargas?|subes?)|si el dato no est[aá] en las? fuentes|no rellena lo que no sabe|nuestro verificador|verificamos (?:cada|las|los|que)|datos (?:revisados|verificados) contra/i
 
 // Funciones de cumplimiento, auditoría o seguridad: si el texto las menciona y la base de la agencia no, se pide revisión humana.
 const SENSITIVE_CLAIMS: { re: RegExp; term: RegExp; label: string }[] = [
@@ -86,7 +86,7 @@ NO marques: argumentos persuasivos, opiniones razonables, conclusiones lógicas,
 
 REGLAS ESTRICTAS ADICIONALES (también son problemas):
 
-A) CAPACIDADES DEL PRODUCTO Y TEMAS LEGALES. Todo lo que el texto diga que el servicio o producto de la agencia HACE (funciones, flujos de trabajo, aprobaciones, bitácoras o registros para auditores, cumplimiento, seguridad, privacidad, confidencialidad, NDA, certificaciones, integraciones, caducidad de enlaces, espacios con varios documentos, cuestionarios de due diligence, avisos legales por país, residencia de datos, etc.) debe estar escrito en la base de la agencia. Si la base dice que algo NO existe, o no menciona esa función, y el texto la promete: es "legal" (el mayor nivel de gravedad). Que el PROSPECTO tenga un área de Cumplimiento, un proceso de aprobación o requisitos regulatorios es contexto del prospecto y no es problema; lo que no puede hacerse es prometer que el producto de la agencia los resuelve si la base no lo respalda. En "fix" reescribe la oración diciendo SOLO lo que la base sí respalda (por ejemplo, que la propuesta sale con la marca de la agencia y pasa por una revisión previa al envío), o usa "" si no hay nada cierto que decir. Nunca sustituyas una promesa de cumplimiento, auditoría o seguridad por otra parecida.
+A) CAPACIDADES DEL PRODUCTO Y TEMAS LEGALES. Todo lo que el texto diga que el servicio o producto de la agencia HACE (funciones, flujos de trabajo, aprobaciones, bitácoras o registros para auditores, cumplimiento, seguridad, privacidad, confidencialidad, NDA, certificaciones, integraciones, caducidad de enlaces, espacios con varios documentos, cuestionarios de due diligence, avisos legales por país, residencia de datos, etc.) debe estar escrito en la base de la agencia. Si la base dice que algo NO existe, o no menciona esa función, y el texto la promete: es "legal" (el mayor nivel de gravedad). Que el PROSPECTO tenga un área de Cumplimiento, un proceso de aprobación o requisitos regulatorios es contexto del prospecto y no es problema; lo que no puede hacerse es prometer que el producto de la agencia los resuelve si la base no lo respalda. En "fix" reescribe la oración diciendo SOLO lo que la base sí respalda (por ejemplo, que la propuesta sale con la marca de la agencia y pasa por una revisión previa al envío), o usa "" si no hay nada cierto que decir. Nunca sustituyas una promesa de cumplimiento, auditoría o seguridad por otra parecida. Si el prospecto pidió o espera esa función y la base no la respalda, no la calles: el "fix" reconoce con honestidad que no se puede asegurar y lleva el tema a conversación ("conviene platicarlo en una llamada para confirmar si aplica a tu caso"), sin inventar fechas ni "próximamente".
 
 B) RESULTADOS PROMETIDOS. Porcentajes de mejora, reducciones de tiempo, ahorros o tasas de éxito que se presenten como lo que logrará la agencia (incluidos los renglones del bloque ---METRICAS---) son "invented" salvo que la misma cifra aparezca en los casos de éxito de la base, o sea una meta que el propio prospecto dijo y el texto la presente como "tu meta". Una cifra que el prospecto dijo (volumen, tiempos actuales, tamaño de equipo) sí está respaldada.
 
@@ -216,8 +216,10 @@ export async function verifyIntro(
   const flag = (q: string, problem: string) => { if (!review.some(r => r.quote === q.slice(0, 240))) review.push({ quote: q.slice(0, 240), problem }) }
   for (const s of sentences) {
     if (INTERNAL_PHRASES.test(s)) flag(s, 'Habla del proceso interno de revisión ("según su sitio", "fuentes que apruebas"…). Nadie escribiría eso en una propuesta: reescríbela de forma natural.')
+    // Una frase que dice con claridad que algo NO existe es honesta, no una promesa.
+    const denies = /\bno (?:existen?|tiene[n]?|tenemos|ofrece[n]?|contamos|est[aá]n? disponibles?|lo hace)\b|\ba[uú]n no\b|\btodav[ií]a no\b|\bhoy no\b/i.test(s)
     for (const c of SENSITIVE_CLAIMS) {
-      if (c.re.test(s) && !c.term.test(kbSupport)) {
+      if (!denies && c.re.test(s) && !c.term.test(kbSupport)) {
         flag(s, `Promete algo de ${c.label} que no aparece en la base de tu agencia. Es un tema legal sensible: confirma que tu producto lo hace de verdad o quítalo antes de enviar.`)
         break
       }

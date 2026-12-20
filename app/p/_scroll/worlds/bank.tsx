@@ -165,8 +165,8 @@ function Section({ s, i, k, c }: SecProps): ReactNode {
       )
     case 'closing': {
       const ring = `${(c.forWhom || '').toUpperCase()} · ${(p.agencyName || '').toUpperCase()} · `
-      let seal = ring
-      while (seal.length < 58) seal += ring
+      // Repeticiones completas del texto (sin cortar a mitad), para que el círculo cierre bien ("… · WINFLOW · LGT …").
+      const seal = ring.repeat(Math.max(1, Math.round(62 / ring.length)))
       return (
         <section className="sx-sec bk-sec bk-paper bk-closing">
           <Weave seed={seed} cls="bk-weave--top" />
@@ -183,7 +183,7 @@ function Section({ s, i, k, c }: SecProps): ReactNode {
               <svg viewBox="-120 -120 240 240">
                 <circle r="116" fill="none" stroke="currentColor" strokeWidth=".5" />
                 <circle r="84" fill="none" stroke="currentColor" strokeWidth=".5" />
-                <g className="bk-seal-ring"><RingText id={`seal-${i}`} text={seal.slice(0, 64)} r={100} size={9.5} spacing={0.6} /></g>
+                <g className="bk-seal-ring"><RingText id={`seal-${i}`} text={seal} r={100} size={9.5} spacing={0.6} /></g>
                 <g transform="scale(.7)" fill="none" stroke="currentColor" strokeWidth=".24">
                   {rosette(makeRng(seed + ':seal'), { layers: 6, pts: 320 }).map((pp, j) => <path key={j} d={pp} />)}
                 </g>

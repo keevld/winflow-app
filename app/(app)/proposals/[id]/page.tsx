@@ -20,6 +20,8 @@ export default function ProposalPage() {
   const [emailHtml, setEmailHtml] = useState('')
   const [proposalText, setProposalText] = useState('')
   const [previewKey, setPreviewKey] = useState(0)
+  const [showAllChanges, setShowAllChanges] = useState(false)
+  const [showAllReview, setShowAllReview] = useState(false)
   const [sending, setSending] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
   const [retrying, setRetrying] = useState(false)
@@ -408,45 +410,58 @@ export default function ProposalPage() {
                   {vStatus === 'ok' && (
                     <p><span className="font-semibold">Propuesta revisada.</span> Todo lo que dice sale de tu información, de las notas del prospecto o de su sitio web.</p>
                   )}
-                  {(vStatus === 'fixed' || vStatus === 'review') && proposal.verification && (
-                    <div className="space-y-3">
-                      {proposal.verification.changes.length > 0 && (
-                        <details>
-                          <summary className="cursor-pointer">
-                            <span className="font-semibold">
-                              Corregimos {proposal.verification.changes.length} {proposal.verification.changes.length === 1 ? 'detalle' : 'detalles'} automáticamente.
-                            </span>{' '}
-                            <span className="opacity-80">Quitamos o arreglamos cifras, promesas o frases sin respaldo, y errores de ortografía en los datos del prospecto. Ver qué cambió</span>
-                          </summary>
-                          <ul className="mt-3 space-y-3">
-                            {proposal.verification.changes.map((c, i) => (
-                              <li key={i} className="space-y-1 rounded-xl bg-white/80 p-3 text-xs text-gray-700">
-                                <p><span className="font-semibold text-gray-900">Decía:</span> &ldquo;{c.before}&rdquo;</p>
-                                <p><span className="font-semibold text-gray-900">Ahora dice:</span> {c.after ? `“${c.after}”` : 'Quitamos esa frase.'}</p>
-                                <p><span className="font-semibold text-gray-900">Por qué:</span> {c.problem}</p>
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                      {proposal.verification.review.length > 0 && (
-                        <div>
-                          <p className="font-semibold">
-                            Revisa {proposal.verification.review.length} {proposal.verification.review.length === 1 ? 'frase' : 'frases'} antes de enviar
-                          </p>
-                          <p className="mt-0.5 text-xs opacity-80">No pudimos confirmarlas con tu información. Si sabes que son ciertas, déjalas; si no, edítalas en el texto de abajo.</p>
-                          <ul className="mt-2 space-y-2">
-                            {proposal.verification.review.map((r, i) => (
-                              <li key={i} className="space-y-1 rounded-xl bg-white/80 p-3 text-xs">
-                                <p className="text-gray-900">&ldquo;{r.quote}&rdquo;</p>
-                                <p className="text-gray-600">{r.problem}</p>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  {(vStatus === 'fixed' || vStatus === 'review') && proposal.verification && (() => {
+                    const v = proposal.verification
+                    const chg = showAllChanges ? v.changes : v.changes.slice(0, 3)
+                    const rev = showAllReview ? v.review : v.review.slice(0, 3)
+                    return (
+                      <div className="space-y-5">
+                        {v.changes.length > 0 && (
+                          <div>
+                            <p className="font-semibold">
+                              Corregimos {v.changes.length} {v.changes.length === 1 ? 'detalle' : 'detalles'} automáticamente. Dales un vistazo antes de enviar:
+                            </p>
+                            <p className="mt-0.5 text-xs opacity-80">Quitamos o arreglamos cifras, promesas o frases sin respaldo, y errores de ortografía en los datos del prospecto.</p>
+                            <ul className="mt-2 space-y-2">
+                              {chg.map((c, i) => (
+                                <li key={i} className="space-y-1 rounded-xl bg-white/80 p-3 text-xs text-gray-700">
+                                  <p><span className="font-semibold text-gray-900">Decía:</span> <span className="text-gray-500 line-through decoration-gray-400">&ldquo;{c.before}&rdquo;</span></p>
+                                  <p><span className="font-semibold text-gray-900">Ahora dice:</span> {c.after ? <span className="rounded bg-emerald-50 px-1 text-gray-900">&ldquo;{c.after}&rdquo;</span> : 'Quitamos esa frase.'}</p>
+                                  <p><span className="font-semibold text-gray-900">Por qué:</span> {c.problem}</p>
+                                </li>
+                              ))}
+                            </ul>
+                            {v.changes.length > 3 && (
+                              <button type="button" onClick={() => setShowAllChanges(x => !x)} className="mt-2 text-xs font-semibold underline">
+                                {showAllChanges ? 'Ver menos' : `Ver los ${v.changes.length - 3} cambios restantes`}
+                              </button>
+                            )}
+                          </div>
+                        )}
+                        {v.review.length > 0 && (
+                          <div>
+                            <p className="font-semibold">
+                              Revisa {v.review.length} {v.review.length === 1 ? 'frase' : 'frases'} con cuidado antes de enviar
+                            </p>
+                            <p className="mt-0.5 text-xs opacity-80">No pudimos confirmarlas con tu información. Si sabes que son ciertas, déjalas; si no, edítalas en el texto de abajo. Si hablan de cumplimiento, seguridad o temas legales, confírmalas dos veces.</p>
+                            <ul className="mt-2 space-y-2">
+                              {rev.map((r, i) => (
+                                <li key={i} className="space-y-1 rounded-xl bg-white/80 p-3 text-xs">
+                                  <p className="text-gray-900">&ldquo;{r.quote}&rdquo;</p>
+                                  <p className="text-gray-600">{r.problem}</p>
+                                </li>
+                              ))}
+                            </ul>
+                            {v.review.length > 3 && (
+                              <button type="button" onClick={() => setShowAllReview(x => !x)} className="mt-2 text-xs font-semibold underline">
+                                {showAllReview ? 'Ver menos' : `Ver las ${v.review.length - 3} frases restantes`}
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })()}
                 </div>
               </div>
             )}

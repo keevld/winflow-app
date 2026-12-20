@@ -26,8 +26,12 @@ export function splitHeadline(text: string): { headline: string; body: string } 
 
 /** "**Título**: detalle" / "Título: detalle" / "Título — detalle" → tarjeta con título corto. */
 export function toCard(item: string): CardItem {
-  const bold = item.match(/^\*\*([^*]{2,60})\*\*\s*[:—–-]?\s*([\s\S]*)$/)
-  if (bold) return { title: bold[1].trim(), body: bold[2].trim() }
+  const bold = item.match(/^\*\*([^*]{2,60})\*\*\s*[,;:—–-]?\s*([\s\S]*)$/)
+  if (bold) {
+    // "**Título**, porque…" deja el detalle sin la coma del título; se capitaliza para que abra como oración.
+    const rest = bold[2].trim()
+    return { title: bold[1].trim(), body: rest.charAt(0).toLocaleUpperCase('es') + rest.slice(1) }
+  }
   const m = item.match(/^([^:—–]{3,48})\s*[:—–]\s+([\s\S]{8,})$/)
   if (m && !/[.!?]$/.test(m[1])) return { title: m[1].trim(), body: m[2].trim() }
   return { title: '', body: item.trim() }
