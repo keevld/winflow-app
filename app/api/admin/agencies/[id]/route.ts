@@ -7,7 +7,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : undefined)
 const today = () => new Date().toISOString().slice(0, 10)
 
-// Datos de la agencia y, aparte, su estado comercial (agency_accounts). Solo el dueño de la plataforma.
+// Datos de la empresa y, aparte, su estado comercial (agency_accounts). Solo el dueño de la plataforma.
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const admin = await getPlatformAdmin()
   if (!admin) return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -27,7 +27,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 
   const { data: client } = await admin.service.from('clients').select('id').eq('id', id).maybeSingle()
-  if (!client) return NextResponse.json({ error: 'Agencia no encontrada' }, { status: 404 })
+  if (!client) return NextResponse.json({ error: 'Empresa no encontrada' }, { status: 404 })
 
   if (Object.keys(update).length) {
     const { error } = await admin.service.from('clients').update(update).eq('id', id)
@@ -69,7 +69,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const notes = clip(a.notes, 2000)
     if (notes !== undefined) row.notes = notes || null
 
-    // Una agencia que paga o que se dio de baja siempre lleva fecha, para que altas y bajas tengan de dónde salir.
+    // Una empresa que paga o que se dio de baja siempre lleva fecha, para que altas y bajas tengan de dónde salir.
     for (const [stage, col] of [['paying', 'paying_since'], ['churned', 'churned_at']] as const) {
       if (row.stage !== stage || row[col]) continue
       const { data: cur } = await admin.service.from('agency_accounts').select(col).eq('client_id', id).maybeSingle()

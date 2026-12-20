@@ -102,7 +102,7 @@ export default function FollowupsCard({
         </div>
       )}
       {rows.length === 0 ? (
-        <p className="text-xs text-gray-400">Aún no se ha enviado ningún seguimiento. Si tu agencia los activó, salen solos en los días que configuraste.</p>
+        <p className="text-xs text-gray-400">Aún no se ha enviado ningún seguimiento. Si tu empresa los activó, salen solos en los días que configuraste.</p>
       ) : (
         <ul className="space-y-1.5">
           {rows.map(r => (

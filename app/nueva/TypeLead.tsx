@@ -9,8 +9,8 @@ type Seg = { t: string; em?: boolean }
 const LINES: Seg[][] = [
   [
     { t: 'Winflow aprende ' },
-    { t: 'cómo habla tu agencia', em: true },
-    { t: ' y convierte lo que te contó el prospecto en ' },
+    { t: 'cómo habla tu empresa', em: true },
+    { t: ' y convierte lo que te contó tu cliente en ' },
     { t: 'una propuesta hecha para él,', em: true },
     { t: ' con tu marca y precios claros.' },
   ],

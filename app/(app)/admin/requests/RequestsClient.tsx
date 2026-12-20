@@ -41,7 +41,7 @@ export default function RequestsClient({ requests, agencies }: { requests: Pilot
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Solicitudes de piloto</h1>
-        <p className="text-sm text-gray-500 mt-1">Las agencias que llenaron el formulario de la landing. Desde aquí las contactas y las das de alta.</p>
+        <p className="text-sm text-gray-500 mt-1">Las empresas que llenaron el formulario de la landing. Desde aquí las contactas y las das de alta.</p>
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -98,10 +98,10 @@ export default function RequestsClient({ requests, agencies }: { requests: Pilot
 
             <div className="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3 text-sm">
               {linked ? (
-                <span className="text-gray-600">Ya es agencia: <Link href="/admin/agencies" className="font-medium text-gray-900 underline">{linked}</Link></span>
+                <span className="text-gray-600">Ya es empresa: <Link href="/admin/agencies" className="font-medium text-gray-900 underline">{linked}</Link></span>
               ) : confirm === r.id ? (
                 <>
-                  <span className="text-gray-700">Se crea la agencia «{r.agency_name}» en piloto y la cuenta de {r.email}, y se le manda por correo la bienvenida con los primeros pasos. ¿Seguro?</span>
+                  <span className="text-gray-700">Se crea la empresa «{r.agency_name}» en piloto y la cuenta de {r.email}, y se le manda por correo la bienvenida con los primeros pasos. ¿Seguro?</span>
                   <button
                     disabled={busy}
                     className={btnCls}
@@ -109,15 +109,15 @@ export default function RequestsClient({ requests, agencies }: { requests: Pilot
                       () => call('/api/admin/agencies', 'POST', { company_name: r.agency_name, admin_email: r.email, admin_name: r.contact_name, website: r.website ? site(r.website) : undefined, request_id: r.id }).then((res: { welcome?: string }) => {
                         setConfirm(null)
                         setMsg(res.welcome === 'sent'
-                          ? `Agencia creada y bienvenida enviada a ${r.email}.`
-                          : `Agencia creada, pero no pude mandar la bienvenida. Usa «Reenviar bienvenida» en Agencias, o avísale a ${r.contact_name} que entre en winflowapp.com/login.`)
+                          ? `Empresa creada y bienvenida enviada a ${r.email}.`
+                          : `Empresa creada, pero no pude mandar la bienvenida. Usa «Reenviar bienvenida» en Empresas, o avísale a ${r.contact_name} que entre en winflowapp.com/login.`)
                       }),
                     )}
                   >Sí, crear</button>
                   <button disabled={busy} className={btnGhost} onClick={() => setConfirm(null)}>Cancelar</button>
                 </>
               ) : (
-                <button disabled={busy} className={btnGhost} onClick={() => setConfirm(r.id)}>Dar de alta como agencia en piloto</button>
+                <button disabled={busy} className={btnGhost} onClick={() => setConfirm(r.id)}>Dar de alta como empresa en piloto</button>
               )}
             </div>
           </div>

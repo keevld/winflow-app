@@ -16,12 +16,12 @@ export default async function SettingsPage() {
   if (profile?.role !== 'admin') {
     return (
       <div className="text-sm text-gray-500 py-20 text-center">
-        Solo los administradores pueden editar el perfil de la agencia.
+        Solo los administradores pueden editar el perfil de la empresa.
       </div>
     )
   }
 
-  // Las tablas del perfil de la agencia solo tienen políticas RLS para el rol anon,
+  // Las tablas del perfil de la empresa solo tienen políticas RLS para el rol anon,
   // así que se leen con el cliente de servicio, acotado al client_id del admin ya verificado.
   const db = await createServiceClient()
 

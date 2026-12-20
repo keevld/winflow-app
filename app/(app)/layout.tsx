@@ -15,11 +15,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     .eq('id', user.id)
     .single()
 
-  // Panel de la agencia: lo que ve cualquier cliente. Nunca incluye nada de Winflow como negocio.
+  // Panel de la empresa: lo que ve cualquier cliente. Nunca incluye nada de Winflow como negocio.
   const links: NavLink[] = [
     { href: '/dashboard', label: 'Propuestas', match: ['/dashboard', '/proposals'] },
     { href: '/clients', label: 'Clientes', match: ['/clients'] },
-    ...(profile?.role === 'admin' ? [{ href: '/settings', label: 'Perfil de agencia', match: ['/settings'] }] : []),
+    ...(profile?.role === 'admin' ? [{ href: '/settings', label: 'Perfil de empresa', match: ['/settings'] }] : []),
   ]
 
   // Panel del dueño: solo si el servidor confirma que está en platform_admins.
@@ -31,10 +31,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       basePath: '/admin',
       tag: 'Dueño',
       enterLabel: 'Panel del dueño',
-      exitLabel: 'Ver como agencia',
+      exitLabel: 'Ver como empresa',
       links: [
         { href: '/admin', label: 'Negocio', match: ['/admin'], exact: true },
-        { href: '/admin/agencies', label: 'Agencias', match: ['/admin/agencies'] },
+        { href: '/admin/agencies', label: 'Empresas', match: ['/admin/agencies'] },
         { href: '/admin/requests', label: 'Solicitudes', match: ['/admin/requests'], badge: count ?? 0 },
       ],
     }

@@ -46,7 +46,7 @@ export default function PilotForm() {
     return (
       <div className="lp-done" role="status">
         <h3>Listo, recibimos tu solicitud.</h3>
-        <p>Te escribimos en los próximos días para agendar un arranque corto y cargar los datos de tu agencia. Si quieres adelantar algo, escribe a hola@winflowapp.com.</p>
+        <p>Te escribimos en los próximos días para agendar un arranque corto y cargar los datos de tu empresa. Si quieres adelantar algo, escribe a hola@winflowapp.com.</p>
       </div>
     )
   }
@@ -55,7 +55,7 @@ export default function PilotForm() {
     <form className="lp-form" onSubmit={onSubmit}>
       <div className="lp-row">
         <label>
-          <span>Nombre de la agencia</span>
+          <span>Nombre de la empresa</span>
           <input name="agency_name" required maxLength={120} autoComplete="organization" />
         </label>
         <label>
@@ -70,7 +70,7 @@ export default function PilotForm() {
         </label>
         <label>
           <span>Sitio web <span className="lp-opt">(opcional)</span></span>
-          <input name="website" maxLength={300} placeholder="tuagencia.com" autoComplete="url" />
+          <input name="website" maxLength={300} placeholder="tuempresa.com" autoComplete="url" />
         </label>
       </div>
       <div className="lp-row">

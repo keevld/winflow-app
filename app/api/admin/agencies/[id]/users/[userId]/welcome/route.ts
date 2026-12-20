@@ -5,7 +5,7 @@ import { sendWelcomeEmail } from '@/lib/welcome-email'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-// Reenvía el correo de bienvenida a un usuario de una agencia (por ejemplo, si nunca entró).
+// Reenvía el correo de bienvenida a un usuario de una empresa (por ejemplo, si nunca entró).
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string; userId: string }> }) {
   const admin = await getPlatformAdmin()
   if (!admin) return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     service.auth.admin.getUserById(userId),
   ])
   const email = authUser?.user?.email?.toLowerCase()
-  if (!profile || !client || !email) return NextResponse.json({ error: 'Usuario no encontrado en esa agencia' }, { status: 404 })
+  if (!profile || !client || !email) return NextResponse.json({ error: 'Usuario no encontrado en esa empresa' }, { status: 404 })
 
   const ok = await sendWelcomeEmail({
     to: email,

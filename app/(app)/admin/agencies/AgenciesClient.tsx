@@ -55,7 +55,7 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
     let welcome: string | undefined
     run(async () => { const r = await call('/api/admin/agencies', 'POST', { company_name: name, admin_email: email, admin_name: adminName, send_welcome: sendWelcome }); welcome = r.welcome }, () => {
       setName(''); setEmail(''); setAdminName(''); setShowNew(false)
-      setMsg(`Agencia creada, en piloto desde hoy. ${welcomeNote(welcome)}`)
+      setMsg(`Empresa creada, en piloto desde hoy. ${welcomeNote(welcome)}`)
     })
   }
 
@@ -93,10 +93,10 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Agencias</h1>
-          <p className="text-sm text-gray-500 mt-1">{agencies.length} {agencies.length === 1 ? 'agencia' : 'agencias'} · {users} {users === 1 ? 'usuario' : 'usuarios'}</p>
+          <h1 className="text-2xl font-bold text-gray-900">Empresas</h1>
+          <p className="text-sm text-gray-500 mt-1">{agencies.length} {agencies.length === 1 ? 'empresa' : 'empresas'} · {users} {users === 1 ? 'usuario' : 'usuarios'}</p>
         </div>
-        <button onClick={() => setShowNew(v => !v)} className={btnCls}>{showNew ? 'Cancelar' : '+ Nueva agencia'}</button>
+        <button onClick={() => setShowNew(v => !v)} className={btnCls}>{showNew ? 'Cancelar' : '+ Nueva empresa'}</button>
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -104,9 +104,9 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
 
       {showNew && (
         <form onSubmit={createAgency} className="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
-          <h2 className="text-base font-semibold text-gray-900">Nueva agencia</h2>
+          <h2 className="text-base font-semibold text-gray-900">Nueva empresa</h2>
           <div className="grid gap-3 sm:grid-cols-3">
-            <input required className={inputCls} placeholder="Nombre de la agencia" value={name} onChange={e => setName(e.target.value)} />
+            <input required className={inputCls} placeholder="Nombre de la empresa" value={name} onChange={e => setName(e.target.value)} />
             <input required type="email" className={inputCls} placeholder="Correo del administrador" value={email} onChange={e => setEmail(e.target.value)} />
             <input className={inputCls} placeholder="Nombre del administrador" value={adminName} onChange={e => setAdminName(e.target.value)} />
           </div>
@@ -114,12 +114,12 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
             <input type="checkbox" checked={sendWelcome} onChange={e => setSendWelcome(e.target.checked)} />
             Enviar correo de bienvenida con los primeros pasos (desmárcalo en cuentas de prueba)
           </label>
-          <button disabled={busy} className={btnCls}>Crear agencia</button>
+          <button disabled={busy} className={btnCls}>Crear empresa</button>
         </form>
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <input className={`${inputCls} sm:!w-60`} placeholder="Buscar agencia…" value={q} onChange={e => setQ(e.target.value)} />
+        <input className={`${inputCls} sm:!w-60`} placeholder="Buscar empresa…" value={q} onChange={e => setQ(e.target.value)} />
         <div className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-gray-100 p-1">
           {filters.filter(([k]) => k === 'all' || counts[k] > 0 || filter === k).map(([k, l]) => (
             <button key={k} onClick={() => setFilter(k)} className={`whitespace-nowrap text-xs px-3 py-1 rounded-full ${filter === k ? 'bg-white text-gray-900 font-medium shadow-sm' : 'text-gray-600'}`}>{l} <span className="text-gray-400">{counts[k]}</span></button>
@@ -127,7 +127,7 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
         </div>
       </div>
 
-      {filtered.length === 0 && <p className="text-sm text-gray-500 py-6">Ninguna agencia coincide.</p>}
+      {filtered.length === 0 && <p className="text-sm text-gray-500 py-6">Ninguna empresa coincide.</p>}
 
       {filtered.map(a => {
         const s = a.stats
@@ -148,7 +148,7 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold text-gray-900">{a.company_name || 'Agencia sin nombre'}</h3>
+                  <h3 className="font-semibold text-gray-900">{a.company_name || 'Empresa sin nombre'}</h3>
                   <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${STAGE_BADGE[k]}`}>{k === 'demo' ? 'De ejemplo' : STAGE_LABEL[k]}</span>
                   <span className={`text-xs ${ACTIVITY_TEXT[a.activity]}`}>● {ACTIVITY_LABEL[a.activity]}</span>
                 </div>
@@ -238,12 +238,12 @@ export default function AgenciesClient({ agencies }: { agencies: AdminAgency[] }
                   </div>
                   <label className="mt-2 flex items-center gap-2 text-sm text-gray-700">
                     <input type="checkbox" checked={acc.is_demo} onChange={e => setAcc({ ...acc, is_demo: e.target.checked })} />
-                    Es una agencia de ejemplo (no cuenta como cliente)
+                    Es una empresa de ejemplo (no cuenta como cliente)
                   </label>
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">Datos de la agencia</p>
+                  <p className="text-sm font-semibold text-gray-900">Datos de la empresa</p>
                   <div className="grid gap-2 sm:grid-cols-2 mt-2">
                     {FIELDS.map(([f, l]) => (
                       <label key={f} className="text-xs text-gray-500">{l}

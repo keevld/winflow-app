@@ -1,5 +1,5 @@
 // Reglas compartidas por el verificador de propuestas iniciales y la generación de propuestas comerciales:
-// lenguaje de proceso interno, funciones sensibles (cumplimiento, auditoría, seguridad) que la base de la agencia no respalda
+// lenguaje de proceso interno, funciones sensibles (cumplimiento, auditoría, seguridad) que la base de la empresa no respalda
 // y gratuidad que cubre a más usuarios de los permitidos. No importa nada para poder usarse desde cualquier módulo.
 
 // Distancia de edición: una corrección de ortografía se parece al original; un cambio de fondo no pasa.
@@ -21,7 +21,7 @@ export function editDistance(a: string, b: string): number {
 // Frases que delatan el proceso interno: nadie las escribiría en una propuesta.
 export const INTERNAL_PHRASES = /como lo (?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?|menciona[n]?) en su (?:propio )?sitio|seg[uú]n (?:su|el) sitio (?:web|oficial)|en su (?:propio )?sitio (?:web )?(?:dic[ea]n?|indica[n]?|se[ñn]ala[n]?)|fuentes que (?:t[uú]|usted) (?:apruebas?|cargas?|subes?)|si el dato no est[aá] en las? fuentes|no rellena lo que no sabe|nuestro verificador|verificamos (?:cada|las|los|que)|datos (?:revisados|verificados) contra/i
 
-// Funciones de cumplimiento, auditoría o seguridad: si el texto las menciona y la base de la agencia no, se pide revisión humana.
+// Funciones de cumplimiento, auditoría o seguridad: si el texto las menciona y la base de la empresa no, se pide revisión humana.
 export const SENSITIVE_CLAIMS: { re: RegExp; term: RegExp; label: string }[] = [
   { re: /auditor|auditor[ií]a|bit[aá]cora|registro de (?:cada )?cambio|queda(?:n)? registrad|trazabilidad/i, term: /auditor|bit[aá]cora|registro de|registrad|trazabilidad/, label: 'auditoría o registro de cambios' },
   { re: /\bNDA\b|acuerdo de confidencialidad|aceptaci[oó]n de confidencialidad/i, term: /\bnda\b|confidencialidad/, label: 'confidencialidad o NDA' },
@@ -54,7 +54,7 @@ export function scanRisk(text: string, kbSupport: string): RiskFinding[] {
     const denies = DENIES.test(s)
     for (const c of SENSITIVE_CLAIMS) {
       if (!denies && c.re.test(s) && !c.term.test(kbSupport)) {
-        add(s, `Promete algo de ${c.label} que no aparece en la base de tu agencia. Es un tema legal sensible: confirma que tu producto lo hace de verdad o quítalo antes de enviar.`)
+        add(s, `Promete algo de ${c.label} que no aparece en la base de tu empresa. Es un tema legal sensible: confirma que tu producto lo hace de verdad o quítalo antes de enviar.`)
         break
       }
     }

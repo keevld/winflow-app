@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { scrollToId, useSelection } from './Selection'
 
-// "Continuar" ≠ contrato firmado: el cliente confirma su elección y la agencia sigue con el contrato.
+// "Continuar" ≠ contrato firmado: el cliente confirma su elección y la empresa sigue con el contrato.
 export default function AcceptBox({
   slug, agencyName, expired, acceptedBy, acceptedAt, acceptedLabel, previewOnly,
 }: {
@@ -24,7 +24,7 @@ export default function AcceptBox({
   const [done, setDone] = useState(!!acceptedAt)
   const [who, setWho] = useState(acceptedBy)
   const [chosenLabel, setChosenLabel] = useState(acceptedLabel)
-  const agency = agencyName || 'la agencia'
+  const agency = agencyName || 'la empresa'
 
   async function go() {
     setError('')
@@ -32,7 +32,7 @@ export default function AcceptBox({
     if (needsChoice && !selected) { setError('Elige un paquete para continuar.'); return }
     if (name.trim().length < 2) { setError('Escribe tu nombre para continuar.'); return }
     if (previewOnly) {
-      setNotice('Vista previa: así continuaría tu cliente. En esta vista no se envía nada ni se avisa a la agencia.')
+      setNotice('Vista previa: así continuaría tu cliente. En esta vista no se envía nada ni se avisa a la empresa.')
       return
     }
     setBusy(true)

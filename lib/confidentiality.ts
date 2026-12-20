@@ -1,4 +1,4 @@
-// Confidencialidad: los clientes de la agencia (casos de éxito) nunca se nombran en una propuesta
+// Confidencialidad: los clientes de la empresa (casos de éxito) nunca se nombran en una propuesta
 // que ve un prospecto. El nombre ni siquiera llega a la IA (se sustituye por un alias antes del
 // prompt) y, por si lo escribe de todos modos, se borra del texto generado.
 
@@ -12,7 +12,7 @@ export function cleanClientName(raw: string | null | undefined): string {
 /** Etiqueta anónima para mostrar un caso: «Cliente de retail» en lugar de su nombre. */
 export function caseAlias(industry: string | null | undefined): string {
   const i = (industry ?? '').trim()
-  return i ? `Cliente de ${i.toLowerCase()}` : 'Cliente de la agencia'
+  return i ? `Cliente de ${i.toLowerCase()}` : 'Cliente de la empresa'
 }
 
 /** Devuelve una función que quita de un texto los nombres dados (palabra completa, sin distinguir mayúsculas). */

@@ -59,7 +59,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
   const costNote = `Supuestos: propuesta inicial ${usd(COST_ESTIMATE_USD.introGeneration)}, comercial ${usd(COST_ESTIMATE_USD.commercialGeneration)}, PDF ${usd(COST_ESTIMATE_USD.pdf)}. Winflow aún no registra el consumo real.`
   const steps: [string, number, string][] = [
     ['Solicitudes de piloto', b.funnel.requests, 'Llegaron por la landing'],
-    ['Agencias dadas de alta', b.funnel.agencies, 'Tienen cuenta'],
+    ['Empresas dadas de alta', b.funnel.agencies, 'Tienen cuenta'],
     ['Enviaron una propuesta', b.funnel.activated, 'Ya lo usaron con un prospecto'],
     ['Pagan', b.funnel.paying, 'Con precio mensual'],
   ]
@@ -71,7 +71,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
         <h1 className="text-2xl font-bold text-gray-900">Negocio</h1>
         <p className="text-sm text-gray-500 mt-1">
           Cómo va Winflow como empresa. Solo tú ves este panel.
-          {b.demo > 0 && ` ${plural(b.demo, 'agencia de ejemplo queda', 'agencias de ejemplo quedan')} fuera de las cifras.`}
+          {b.demo > 0 && ` ${plural(b.demo, 'empresa de ejemplo queda', 'empresas de ejemplo quedan')} fuera de las cifras.`}
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
       <section className="wf-board rounded-3xl p-5 shadow-sm">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <BoardTile label="Ingreso mensual recurrente" value={moneyTotals(b.mrr)}>
-            <p>{b.counts.paying === 0 ? 'Todavía nadie paga' : plural(b.counts.paying, 'agencia pagando', 'agencias pagando')}</p>
+            <p>{b.counts.paying === 0 ? 'Todavía nadie paga' : plural(b.counts.paying, 'empresa pagando', 'empresas pagando')}</p>
             {(hasNew || hasLost) && (
               <p>
                 {hasNew && <span className="text-emerald-300">+{moneyTotals(b.newMrr30)} nuevo</span>}
@@ -89,10 +89,10 @@ export default function BusinessClient({ data }: { data: AdminData }) {
                 <span className="text-slate-400"> en 30 días</span>
               </p>
             )}
-            {b.payingWithoutPrice > 0 && <p className="text-amber-300">{plural(b.payingWithoutPrice, 'agencia que paga no tiene', 'agencias que pagan no tienen')} precio cargado</p>}
+            {b.payingWithoutPrice > 0 && <p className="text-amber-300">{plural(b.payingWithoutPrice, 'empresa que paga no tiene', 'empresas que pagan no tienen')} precio cargado</p>}
           </BoardTile>
 
-          <BoardTile label="Agencias activas" value={String(active)}>
+          <BoardTile label="Empresas activas" value={String(active)}>
             <p>{b.counts.pilot} en piloto · {b.counts.paying} pagando{b.counts.paused > 0 ? ` · ${b.counts.paused} en pausa` : ''}</p>
             <div className="flex h-2 rounded-full overflow-hidden bg-white/10" aria-hidden>
               {active > 0 && <>
@@ -104,7 +104,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
           </BoardTile>
 
           <BoardTile label="Bajas (90 días)" value={String(b.churned90)} tone={b.churned90 > 0 ? 'warn' : undefined}>
-            <p>{b.counts.churned === 0 ? 'Ninguna agencia se ha dado de baja' : `${b.counts.churned} de ${everReal} en total`}</p>
+            <p>{b.counts.churned === 0 ? 'Ninguna empresa se ha dado de baja' : `${b.counts.churned} de ${everReal} en total`}</p>
           </BoardTile>
 
           <BoardTile label="Resultado del mes (estimado)" value={result === null ? '—' : money(result, 'MXN')} tone={result === null ? undefined : result >= 0 ? 'good' : 'warn'}>
@@ -119,9 +119,9 @@ export default function BusinessClient({ data }: { data: AdminData }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Meta del piloto" hint="Lo que tiene que pasar para decir que el piloto funcionó">
           <div className="space-y-4">
-            <Progress label="Agencias que lo prueban" value={b.goal.trying} goal={PILOT_GOAL.trying} note="Agencias reales con cuenta" />
+            <Progress label="Empresas que lo prueban" value={b.goal.trying} goal={PILOT_GOAL.trying} note="Empresas reales con cuenta" />
             <Progress label="Envían propuestas reales" value={b.goal.sending} goal={PILOT_GOAL.sending} note="Con al menos una propuesta enviada a un prospecto" />
-            <Progress label="Aceptan pagar" value={b.goal.paying} goal={PILOT_GOAL.paying} note="Marcadas como «Pagando» en Agencias" />
+            <Progress label="Aceptan pagar" value={b.goal.paying} goal={PILOT_GOAL.paying} note="Marcadas como «Pagando» en Empresas" />
           </div>
         </Card>
 
@@ -142,7 +142,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
           </ol>
           <p className="text-xs text-gray-500 mt-4 border-t border-gray-100 pt-3">
             {b.medianDaysToFirstSend === null
-              ? 'Ninguna agencia real ha enviado su primera propuesta todavía.'
+              ? 'Ninguna empresa real ha enviado su primera propuesta todavía.'
               : `Tiempo típico del alta a la primera propuesta enviada: ${plural(b.medianDaysToFirstSend, 'día', 'días')}.`}
           </p>
         </Card>
@@ -155,8 +155,8 @@ export default function BusinessClient({ data }: { data: AdminData }) {
             </div>
             <p className="text-xs text-gray-500">
               {plural(platform.generations30, 'propuesta generada', 'propuestas generadas')}
-              {b.demoCostUsd30 > 0 && ` · ${usd(b.demoCostUsd30)} son de la agencia de ejemplo`}
-              {active > 0 && ` · ${usd((b.variableCostUsd30 - b.demoCostUsd30) / active)} por agencia activa`}
+              {b.demoCostUsd30 > 0 && ` · ${usd(b.demoCostUsd30)} son de la empresa de ejemplo`}
+              {active > 0 && ` · ${usd((b.variableCostUsd30 - b.demoCostUsd30) / active)} por empresa activa`}
             </p>
             <div className="flex justify-between gap-3 border-t border-gray-100 pt-2">
               <dt className="text-gray-700">Costos fijos</dt>
@@ -204,7 +204,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
           <p className="text-xs text-gray-500 mt-2">Se usa solo para sumar pesos, dólares y euros en el resultado del mes. Actualízalo cuando quieras.</p>
         </Card>
 
-        <Card title="Uso del producto" hint="Agencias reales · últimos 30 días">
+        <Card title="Uso del producto" hint="Empresas reales · últimos 30 días">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs text-gray-500">Propuestas enviadas</p>
@@ -218,13 +218,13 @@ export default function BusinessClient({ data }: { data: AdminData }) {
                 <p className="font-display text-2xl font-semibold tabular-nums text-gray-900">{platform.openRate === null ? '—' : `${platform.openRate}%`}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500">Ventas que cerraron tus agencias</p>
+                <p className="text-xs text-gray-500">Ventas que cerraron tus empresas</p>
                 <p className="font-display text-xl font-semibold tabular-nums text-gray-900">{Object.keys(platform.wonValue).length ? formatCompactTotals(platform.wonValue) : 'Sin cierres'}</p>
                 <p className="text-xs text-gray-500">{Object.keys(platform.pipeline).length ? `${formatCompactTotals(platform.pipeline)} en juego` : 'Nada en juego por ahora'}</p>
               </div>
             </div>
           </div>
-          <p className="text-xs text-gray-500 mt-3 border-t border-gray-100 pt-3">Las ventas son de las agencias con sus clientes, no ingreso de Winflow. Sirven como prueba de que el producto les funciona.</p>
+          <p className="text-xs text-gray-500 mt-3 border-t border-gray-100 pt-3">Las ventas son de las empresas con sus clientes, no ingreso de Winflow. Sirven como prueba de que el producto les funciona.</p>
           {health > 0 && (
             <p className="mt-2 text-xs text-amber-700">
               {platform.failed7 > 0 && `${plural(platform.failed7, 'generación fallida', 'generaciones fallidas')} en 7 días`}
@@ -235,9 +235,9 @@ export default function BusinessClient({ data }: { data: AdminData }) {
         </Card>
       </div>
 
-      <Card title="Agencias en riesgo" hint="Señales de que una agencia puede no quedarse" action={<Link href="/admin/agencies" className="text-sm font-medium text-brand-teal underline shrink-0">Ver agencias</Link>}>
+      <Card title="Empresas en riesgo" hint="Señales de que una empresa puede no quedarse" action={<Link href="/admin/agencies" className="text-sm font-medium text-brand-teal underline shrink-0">Ver empresas</Link>}>
         {attention.length === 0 ? (
-          <p className="text-sm text-gray-500">{agencies.length === 0 ? 'Todavía no hay agencias.' : 'Sin señales de riesgo por ahora.'}</p>
+          <p className="text-sm text-gray-500">{agencies.length === 0 ? 'Todavía no hay empresas.' : 'Sin señales de riesgo por ahora.'}</p>
         ) : (
           <ul className="divide-y divide-gray-100">
             {attention.map((a, i) => (
@@ -266,7 +266,7 @@ export default function BusinessClient({ data }: { data: AdminData }) {
       )}
 
       <p className="text-xs text-gray-400">
-        Ingresos, estados y bajas salen de lo que cargas en Agencias: todavía no hay cobro automático conectado. Los costos de IA son estimados.
+        Ingresos, estados y bajas salen de lo que cargas en Empresas: todavía no hay cobro automático conectado. Los costos de IA son estimados.
       </p>
     </div>
   )

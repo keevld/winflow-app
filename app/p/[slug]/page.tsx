@@ -227,7 +227,7 @@ export default async function PublicProposalPage({
           <div className="flex flex-col items-center gap-3 mb-8">
             {logo
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={logo} alt={agency?.company_name ?? 'Agencia'} className="h-12 max-w-[220px] object-contain" />
+              ? <img src={logo} alt={agency?.company_name ?? 'Empresa'} className="h-12 max-w-[220px] object-contain" />
               : agency?.company_name && <span className="text-lg font-semibold" style={{ color: brandColor }}>{agency.company_name}</span>}
             <p className="text-xs text-gray-400 text-center">
               Propuesta para {proposal.prospect_company || proposal.prospect_name}

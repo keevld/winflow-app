@@ -500,7 +500,7 @@ export default function ProposalPage() {
               )}
             </div>
 
-            {/* Datos de mercado usados (solo para la agencia) */}
+            {/* Datos de mercado usados (solo para la empresa) */}
             {proposal.market_sources && proposal.market_sources.length > 0 && (
               <details className="wf-card !space-y-0 text-sm">
                 <summary className="cursor-pointer text-gray-700">
@@ -728,7 +728,7 @@ export default function ProposalPage() {
                 ) : askingLost ? (
                   <div className="space-y-2">
                     <input value={lostReason} onChange={e => setLostReason(e.target.value)} maxLength={500}
-                      placeholder="Motivo (opcional): precio, eligieron a otra agencia, sin presupuesto…"
+                      placeholder="Motivo (opcional): precio, eligieron a otra empresa, sin presupuesto…"
                       className="wf-input" />
                     <div className="flex flex-wrap items-center gap-2">
                       <button disabled={outcomeSaving} onClick={() => setOutcome('lost', lostReason)} className="wf-btn wf-btn-sm">Confirmar perdida</button>

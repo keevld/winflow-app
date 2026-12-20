@@ -18,7 +18,7 @@ async function notifyNewRequest(r: { agency_name: string; contact_name: string; 
   const row = (k: string, v: string | null) => (v ? `<tr><td style="padding:4px 12px 4px 0;color:#6a645c">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>` : '')
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;color:#1b1a18">
     <p><strong>Nueva solicitud de piloto en Winflow</strong></p>
-    <table>${row('Agencia', r.agency_name)}${row('Nombre', r.contact_name)}${row('Correo', r.email)}${row('Sitio web', r.website)}${row('Equipo', r.team_size)}${row('Registra llamadas con', r.call_tool)}${row('Mensaje', r.message)}</table>
+    <table>${row('Empresa', r.agency_name)}${row('Nombre', r.contact_name)}${row('Correo', r.email)}${row('Sitio web', r.website)}${row('Equipo', r.team_size)}${row('Registra llamadas con', r.call_tool)}${row('Mensaje', r.message)}</table>
     <p style="color:#6a645c;font-size:13px">Responde a este correo para escribirle directamente. Todas las solicitudes están en Supabase, tabla pilot_requests.</p></div>`
   try {
     const res = await fetch(webhookUrl, {
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   const contact_name = clip(body.contact_name, 120)
   const email = clip(body.email, 320).toLowerCase()
   if (!agency_name || !contact_name || !EMAIL.test(email)) {
-    return NextResponse.json({ error: 'Revisa el nombre de la agencia, tu nombre y tu correo.' }, { status: 400 })
+    return NextResponse.json({ error: 'Revisa el nombre de la empresa, tu nombre y tu correo.' }, { status: 400 })
   }
   if (body.consent !== true) {
     return NextResponse.json({ error: 'Necesitamos que aceptes el aviso de privacidad.' }, { status: 400 })

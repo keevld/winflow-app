@@ -12,7 +12,7 @@ const hanken = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: "Winflow",
-  description: "Propuestas con la voz de tu agencia y seguimiento automático",
+  description: "Propuestas con la voz de tu empresa y seguimiento automático",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

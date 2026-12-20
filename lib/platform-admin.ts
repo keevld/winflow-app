@@ -30,7 +30,7 @@ export async function attachUser(
   }
   const { data: existing } = await service.from('profiles').select('client_id').eq('id', userId).maybeSingle()
   if (existing?.client_id && existing.client_id !== clientId) {
-    return { error: 'Ese correo ya pertenece a otra agencia', status: 409 }
+    return { error: 'Ese correo ya pertenece a otra empresa', status: 409 }
   }
   const { error } = await service.from('profiles').upsert({ id: userId, client_id: clientId, role, full_name: fullName || null })
   if (error) return { error: error.message, status: 500 }

@@ -396,7 +396,7 @@ export default function CommercialEditorPage() {
         </Card>
 
         <Card title="Confianza y condiciones">
-          <p className="text-xs text-gray-400 -mt-2">Los casos de éxito y las respuestas a objeciones vienen de tu perfil de agencia, no los inventa la IA.</p>
+          <p className="text-xs text-gray-400 -mt-2">Los casos de éxito y las respuestas a objeciones vienen de tu perfil de empresa, no los inventa la IA.</p>
           {content.proof.map((p, i) => (
             <div key={i} className="grid grid-cols-12 gap-2">
               <input className={`${smallInput} col-span-4`} value={p.company} placeholder="Empresa"

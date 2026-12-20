@@ -33,7 +33,7 @@ const FIELD_LABELS: Record<FieldKey, string> = {
 
 const inputCls = 'wf-input'
 
-// Onboarding por sitio web: la IA propone, la agencia revisa y elige qué aplicar. Nada se guarda sin su clic.
+// Onboarding por sitio web: la IA propone, la empresa revisa y elige qué aplicar. Nada se guarda sin su clic.
 export default function WebsiteAutofill({
   website,
   current,
@@ -140,7 +140,7 @@ export default function WebsiteAutofill({
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <input className={inputCls} placeholder="https://tuagencia.com" value={url} onChange={e => setUrl(e.target.value)} />
+        <input className={inputCls} placeholder="https://tuempresa.com" value={url} onChange={e => setUrl(e.target.value)} />
         <button
           onClick={analyze}
           disabled={busy || !url.trim()}

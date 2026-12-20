@@ -1,4 +1,4 @@
-// Correo de bienvenida para quien da de alta el dueño de la plataforma (agencia nueva o usuario nuevo).
+// Correo de bienvenida para quien da de alta el dueño de la plataforma (empresa nueva o usuario nuevo).
 // Sale por el mismo webhook de envío de n8n que las propuestas. Es «de mejor esfuerzo»: si falla, el alta ya
 // quedó hecha y el panel avisa para poder usar «Reenviar bienvenida».
 //
@@ -24,7 +24,7 @@ export function buildWelcomeEmail({ to, name, agency, role, origin }: WelcomeInp
   const steps: [string, string][] =
     role === 'admin'
       ? [
-          ['Configura tu agencia (unos 5 minutos)', 'Entra a «Perfil de agencia», pega la dirección de tu sitio web y Winflow te propone tu marca, tus servicios y tu estilo. Tú revisas y eliges qué guardar: nada se guarda sin tu clic.'],
+          ['Configura tu empresa (unos 5 minutos)', 'Entra a «Perfil de empresa», pega la dirección de tu sitio web y Winflow te propone tu marca, tus servicios y tu estilo. Tú revisas y eliges qué guardar: nada se guarda sin tu clic.'],
           ['Revisa tus productos y precios', 'En ese mismo perfil. Con eso las propuestas usan tus cifras reales.'],
           ['Haz tu primera propuesta', 'En «Propuestas», crea una nueva propuesta comercial y pega las notas de una llamada real con un cliente. Winflow la redacta; tú la revisas y la envías.'],
         ]

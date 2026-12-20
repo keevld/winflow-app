@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 // Recorrido animado del proceso: se reproduce solo, paso a paso, como un video corto,
 // y también se puede recorrer con clics. Solo se detiene con el botón de pausa (no al pasar el cursor:
-// la sección ocupa casi toda la pantalla y el cursor suele quedar encima). Las pantallas son ilustrativas (agencia de ejemplo).
+// la sección ocupa casi toda la pantalla y el cursor suele quedar encima). Las pantallas son ilustrativas (empresa de ejemplo).
 
 const STEP_MS = 15000
 // Las animaciones internas se alargan para llenar el tiempo de cada paso y que dé tiempo a leer.
@@ -15,8 +15,8 @@ type Step = { key: string; title: string; text: string; soon?: boolean }
 
 const STEPS: Step[] = [
   {
-    key: 'agencia',
-    title: 'Llenas los datos de tu agencia',
+    key: 'empresa',
+    title: 'Llenas los datos de tu empresa',
     text: 'Logo, colores, servicios, precios y casos de éxito. Lo haces una sola vez.',
   },
   {
@@ -68,10 +68,10 @@ function Type({ d, children, n }: { d: number; children: string; n?: number }) {
 
 function Scene({ step }: { step: string }) {
   switch (step) {
-    case 'agencia':
+    case 'empresa':
       return (
         <div className="wd-scene">
-          <p className="wd-h">Perfil de agencia</p>
+          <p className="wd-h">Perfil de empresa</p>
           <div className="wd-row">
             <In d={200} className="wd-logo wd-pop">EB</In>
             <div className="wd-stack">

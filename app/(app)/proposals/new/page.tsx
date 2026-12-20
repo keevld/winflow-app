@@ -73,7 +73,7 @@ export default function NewProposalPage() {
         .select('client_id')
         .eq('id', user.id)
         .single()
-      if (!profile?.client_id) throw new Error('Sin agencia asignada')
+      if (!profile?.client_id) throw new Error('Sin empresa asignada')
 
       const slug = nanoid(16)
 

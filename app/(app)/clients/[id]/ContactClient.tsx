@@ -154,7 +154,7 @@ export default function ContactClient({
           </button>
           {error && <span className="text-sm text-brand-coral">{error}</span>}
         </div>
-        <p className="text-xs text-gray-400">Las notas solo las ve tu agencia. No se envían al cliente ni a la IA.</p>
+        <p className="text-xs text-gray-400">Las notas solo las ve tu empresa. No se envían al cliente ni a la IA.</p>
 
         {notes.length > 0 && (
           <ul className="divide-y divide-gray-100 border-t border-gray-100">

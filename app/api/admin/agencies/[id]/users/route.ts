@@ -14,7 +14,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const role = body.role === 'admin' ? 'admin' : 'seller'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Correo inválido' }, { status: 400 })
   const { data: client } = await admin.service.from('clients').select('id, company_name').eq('id', id).maybeSingle()
-  if (!client) return NextResponse.json({ error: 'Agencia no encontrada' }, { status: 404 })
+  if (!client) return NextResponse.json({ error: 'Empresa no encontrada' }, { status: 404 })
   const res = await attachUser(admin.service, id, email, name, role)
   if ('error' in res) return NextResponse.json({ error: res.error }, { status: res.status })
   const welcome = body.send_welcome === false

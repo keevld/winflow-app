@@ -5,7 +5,7 @@ import { normalizePublicUrl, suggestFromWebsite, SiteReadError } from '@/lib/age
 
 export const maxDuration = 60
 
-// Propone el perfil de la agencia a partir de su sitio web. No guarda nada: la agencia revisa y aplica.
+// Propone el perfil de la empresa a partir de su sitio web. No guarda nada: la empresa revisa y aplica.
 export async function POST(req: NextRequest) {
   const ctx = await requireAdminContext()
   if (!isAdminContext(ctx)) return ctx.error
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
 
   const url = normalizePublicUrl(body.website)
   if (!url) {
-    return NextResponse.json({ error: 'Escribe la dirección de tu sitio web (por ejemplo https://tuagencia.com)' }, { status: 400 })
+    return NextResponse.json({ error: 'Escribe la dirección de tu sitio web (por ejemplo https://tuempresa.com)' }, { status: 400 })
   }
 
   if (!(await rateLimit(service, `onb:${clientId}`, 6, 3600))) return tooMany()

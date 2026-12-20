@@ -5,7 +5,7 @@ import { createBot, detectPlatform, parseJoinAt, recallConfigured } from '@/lib/
 
 export const maxDuration = 30
 
-// ¿Está activada la grabación para esta agencia, cuántas reuniones quedan este mes y cuáles son mis llamadas recientes (programadas, listas…)?
+// ¿Está activada la grabación para esta empresa, cuántas reuniones quedan este mes y cuáles son mis llamadas recientes (programadas, listas…)?
 export async function GET() {
   const ctx = await requireMemberContext()
   if (!isMemberContext(ctx)) return ctx.error
@@ -77,13 +77,13 @@ export async function POST(req: NextRequest) {
     .eq('id', clientId)
     .single()
   if (!agency?.calls_enabled) {
-    return NextResponse.json({ error: 'La grabación de llamadas aún no está activada para tu agencia. Escríbenos y la activamos.' }, { status: 403 })
+    return NextResponse.json({ error: 'La grabación de llamadas aún no está activada para tu empresa. Escríbenos y la activamos.' }, { status: 403 })
   }
   if (!recallConfigured()) {
     return NextResponse.json({ error: 'El servicio de grabación no está configurado todavía.' }, { status: 503 })
   }
 
-  // Tope mensual por agencia (cada reunión tiene un costo real por hora)
+  // Tope mensual por empresa (cada reunión tiene un costo real por hora)
   const monthStart = new Date()
   monthStart.setUTCDate(1)
   monthStart.setUTCHours(0, 0, 0, 0)

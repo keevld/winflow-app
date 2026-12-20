@@ -10,5 +10,5 @@ export default async function OwnerRequestsPage() {
   const admin = await getPlatformAdmin()
   if (!admin) notFound()
   const data = await loadOwnerData(admin.service)
-  return <RequestsClient requests={data.requests} agencies={data.agencies.map(a => ({ id: a.id, name: a.company_name || 'Agencia sin nombre' }))} />
+  return <RequestsClient requests={data.requests} agencies={data.agencies.map(a => ({ id: a.id, name: a.company_name || 'Empresa sin nombre' }))} />
 }

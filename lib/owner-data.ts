@@ -12,7 +12,7 @@ type Service = Awaited<ReturnType<typeof createServiceClient>>
 const DAY = 24 * 60 * 60 * 1000
 
 // Reúne todo lo que muestra el panel del dueño. Solo se llama después de getPlatformAdmin().
-// Las agencias de ejemplo (is_demo) quedan fuera de las cifras de negocio y de uso, pero su costo sí cuenta.
+// Las empresas de ejemplo (is_demo) quedan fuera de las cifras de negocio y de uso, pero su costo sí cuenta.
 export async function loadOwnerData(service: Service): Promise<AdminData> {
   const now = Date.now()
 
@@ -117,7 +117,7 @@ export async function loadOwnerData(service: Service): Promise<AdminData> {
     const brand = brandBy.get(c.id as string)
     const setup = [
       { key: 'brand', label: 'Logo y color de marca', done: !!(brand?.logo_base64 && brand?.primary_color) },
-      { key: 'about', label: 'Texto "Sobre la agencia"', done: !!brand?.about_agency?.trim() },
+      { key: 'about', label: 'Texto "Sobre la empresa"', done: !!brand?.about_agency?.trim() },
       { key: 'products', label: 'Productos', done: (nProducts.get(c.id as string) ?? 0) > 0 },
       { key: 'pricing', label: 'Precios', done: (nPricing.get(c.id as string) ?? 0) > 0 },
       { key: 'stories', label: 'Casos de éxito', done: (nStories.get(c.id as string) ?? 0) > 0 },
@@ -137,8 +137,8 @@ export async function loadOwnerData(service: Service): Promise<AdminData> {
       else if (p.status === 'sent' && p.outcome !== 'lost') pipeline = addTotals(pipeline, chosen.totals)
     }
 
-    // Avisos de riesgo: solo para agencias reales que siguen con nosotros.
-    const name = c.company_name || 'Agencia sin nombre'
+    // Avisos de riesgo: solo para empresas reales que siguen con nosotros.
+    const name = c.company_name || 'Empresa sin nombre'
     const watch = !account.is_demo && account.stage !== 'churned'
     if (watch) {
       if (activity === 'dormant' && ps.length > 0) attention.push({ agencyId: c.id as string, agency: name, kind: 'dormant', text: 'Sin propuestas en más de 30 días' })
@@ -170,7 +170,7 @@ export async function loadOwnerData(service: Service): Promise<AdminData> {
     }
   })
 
-  // ── Uso del producto: solo agencias reales ──
+  // ── Uso del producto: solo empresas reales ──
   const real = agencies.filter(a => !a.account.is_demo)
   const realIds = new Set(real.map(a => a.id))
   const sentReal = all.filter(p => p.status === 'sent' && realIds.has(p.client_id as string))
@@ -239,7 +239,7 @@ export async function loadOwnerData(service: Service): Promise<AdminData> {
     demo: agencies.length - real.length,
     mrr, newMrr30, lostMrr30, payingWithoutPrice,
     churned90: churned.filter(a => dateWithin(a.account.churned_at, 90)).length,
-    churnedList: churned.map(a => ({ agency: a.company_name || 'Agencia sin nombre', churned_at: a.account.churned_at, reason: a.account.churn_reason })),
+    churnedList: churned.map(a => ({ agency: a.company_name || 'Empresa sin nombre', churned_at: a.account.churned_at, reason: a.account.churn_reason })),
     goal: { trying: real.length, sending: activated, paying: counts.paying },
     funnel: { requests: requests.filter(r => r.status !== 'discarded').length, agencies: real.length, activated, paying: counts.paying },
     medianDaysToFirstSend: median,

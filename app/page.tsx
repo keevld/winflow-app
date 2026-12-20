@@ -5,12 +5,12 @@ import { outfit } from './_landing/font'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.winflowapp.com'),
-  title: 'Winflow: propuestas con la voz de tu agencia y seguimiento automático',
+  title: 'Winflow: propuestas con la voz de tu empresa y seguimiento automático',
   description:
-    'Winflow aprende cómo habla tu agencia y convierte la nota de tu llamada en una propuesta personalizada, con afirmaciones verificadas, página propia y seguimiento automático. Piloto fundador para agencias en LATAM.',
+    'Winflow aprende cómo habla tu empresa y convierte la nota de tu llamada en una propuesta personalizada, con afirmaciones verificadas, página propia y seguimiento automático. Piloto fundador para negocios en LATAM.',
   openGraph: {
-    title: 'Winflow: propuestas que suenan a tu agencia, y un seguimiento que no se olvida',
-    description: 'Propuestas personalizadas con tu marca, afirmaciones verificadas y seguimiento automático, para agencias pequeñas.',
+    title: 'Winflow: propuestas que suenan a tu marca, y un seguimiento que no se olvida',
+    description: 'Propuestas personalizadas con tu marca, afirmaciones verificadas y seguimiento automático, para negocios que venden con propuesta.',
     url: 'https://www.winflowapp.com',
     siteName: 'Winflow',
     locale: 'es_MX',

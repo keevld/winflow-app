@@ -19,7 +19,7 @@ type Props = {
 }
 
 const TABS = [
-  { key: 'agency', label: 'Agencia y marca' },
+  { key: 'agency', label: 'Empresa y marca' },
   { key: 'sales', label: 'Proceso de ventas' },
   { key: 'products', label: 'Productos y precios' },
   { key: 'knowledge', label: 'Pain points, casos y objeciones' },
@@ -92,7 +92,7 @@ export default function SettingsClient(props: Props) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader
-        title="Perfil de la agencia"
+        title="Perfil de la empresa"
         subtitle="Mientras más completo, más suenan tus propuestas a ti y menos las tienes que editar."
       />
 
@@ -137,7 +137,7 @@ export default function SettingsClient(props: Props) {
   )
 }
 
-// Medidor: qué tan listo está el perfil para generar propuestas que suenen a la agencia.
+// Medidor: qué tan listo está el perfil para generar propuestas que suenen a la empresa.
 function Completeness({ props, onGo }: { props: Props; onGo: (t: TabKey) => void }) {
   const b = props.initialBrand
   const c = props.initialClient
@@ -176,7 +176,7 @@ function Completeness({ props, onGo }: { props: Props; onGo: (t: TabKey) => void
           ))}
         </div>
       ) : (
-        <p className="wf-hint flex items-center gap-1.5"><IconCheck className="h-3.5 w-3.5 text-brand-teal" /> Las propuestas ya usan todo lo que sabemos de tu agencia.</p>
+        <p className="wf-hint flex items-center gap-1.5"><IconCheck className="h-3.5 w-3.5 text-brand-teal" /> Las propuestas ya usan todo lo que sabemos de tu empresa.</p>
       )}
     </div>
   )
@@ -388,7 +388,7 @@ function AgencySection({ initialClient, initialBrand, productNames }: { initialC
 
       <div className="wf-card">
         <h2 className="wf-card-title">Marca y voz</h2>
-        <Field label="Logo de la agencia">
+        <Field label="Logo de la empresa">
           <div
             onDragOver={e => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
@@ -401,7 +401,7 @@ function AgencySection({ initialClient, initialBrand, productNames }: { initialC
             >
               {form.logo_base64
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={form.logo_base64} alt="Logo de la agencia" className="max-w-full max-h-full object-contain" />
+                ? <img src={form.logo_base64} alt="Logo de la empresa" className="max-w-full max-h-full object-contain" />
                 : <span className="text-xs text-gray-500 bg-gray-100/90 px-2 py-0.5 rounded">Sin logo</span>}
             </div>
             <div className="space-y-2">
@@ -453,7 +453,7 @@ function AgencySection({ initialClient, initialBrand, productNames }: { initialC
 
       <div className="wf-card">
         <h2 className="wf-card-title">Quiénes somos y condiciones</h2>
-        <Field label="Sobre la agencia (años, presencia, clientes, qué hacen)">
+        <Field label="Sobre la empresa (años, presencia, clientes, qué hacen)">
           <textarea rows={4} className={textareaCls} value={form.about_agency} onChange={e => set('about_agency', e.target.value)} />
         </Field>
         <Field label="Condiciones estándar (una por línea: anticipo, revisiones, derechos de uso, impuestos…)">
@@ -867,7 +867,7 @@ function SuccessStoriesCard({ initial }: { initial: SuccessStory[] }) {
       </div>
       <div className="border-t border-gray-100 pt-4 space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
-          <input className={inputCls} placeholder="Empresa (puede ser anónimo, ej. 'agencia de marketing en CDMX')" value={form.company_example} onChange={e => setForm(f => ({ ...f, company_example: e.target.value }))} />
+          <input className={inputCls} placeholder="Empresa (puede ser anónimo, ej. 'clínica dental en CDMX')" value={form.company_example} onChange={e => setForm(f => ({ ...f, company_example: e.target.value }))} />
           <input className={inputCls} placeholder="Industria relevante" value={form.relevant_for_industry} onChange={e => setForm(f => ({ ...f, relevant_for_industry: e.target.value }))} />
         </div>
         <input className={inputCls} placeholder="Problema que tenían" value={form.problem} onChange={e => setForm(f => ({ ...f, problem: e.target.value }))} />

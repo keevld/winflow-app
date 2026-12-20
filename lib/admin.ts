@@ -9,7 +9,7 @@ export const ACTIVITY_LABEL: Record<Activity, string> = {
   new: 'Nueva',
 }
 
-// Estado comercial de una agencia. Se lleva a mano hasta que haya cobro automático.
+// Estado comercial de una empresa. Se lleva a mano hasta que haya cobro automático.
 export type AccountStage = 'pilot' | 'paying' | 'paused' | 'churned'
 export const ACCOUNT_STAGES: AccountStage[] = ['pilot', 'paying', 'paused', 'churned']
 export const STAGE_LABEL: Record<AccountStage, string> = {
@@ -24,7 +24,7 @@ export type Currency = 'MXN' | 'USD'
 export type CostCurrency = Currency | 'EUR'
 export type FxRates = { USD: number | null; EUR: number | null }
 
-// Meta del piloto: cuántas agencias lo prueban, cuántas envían propuestas reales y cuántas aceptan pagar.
+// Meta del piloto: cuántas empresas lo prueban, cuántas envían propuestas reales y cuántas aceptan pagar.
 export const PILOT_GOAL = { trying: 5, sending: 3, paying: 2 } as const
 
 // Costo aproximado por acción, en USD. Winflow todavía no registra tokens reales: son SUPUESTOS
@@ -140,7 +140,7 @@ export interface FixedCost {
 }
 
 export interface Business {
-  counts: Record<AccountStage, number>   // sin agencias de ejemplo
+  counts: Record<AccountStage, number>   // sin empresas de ejemplo
   demo: number
   mrr: Record<string, number>
   newMrr30: Record<string, number>

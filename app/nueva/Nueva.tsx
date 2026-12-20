@@ -49,7 +49,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <FlowField className="lp-hero-ribbons" count={20} tone="dark" amp={54} seed={1.3} band={[0.2, 0.86]} radius={230} />
             <div className="lp-hero-in lp-hero-c">
               <h1>
-                <span className="h1-l1"><Words text="Propuestas que suenan a tu agencia." /></span>
+                <span className="h1-l1"><Words text="Propuestas que suenan a tu marca." /></span>
                 <span className="lp-h1-2">
                   <Words text="Y un seguimiento que no se olvida." from={6} />
                   <svg className="h1-wave" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -71,7 +71,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
                 <a className="lp-btn lp-btn-primary lp-btn-go" href="#solicitar">Solicitar piloto<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.500-4.500L15 10l-4.500 4.500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
                 <a className="lp-btn lp-btn-ghost" href="#como">Ver cómo funciona</a>
               </div>
-              <p className="lp-note rv-fade">Primer mes gratis y sin tarjeta para las agencias del piloto fundador.</p>
+              <p className="lp-note rv-fade">Primer mes gratis y sin tarjeta para los negocios del piloto fundador.</p>
             </div>
           </section>
           <Edge className="edge-stage" />
@@ -151,14 +151,14 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <div className="lp-feature-copy">
               <h3>Suena a ti, no a una IA</h3>
               <p>
-                Winflow escribe a partir del perfil de tu agencia: tu tono de voz, tus servicios y precios, tus casos de éxito y ejemplos
+                Winflow escribe a partir del perfil de tu empresa: tu tono de voz, tus servicios y precios, tus casos de éxito y ejemplos
                 reales de cómo redactas. El resultado lleva tu logo y tus colores, y se lee como si lo hubieras escrito tú en un buen día.
               </p>
             </div>
             <div className="lp-feature-visual" aria-hidden="true">
               <FlowField count={13} tone="dark" className="fv-waves" seed={0.4} speed={0.8}/>
               <div className="lp-mini">
-                <p className="lp-mini-h">Perfil de agencia</p>
+                <p className="lp-mini-h">Perfil de empresa</p>
                 <div className="lp-mini-row"><span className="lp-mini-logo">EB</span><div><b>Estudio Brújula</b><span>Marketing para negocios locales</span></div></div>
                 <p className="lp-mini-l">Colores de marca</p>
                 <div className="lp-swatches"><i style={{ background: '#1f3a5f' }} /><i style={{ background: '#e0a458' }} /><i style={{ background: '#f4efe6' }} /><i style={{ background: '#2b2b2b' }} /></div>
@@ -173,7 +173,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
               <h3>Un segundo filtro antes de enviar</h3>
               <p>
                 Cada propuesta pasa por una segunda revisión: comprobamos que las cifras, los plazos y las afirmaciones coincidan con lo
-                que tienes cargado de tu agencia y con lo que sabemos del prospecto. Si algo cambia, te mostramos automáticamente qué se
+                que tienes cargado de tu empresa y con lo que sabemos del prospecto. Si algo cambia, te mostramos automáticamente qué se
                 detectó, qué se cambió y por qué. Tú tienes la última palabra.
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
           <div className="lp-pilot-in">
             <h2>Disfruta los beneficios del early access.</h2>
             <p className="lp-sub">
-              Estamos abriendo Winflow a un grupo pequeño de agencias. Es un solo plan con todo incluido; lo único que cambia con el
+              Estamos abriendo Winflow a un grupo pequeño de negocios que venden con propuesta. Es un solo plan con todo incluido; lo único que cambia con el
               tiempo es el precio.
             </p>
             <ol className="lp-pt">
@@ -287,7 +287,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <ul className="lp-checks">
               <li>Todas las funciones durante el piloto, sin los límites del plan Starter.</li>
               <li>Te acompañamos a cargar tu marca, servicios y casos.</li>
-              <li>Cupo limitado, para atender de cerca a cada agencia.</li>
+              <li>Cupo limitado, para atender de cerca a cada negocio.</li>
             </ul>
             <a className="lp-btn lp-btn-primary" href="#solicitar">Quiero un lugar</a>
           </div>
@@ -309,14 +309,15 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
               </p>
             </details>
             <details>
-              <summary>¿Las propuestas salen a nombre de mi agencia?</summary>
-              <p>Sí. Llevan tu logo, tus colores y el nombre de tu agencia, y cuando el prospecto responde, la respuesta te llega a ti.</p>
+              <summary>¿Las propuestas salen a nombre de mi empresa?</summary>
+              <p>Sí. Llevan tu logo, tus colores y el nombre de tu empresa, y cuando el prospecto responde, la respuesta te llega a ti.</p>
             </details>
             <details>
-              <summary>¿Para qué tipo de agencias es?</summary>
+              <summary>¿Para qué tipo de negocios es?</summary>
               <p>
-                Para agencias y estudios pequeños que venden servicios con propuesta de por medio: marketing, redes sociales, diseño,
-                desarrollo web, contenido o consultoría.
+                Para cualquier negocio o profesional que venda servicios o proyectos con una propuesta de por medio: agencias de marketing
+                o diseño, consultoras, despachos, estudios de arquitectura, constructoras, empresas de tecnología, proveedores B2B,
+                clínicas y más. Hoy lo estamos probando con agencias pequeñas, pero si tú también vendes con propuesta, Winflow es para ti.
               </p>
             </details>
             <details>
@@ -347,7 +348,7 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <div className="lp-request-copy">
               <h2>Pide tu lugar en el piloto fundador.</h2>
               <ol className="lp-next">
-                <li><b>Nos cuentas de tu agencia</b><span>Toma un minuto.</span></li>
+                <li><b>Nos cuentas de tu empresa</b><span>Toma un minuto.</span></li>
                 <li><b>Te escribimos</b><span>Para agendar un arranque corto.</span></li>
                 <li><b>Cargamos tu marca juntos</b><span>Y envías tu primera propuesta.</span></li>
               </ol>
