@@ -5,7 +5,7 @@ import ScrollDocument from '../../_scroll/ScrollDocument'
 import CommercialScroll from '../../_scroll/commercial/CommercialScroll'
 import { COMMERCIAL_FIXTURES } from '../../_scroll/commercial/fixtures'
 import { FIXTURES } from '../../_scroll/fixtures'
-import { WORLDS, WORLD_LABEL, isWorld } from '@/lib/art'
+import { SECTOR_WORLDS, NEUTRAL_WORLDS, WORLD_LABEL, isWorld } from '@/lib/art'
 import { isHex } from '@/lib/color'
 
 // Prototipos de diseño de las propuestas en scroll: un mundo por sector, con datos de prueba (nada de esto toca propuestas reales).
@@ -35,8 +35,12 @@ export default async function PreviewPage({ params, searchParams }: {
         <div style={{ position: 'sticky', top: 0, zIndex: 80, background: '#111', color: '#fff', font: '13px/1.4 system-ui, sans-serif', padding: '8px 16px', display: 'flex', flexWrap: 'wrap', gap: '6px 18px', alignItems: 'center' }}>
           <strong>Vista de diseño · datos de prueba</strong>
           <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            {WORLDS.map(w => (
+            {SECTOR_WORLDS.map(w => (
               <Link key={w} href={q(w, seed)} style={{ color: w === world ? '#ffd23f' : '#fff', textDecoration: w === world ? 'underline' : 'none' }}>{WORLD_LABEL[w]}</Link>
+            ))}
+            <span style={{ opacity: 0.5 }}>|</span>
+            {NEUTRAL_WORLDS.map(w => (
+              <Link key={w} href={q(w, seed)} style={{ color: w === world ? '#ffd23f' : '#9fd8ff', textDecoration: w === world ? 'underline' : 'none' }}>{WORLD_LABEL[w]}</Link>
             ))}
           </span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

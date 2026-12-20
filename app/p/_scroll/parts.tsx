@@ -49,6 +49,8 @@ export interface WorldDef {
   vars: (seed: string, brand: string) => Style
   /** Color de fondo de la portada (para decidir si el logo va directo, en versión clara o sobre placa). */
   surface: (seed: string, brand: string) => string
+  /** Clase extra en la raíz (los mundos del kit comparten estructura y la usan para estilarse). */
+  root?: string
   Cover: (props: { c: Ctx }) => ReactNode
   Section: (props: { s: Slide; i: number; k: number; c: Ctx }) => ReactNode
 }

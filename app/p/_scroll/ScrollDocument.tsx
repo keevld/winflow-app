@@ -10,8 +10,9 @@ import { retail } from './worlds/retail'
 import { hospitality } from './worlds/hospitality'
 import { construction } from './worlds/construction'
 import { health } from './worlds/health'
+import { KIT_WORLDS } from './worlds/kit-worlds'
 
-export const WORLD_MAP: Record<World, WorldDef> = { bank, retail, hospitality, construction, health }
+export const WORLD_MAP: Record<World, WorldDef> = { bank, retail, hospitality, construction, health, ...KIT_WORLDS } as Record<World, WorldDef>
 
 /** Color de fondo de la portada del mundo elegido (el logo se adapta a él). */
 export function coverSurface(art: { world: World; seed: string }, brand: string): string {
@@ -64,7 +65,7 @@ export default function ScrollDocument(p: ScrollProps) {
 
   return (
     <ScrollShell
-      className={`sx-w-${p.art.world}`}
+      className={`sx-w-${p.art.world}${world.root ? ` ${world.root}` : ''}`}
       attrs={{ 'data-world': p.art.world, 'data-motion': p.motion, 'data-print': p.isPrint ? '' : undefined }}
       style={style}
       motion={p.motion}

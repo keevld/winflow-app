@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { Proposal } from '@/lib/types'
+import { SECTOR_WORLDS, NEUTRAL_WORLDS, WORLD_LABEL, type World } from '@/lib/art'
 import { Loading, PageHeader } from '../../../ui'
 import {
   EMPTY_CONTENT,
@@ -55,6 +56,17 @@ export default function CommercialEditorPage() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [dirty, setDirty] = useState(false)
+  const [designError, setDesignError] = useState('')
+
+  // El diseño se guarda al momento (no depende de «Guardar cambios»); se ve con «Vista previa».
+  async function saveDesign(patch: { format?: 'scroll'; world?: World | null; seed?: string }) {
+    setProposal(p => p ? { ...p, ...(patch.format ? { design_format: patch.format } : {}), ...('world' in patch ? { design_world: patch.world ?? null } : {}), ...(patch.seed ? { design_seed: patch.seed } : {}) } : p)
+    setDesignError('')
+    try {
+      const res = await fetch(`/api/proposals/${id}/design`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) })
+      if (!res.ok) setDesignError((await res.json().catch(() => ({}))).error || 'No se pudo guardar el diseño')
+    } catch { setDesignError('No se pudo guardar el diseño') }
+  }
 
   async function load() {
     const supabase = createClient()
@@ -421,6 +433,40 @@ export default function CommercialEditorPage() {
           ))}
           <Lines label="Condiciones" value={content.terms} onChange={v => setC('terms', v)} />
           <Lines label="Siguientes pasos" value={content.next_steps} onChange={v => setC('next_steps', v)} />
+        </Card>
+
+        <Card title="Diseño">
+          <p className="text-xs text-gray-400 -mt-2">Cómo verá la propuesta tu cliente. Se guarda al elegir; usa «Vista previa» para verlo. «Automático» lee la industria del prospecto y, si no la reconoce, usa un diseño neutro.</p>
+          {(() => {
+            const chip = (w: World | null, label: string) => {
+              const selected = proposal.design_format === 'scroll' && (proposal.design_world ?? null) === w
+              return (
+                <button key={w ?? 'auto'} type="button" aria-pressed={selected}
+                  onClick={() => saveDesign({ format: 'scroll', world: w })}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${selected ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-500'}`}>
+                  {label}
+                </button>
+              )
+            }
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  {chip(null, 'Automático')}
+                  <button type="button" onClick={() => saveDesign({ format: 'scroll', seed: Math.random().toString(36).slice(2, 8) })}
+                    className="rounded-full border border-dashed border-gray-300 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-gray-500">Otra variante</button>
+                </div>
+                <div>
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Por sector</p>
+                  <div className="flex flex-wrap gap-2">{SECTOR_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                </div>
+                <div>
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Neutros (sirven para cualquier negocio)</p>
+                  <div className="flex flex-wrap gap-2">{NEUTRAL_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                </div>
+                {designError && <p className="text-xs text-red-600">{designError}</p>}
+              </div>
+            )
+          })()}
         </Card>
       </fieldset>
 

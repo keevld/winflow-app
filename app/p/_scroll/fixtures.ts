@@ -114,7 +114,7 @@ La configuración parte de tu sitio web y toma unos 5 minutos. El primer mes del
 $0 MXN|Primer mes
 24 h|Primer seguimiento`
 
-export const FIXTURES: Record<World, Fixture> = {
+const BASE_FIXTURES: Partial<Record<World, Fixture>> = {
   bank: {
     world: 'bank', label: 'Banco · LGT (texto real)', color: '#2d6f86', agencyName: 'Winflow',
     prospectName: 'Vanessa', prospectTitle: 'Directora comercial', prospectCompany: 'LGT', prospectIndustry: 'Finanzas',
@@ -141,3 +141,47 @@ export const FIXTURES: Record<World, Fixture> = {
     product: 'Piloto fundador de Winflow', text: CLINICA,
   },
 }
+
+// Mundos nuevos: textos de ejemplo (empresas ficticias) con la misma forma que genera Winflow.
+const mk = (first: string, company: string, intro: string): string => `${first}, ${intro}
+
+Cuando alguien de tu equipo termina una llamada y empieza la propuesta de cero, hay dos costos: el tiempo que deja de dedicar a lo que mueve a ${company}, y el interés del cliente que se enfría mientras espera. Winflow solo usa lo que tu equipo carga y lo que el cliente dijo en la llamada, así que nada se inventa ni se promete de más. Tu equipo revisa cada propuesta antes de que salga.
+
+Esto es lo que cambia en la práctica:
+
+- Propuesta lista minutos después de la llamada, con la marca y el tono de ${company}, no al día siguiente.
+- Página de propuesta con seguimiento de apertura, para saber exactamente cuándo dar seguimiento.
+- Borradores de seguimiento que el equipo revisa antes de enviar.
+
+El primer mes del piloto fundador de Winflow es gratis y sin tarjeta. La configuración inicial parte de tu sitio web y toma unos 5 minutos.
+
+¿Tienes tiempo esta semana para armar tu primera propuesta real con Winflow?
+
+---METRICAS---
+$0 MXN|Costo del piloto
+5 min|Config. inicial
+1er mes gratis|Sin tarjeta`
+
+const NEW: [World, string, string, string, string, string, string][] = [
+  // mundo, etiqueta, color, nombre, empresa, industria, producto-primer-párrafo
+  ['tech', 'Tecnología · Nubia Labs (ejemplo)', '#6d5dfc', 'Diego', 'Nubia Labs', 'Software', 'Nubia Labs construye software para otras empresas, y esa misma precisión debería notarse en cada propuesta que sale de una demo.'],
+  ['education', 'Educación · Instituto Aurora (ejemplo)', '#e8590c', 'Laura', 'Instituto Aurora', 'Educación', 'el Instituto Aurora cuida a cada alumno, y esa cercanía debería notarse también en cada propuesta para una familia o una empresa.'],
+  ['professional', 'Despacho · Reyes & Asociados (ejemplo)', '#1c5d99', 'Lic. Reyes', 'Reyes & Asociados', 'Despacho jurídico', 'Reyes & Asociados es conocido por su rigor, y ese rigor debería estar también en cada propuesta de servicios que sale de una primera reunión.'],
+  ['mobility', 'Logística · Ruta Norte (ejemplo)', '#f08c00', 'Andrés', 'Ruta Norte Logística', 'Logística y transporte', 'Ruta Norte mueve carga en tiempo y forma, y las cotizaciones deberían salir con la misma puntualidad.'],
+  ['beauty', 'Spa · Lumen (ejemplo)', '#c2255c', 'Valeria', 'Lumen Studio', 'Belleza y bienestar', 'Lumen cuida cada detalle de la experiencia de sus clientas, y esa delicadeza debería llegar también a cada propuesta.'],
+  ['industrial', 'Industria · Metalúrgica Delta (ejemplo)', '#e8590c', 'Ing. Castro', 'Metalúrgica Delta', 'Manufactura industrial', 'Metalúrgica Delta fabrica con tolerancias exactas, y las cotizaciones a sus clientes deberían salir igual de exactas y rápidas.'],
+  ['green', 'Energía · Solaris (ejemplo)', '#2f9e44', 'Marcela', 'Solaris Energía', 'Energía solar', 'Solaris lleva energía limpia a empresas y hogares, y cada propuesta debería explicar con claridad lo que ahorra el cliente.'],
+  ['minimal', 'Neutro · Minimalista (ejemplo)', '#2b50ff', 'Camila', 'Atelier Norte', 'Servicios profesionales', 'Atelier Norte trabaja con claridad y sin ruido, y sus propuestas deberían sentirse igual.'],
+  ['swiss', 'Neutro · Corporativo (ejemplo)', '#e03131', 'Jorge', 'Grupo Meridiano', 'Servicios corporativos', 'Grupo Meridiano opera con orden, y cada propuesta debería reflejar esa misma estructura.'],
+  ['aurora', 'Neutro · Aurora (ejemplo)', '#7c5cff', 'Sofía', 'Orbital Studio', 'Estudio creativo', 'Orbital Studio hace cosas que se notan, y su propuesta debería destacar tanto como su trabajo.'],
+  ['bauhaus', 'Neutro · Geométrico (ejemplo)', '#1971c2', 'Mateo', 'Forma Estudio', 'Diseño', 'Forma Estudio piensa en estructura y color, y sus propuestas deberían tener esa misma composición.'],
+  ['manifesto', 'Neutro · Manifiesto (ejemplo)', '#f03e3e', 'Renata', 'Taller Brava', 'Agencia independiente', 'Taller Brava dice lo que piensa, y su propuesta debería hacerlo en voz alta.'],
+]
+
+export const FIXTURES = Object.fromEntries([
+  ...Object.entries(BASE_FIXTURES),
+  ...NEW.map(([world, label, color, first, company, industry, intro]) => [world, {
+    world, label, color, agencyName: 'Winflow', prospectName: first, prospectTitle: 'Dirección', prospectCompany: company, prospectIndustry: industry,
+    product: 'Piloto fundador de Winflow', text: mk(first, company, intro),
+  } satisfies Fixture]),
+]) as Record<World, Fixture>

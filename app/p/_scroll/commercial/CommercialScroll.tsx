@@ -178,7 +178,7 @@ export default function CommercialScroll(p: CommercialScrollProps) {
   return (
     <SelectionProvider options={planOptions} needsChoice={packages} initial={p.acceptedOption ?? options.find(o => o.recommended)?.key ?? null}>
       <ScrollShell
-        className={`sx-w-${p.art.world} cx-root`}
+        className={`sx-w-${p.art.world} cx-root${world.root ? ` ${world.root}` : ''}`}
         attrs={{ 'data-world': p.art.world, 'data-motion': p.motion, 'data-print': p.isPrint ? '' : undefined }}
         style={style as CSSProperties}
         motion={p.motion}

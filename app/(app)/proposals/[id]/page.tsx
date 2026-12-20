@@ -8,7 +8,7 @@ import type { Proposal } from '@/lib/types'
 import { getEngagementStatus, ENGAGEMENT_TONE_CLASS } from '@/lib/engagement'
 import FollowupsCard from './FollowupsCard'
 import { THEMES, type ThemeId } from '@/lib/themes'
-import { WORLDS, WORLD_LABEL, type World } from '@/lib/art'
+import { SECTOR_WORLDS, NEUTRAL_WORLDS, WORLD_LABEL, type World } from '@/lib/art'
 import { BrowserFrame, IconAlert, IconCheck, IconSend, IconShield, Loading, PageHeader, Segmented, Steps } from '../../ui'
 
 const TIMEOUT_MS = 150_000
@@ -570,9 +570,9 @@ export default function ProposalPage() {
                 </div>
                 {proposal.design_format === 'scroll' && (
                   <div>
-                    <p className="mb-1.5 text-xs text-gray-500">Diseño por industria</p>
-                    <div className="flex flex-wrap gap-2">
-                      {([[null, 'Automático'], ...WORLDS.map(w => [w, WORLD_LABEL[w]] as [World, string])] as [World | null, string][]).map(([w, label]) => {
+                    <p className="mb-1.5 text-xs text-gray-500">Diseño</p>
+                    {(() => {
+                      const chip = (w: World | null, label: string) => {
                         const selected = (proposal.design_world ?? null) === w
                         return (
                           <button
@@ -585,19 +585,34 @@ export default function ProposalPage() {
                             {label}
                           </button>
                         )
-                      })}
-                      <button
-                        type="button"
-                        onClick={() => saveDesign({ seed: Math.random().toString(36).slice(2, 8) })}
-                        className="rounded-full border border-dashed border-gray-300 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-gray-500"
-                      >
-                        Otra variante
-                      </button>
-                    </div>
+                      }
+                      return (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap gap-2">
+                            {chip(null, 'Automático')}
+                            <button
+                              type="button"
+                              onClick={() => saveDesign({ seed: Math.random().toString(36).slice(2, 8) })}
+                              className="rounded-full border border-dashed border-gray-300 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-gray-500"
+                            >
+                              Otra variante
+                            </button>
+                          </div>
+                          <div>
+                            <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Por sector</p>
+                            <div className="flex flex-wrap gap-2">{SECTOR_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                          </div>
+                          <div>
+                            <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Neutros (sirven para cualquier negocio)</p>
+                            <div className="flex flex-wrap gap-2">{NEUTRAL_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                          </div>
+                        </div>
+                      )
+                    })()}
                     <p className="wf-hint mt-2">
                       {proposal.design_world
                         ? 'Diseño elegido por ti. «Otra variante» cambia colores y formas sin cambiar el estilo.'
-                        : `Automático: Winflow lee la industria${proposal.prospect_industry ? ` (${proposal.prospect_industry})` : ''} y diseña la propuesta para ella. Si no reconoce la industria usa el diseño general de diapositivas.`}
+                        : `Automático: Winflow lee la industria${proposal.prospect_industry ? ` (${proposal.prospect_industry})` : ''} y diseña la propuesta para ella. Si no la reconoce, usa uno de los diseños neutros; puedes cambiarlo cuando quieras.`}
                     </p>
                   </div>
                 )}

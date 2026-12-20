@@ -69,7 +69,7 @@ function content(title: string, summary: string, sector: string): CommercialCont
   }
 }
 
-export const COMMERCIAL_FIXTURES: Record<World, CommercialFixture> = {
+const BASE_COMMERCIAL: Partial<Record<World, CommercialFixture>> = {
   bank: {
     agencyName: 'Estudio Brújula', prospectName: 'Vanessa Ortega', prospectTitle: 'Directora Comercial', prospectCompany: 'Fiduciaria Norte', color: '#1f3a5f',
     content: content('Propuestas comerciales para el equipo de gestión patrimonial', 'Una forma de que cada conversación con un cliente termine en una propuesta sólida, con la marca de la casa, el mismo día.', 'el equipo de gestión patrimonial'),
@@ -96,3 +96,27 @@ export const COMMERCIAL_FIXTURES: Record<World, CommercialFixture> = {
     options: OPTIONS(['Esencial', 'Completo', 'Premium'], ['Plan base', 'Plan completo', 'Seguimiento de pacientes', 'Plan premium', 'Acompañamiento mensual']),
   },
 }
+
+const MORE: [World, string, string, string, string, string, string, string][] = [
+  ['tech', 'Camila Torres', 'CTO', 'Nubia Labs', '#6d5dfc', 'Propuestas comerciales para demos de software', 'Que cada demo termine en una propuesta clara el mismo día.', 'el equipo comercial'],
+  ['education', 'Laura Méndez', 'Directora académica', 'Instituto Aurora', '#e8590c', 'Propuestas para familias y empresas', 'Que cada familia reciba una propuesta clara después de su visita.', 'el área de admisiones'],
+  ['professional', 'Lic. Andrea Reyes', 'Socia directora', 'Reyes & Asociados', '#1c5d99', 'Propuestas de servicios profesionales', 'Que cada primera reunión termine con una propuesta formal y ordenada.', 'el despacho'],
+  ['mobility', 'Andrés Salinas', 'Gerente comercial', 'Ruta Norte Logística', '#f08c00', 'Cotizaciones de transporte y almacenaje', 'Que cada solicitud de cotización reciba respuesta con tarifas claras el mismo día.', 'el área comercial'],
+  ['beauty', 'Valeria Ortiz', 'Directora', 'Lumen Studio', '#c2255c', 'Planes y paquetes de bienestar', 'Que cada clienta reciba un plan claro, con la delicadeza de la casa.', 'el estudio'],
+  ['industrial', 'Ing. Luis Castro', 'Director de ventas', 'Metalúrgica Delta', '#e8590c', 'Cotizaciones de manufactura a medida', 'Que cada requerimiento técnico reciba una cotización exacta y rápida.', 'el área de ventas'],
+  ['green', 'Marcela Ríos', 'Directora comercial', 'Solaris Energía', '#2f9e44', 'Propuestas de energía solar para empresas', 'Que cada visita técnica termine en una propuesta con ahorros y plazos claros.', 'el área comercial'],
+  ['minimal', 'Camila Duarte', 'Fundadora', 'Atelier Norte', '#2b50ff', 'Propuesta de servicios', 'Una propuesta clara y sin ruido, el mismo día de la reunión.', 'el estudio'],
+  ['swiss', 'Jorge Lozano', 'Director general', 'Grupo Meridiano', '#e03131', 'Propuesta de servicios corporativos', 'Cada propuesta con la misma estructura, el mismo día de la reunión.', 'la dirección comercial'],
+  ['aurora', 'Sofía Vidal', 'Directora creativa', 'Orbital Studio', '#7c5cff', 'Propuesta de proyecto creativo', 'Una propuesta que destaca tanto como el trabajo, enviada el mismo día.', 'el estudio'],
+  ['bauhaus', 'Mateo Fuentes', 'Socio', 'Forma Estudio', '#1971c2', 'Propuesta de diseño y estructura', 'Una propuesta con composición clara, enviada el mismo día.', 'el estudio'],
+  ['manifesto', 'Renata Cruz', 'Directora', 'Taller Brava', '#f03e3e', 'Propuesta, sin rodeos', 'Una propuesta directa, enviada el mismo día de la reunión.', 'la agencia'],
+]
+
+export const COMMERCIAL_FIXTURES = Object.fromEntries([
+  ...Object.entries(BASE_COMMERCIAL),
+  ...MORE.map(([world, name, title, company, color, proposalTitle, summary, sector]) => [world, {
+    agencyName: 'Estudio Brújula', prospectName: name, prospectTitle: title, prospectCompany: company, color,
+    content: content(proposalTitle, summary, sector),
+    options: OPTIONS(['Esencial', 'Crecimiento', 'Integral'], ['Plan base', 'Plan crecimiento', 'Seguimiento avanzado', 'Plan integral', 'Acompañamiento mensual']),
+  } satisfies CommercialFixture]),
+]) as Record<World, CommercialFixture>
