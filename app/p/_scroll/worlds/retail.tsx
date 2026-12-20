@@ -89,7 +89,6 @@ function Cover({ c }: { c: Ctx }) {
           <text x="0" y="14" textAnchor="middle" fontSize="40" fontWeight="800" className="sx-ringtext">★</text>
         </svg>
       </div>
-      <Marquee items={[p.product, forWhom, p.agencyName]} cls="rt-marq--cover" />
     </header>
   )
 }

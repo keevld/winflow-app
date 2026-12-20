@@ -9,14 +9,14 @@ import { WORLDS, WORLD_LABEL, isWorld } from '@/lib/art'
 import { isHex } from '@/lib/color'
 
 // Prototipos de diseño de las propuestas en scroll: un mundo por sector, con datos de prueba (nada de esto toca propuestas reales).
-// Parámetros: ?kind=commercial (propuesta comercial con precios), ?seed=xyz (otra variante), ?brand=ff5500 (color de marca de la agencia), ?print=1 (versión estática), ?motion=serious.
+// Parámetros: ?general=1 (salud sin muela, para otras especialidades), ?kind=commercial (propuesta comercial con precios), ?seed=xyz (otra variante), ?brand=ff5500 (color de marca de la agencia), ?print=1 (versión estática), ?motion=serious.
 export const metadata: Metadata = { title: 'Vista de diseño', robots: { index: false, follow: false } }
 
 const SEEDS = ['a1', 'b2', 'c3', 'd4', 'zz9']
 
 export default async function PreviewPage({ params, searchParams }: {
   params: Promise<{ world: string }>
-  searchParams: Promise<{ kind?: string; seed?: string; brand?: string; print?: string; motion?: string }>
+  searchParams: Promise<{ general?: string; kind?: string; seed?: string; brand?: string; print?: string; motion?: string }>
 }) {
   const { world } = await params
   const sp = await searchParams
@@ -58,7 +58,7 @@ export default async function PreviewPage({ params, searchParams }: {
           content={cf.content}
           options={cf.options}
           mode="packages"
-          art={{ world, seed }}
+          art={{ world, seed, dental: world === 'health' && sp.general !== '1' }}
           color={sp.brand && isHex(`#${sp.brand}`) ? `#${sp.brand}` : cf.color}
           logo={null}
           logoLum={null}
@@ -86,7 +86,7 @@ export default async function PreviewPage({ params, searchParams }: {
         color={brand}
         logo={null}
         logoLum={null}
-        art={{ world, seed }}
+        art={{ world, seed, dental: world === 'health' && sp.general !== '1' }}
         motion={sp.motion === 'serious' ? 'serious' : 'dynamic'}
         isPrint={isPrint}
         agencyName={f.agencyName}

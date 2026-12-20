@@ -62,7 +62,13 @@ function Hero({ seed, cls = '', tooth = true }: { seed: string; cls?: string; to
           <path d="M58 44c-14 6-22 18-22 34" fill="none" stroke="var(--hl-acc)" strokeWidth="5" strokeLinecap="round" opacity=".45" />
         </g>
       )}
-      <path d="M-34 66Q0 92 34 66" fill="none" stroke="var(--hl-paper)" strokeWidth="4" strokeLinecap="round" opacity=".9" />
+      {tooth
+        ? <path d="M-34 66Q0 92 34 66" fill="none" stroke="var(--hl-paper)" strokeWidth="4" strokeLinecap="round" opacity=".9" />
+        : (
+          <g className="hl-tooth" transform={`rotate(${tilt})`}>
+            <polygon points="-15,-46 15,-46 15,-15 46,-15 46,15 15,15 15,46 -15,46 -15,15 -46,15 -46,-15 -15,-15" transform="translate(0 -2)" fill="var(--hl-paper)" stroke="var(--hl-acc)" strokeWidth="6" strokeLinejoin="round" />
+          </g>
+        )}
     </svg>
   )
 }
@@ -102,7 +108,7 @@ function Cover({ c }: { c: Ctx }) {
           </dl>
         </div>
         <div className="hl-cover-art sx-r" style={d(3)}>
-          <Hero seed={p.art.seed + ':cover'} />
+          <Hero seed={p.art.seed + ':cover'} tooth={!!p.art.dental} />
           <Sparkle cls="hl-sp hl-sp--a" /><Sparkle cls="hl-sp hl-sp--b" /><Sparkle cls="hl-sp hl-sp--c" />
         </div>
       </div>
@@ -212,7 +218,7 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
               <p className="hl-statement hl-statement--close"><Words text={s.text} /></p>
               <div className="hl-close-row sx-r" style={d(8)}>{c.cta}{c.contact}</div>
             </div>
-            <div className="hl-close-art sx-r" style={d(3)}><Hero seed={seed + ':a'} cls="hl-hero--close" /></div>
+            <div className="hl-close-art sx-r" style={d(3)}><Hero seed={seed + ':a'} cls="hl-hero--close" tooth={!!p.art.dental} /></div>
           </div>
           <footer className="hl-foot"><span>{p.agencyName}</span>{p.issuedAt && <span>{longDate(p.issuedAt)}</span>}</footer>
         </section>

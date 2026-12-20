@@ -17,6 +17,8 @@ export interface ArtDirection {
   world: World
   /** Misma semilla = misma propuesta; semilla distinta = variante distinta (paleta, motivo, composición). */
   seed: string
+  /** Solo mundo salud: dibuja la muela si el sector es dental; en cualquier otra especialidad, un símbolo médico neutro. */
+  dental?: boolean
 }
 
 export function isWorld(v: unknown): v is World {
@@ -55,6 +57,8 @@ const RULES: [World, RegExp][] = [
   ['retail', /calzado|zapat|sneaker|retail|moda|ropa|tienda|e-?commerce|deport|vestir|accesorio|joyer|cosm[eé]t|belleza|consumo|textil|marca de/i],
 ]
 
+const DENTAL = /dent[ai]|dentista|odont|ortodon|endodon|periodon|implantolog|sonris|muela/i
+
 /** Elige el mundo según la industria y el nombre de la empresa. `null` = sin pista clara (se usa el diseño general). */
 export function classifyWorld(...texts: (string | null | undefined)[]): World | null {
   const hay = texts.filter(Boolean).join(' · ')
@@ -87,5 +91,6 @@ export function resolveArt(o: { id: string; basis?: string | null; prospect: Par
   const world = isWorld(o.world) ? o.world : classifyWorld(subject.industry, subject.company, hostOf(subject.website))
   if (!world) return null
   const seed = o.seed && /^[a-z0-9]{1,16}$/i.test(o.seed) ? o.seed : o.id.replace(/-/g, '').slice(0, 8)
-  return { world, seed }
+  const dental = world === 'health' && DENTAL.test([subject.industry, subject.company, hostOf(subject.website)].filter(Boolean).join(' '))
+  return dental ? { world, seed, dental } : { world, seed }
 }
