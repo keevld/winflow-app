@@ -36,7 +36,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   ])
 
   // Diseño por industria: mismo cálculo que la página pública, para que el PDF salga con el mismo mundo y variante.
-  const art = isIntro && p.design_format === 'scroll'
+  // Intro y comercial usan el mismo mundo por industria cuando la propuesta es nueva (formato «scroll»).
+  const art = p.design_format === 'scroll'
     ? resolveArt({
         id: p.id, basis: agency?.design_basis, world: p.design_world, seed: p.design_seed,
         prospect: { industry: p.prospect_industry, company: p.prospect_company, website: p.prospect_website },
@@ -45,7 +46,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     : null
 
   const hash = createHash('sha1')
-    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, art, p.prospect_title, p.prospect_name, 'v9']))
+    .update(JSON.stringify([p.commercial, p.proposal_text, p.valid_until, items, brand, agency, p.design_theme, p.design_format, art, p.prospect_title, p.prospect_name, 'v10']))
     .digest('hex')
     .slice(0, 16)
   const path = `commercial-pdf/${p.id}/${hash}.pdf`

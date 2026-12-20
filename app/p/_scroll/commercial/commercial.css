@@ -1,0 +1,286 @@
+/* ── Propuesta comercial por industria ─────────────────────────────
+   Estructura común (.cx-*) vestida por cada mundo con sus propias variables: lienzos claros (--lt-*), banda oscura (--dk-*),
+   tipografía de titulares, forma de tarjetas y detalles. La portada es la del mundo (bank/retail/…); aquí vive todo lo demás.
+   Las variables --ink/--line/--card/--paper/--tint se redefinen para que los componentes de la propuesta clásica
+   (elegir paquete, aceptar) se vean bien dentro de cada mundo. */
+
+.cx-root {
+  --head: var(--hanken); --head-w: 600; --head-ls: -.02em; --head-tt: none; --head-style: normal;
+  --r: 12px; --bd: 1px; --pop: var(--brand);
+  --lt-bg: #fff; --lt-bg2: #f5f4f1; --lt-ink: #1b1a18; --lt-muted: #6a645c; --lt-rule: #e1ddd5; --lt-acc: var(--brand-ink); --lt-card: #fff;
+  --dk-bg: #14161a; --dk-ink: #f4f2ee; --dk-muted: color-mix(in srgb, #f4f2ee 64%, transparent); --dk-rule: color-mix(in srgb, #f4f2ee 22%, transparent); --dk-acc: var(--brand-lift);
+}
+
+/* Superficies claras y oscuras: fijan color, líneas y las variables que usan los componentes compartidos. */
+.cx-lt, .cx-pkg, .cx-table {
+  --cx-ink: var(--lt-ink); --cx-muted: var(--lt-muted); --cx-rule: var(--lt-rule); --cx-acc: var(--lt-acc);
+  --ink: var(--lt-ink); --muted: var(--lt-muted); --line: var(--lt-rule); --card: var(--lt-card); --paper: var(--lt-bg);
+  --tint: color-mix(in srgb, var(--lt-acc) 9%, var(--lt-card)); --serif: var(--head);
+  color: var(--cx-ink);
+}
+.cx-dk {
+  --cx-ink: var(--dk-ink); --cx-muted: var(--dk-muted); --cx-rule: var(--dk-rule); --cx-acc: var(--dk-acc);
+  --ink: var(--dk-ink); --muted: var(--dk-muted); --line: var(--dk-rule);
+  color: var(--cx-ink);
+}
+.cx-s--a { background: var(--lt-bg); }
+.cx-s--b { background: var(--lt-bg2); }
+.cx-s--dark { background: var(--dk-bg); }
+.cx-foot { background: var(--lt-bg); }
+
+/* ── Estructura ──────────────────────────────────────────────── */
+.cx-s > .sx-in { padding-block: clamp(44px, 5.5vw, 88px); }
+.cx-s .cx-in { display: grid; grid-template-columns: minmax(150px, 3fr) minmax(0, 9fr); gap: clamp(24px, 5vw, 84px); align-items: start; }
+.cx-in--lead, .cx-in--price, .cx-in--accept { grid-template-columns: minmax(0, 1fr) !important; }
+.cx-head { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 36px; align-self: start; }
+.cx-no { font-family: var(--grotesk); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--cx-acc); font-weight: 650; }
+.cx-h { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); text-transform: var(--head-tt); font-style: var(--head-style); font-size: clamp(24px, 2.6vw, 40px); line-height: 1.1; text-wrap: balance; }
+.cx-in--price > .cx-head, .cx-in--price > * { grid-column: 1 / -1; }
+.cx-in--price { display: flex !important; flex-direction: column; align-items: stretch; gap: clamp(28px, 4vw, 56px); }
+.cx-in--price > .cx-pkgs, .cx-in--price > .cx-table { width: 100%; }
+.cx-in--price .cx-head { position: static; flex-direction: row; align-items: baseline; gap: 18px; }
+.cx-in--price .cx-h { font-size: clamp(34px, 5vw, 76px); }
+.cx-body { min-width: 0; display: grid; gap: 1.4rem; }
+.cx-lead-sec .cx-in { padding-block: clamp(56px, 8vw, 120px); }
+.cx-lead { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); text-transform: var(--head-tt); font-style: var(--head-style); font-size: clamp(26px, 3.6vw, 56px); line-height: 1.16; text-wrap: pretty; max-width: 30ch; }
+.cx-prose { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.75; max-width: 62ch; color: var(--cx-ink); }
+.cx-about { white-space: pre-line; }
+.cx-prose strong, .cx-card strong, .cx-checks strong { font-weight: 700; box-shadow: inset 0 -.14em 0 color-mix(in srgb, var(--cx-acc) 30%, transparent); }
+
+/* Listas con marca */
+.cx-checks { display: grid; gap: 14px 40px; }
+.cx-checks.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-checks li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; }
+.cx-tick { width: 24px; height: 24px; display: grid; place-items: center; margin-top: 2px; color: var(--on-brand); background: var(--brand); border-radius: calc(var(--r) / 2); }
+.cx-tick svg { width: 14px; height: 14px; }
+
+/* Tarjetas de «Nuestra propuesta» */
+.cx-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.cx-card { background: var(--lt-card); border: var(--bd) solid var(--cx-rule); border-radius: var(--r); padding: clamp(22px, 2.4vw, 34px); display: flex; flex-direction: column; gap: 10px; break-inside: avoid; }
+.cx-card-no { font-family: var(--head); font-size: clamp(30px, 3vw, 46px); font-weight: 300; line-height: 1; color: var(--cx-acc); }
+.cx-card h3 { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); font-size: clamp(19px, 1.7vw, 25px); line-height: 1.2; text-wrap: balance; }
+.cx-card p { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; color: var(--cx-muted); }
+
+/* Cronograma */
+.cx-time { display: grid; gap: 0; position: relative; }
+.cx-phase { position: relative; padding: 0 0 clamp(22px, 2.6vw, 36px) 40px; break-inside: avoid; }
+.cx-phase::before { content: ''; position: absolute; left: 9px; top: 22px; bottom: 0; width: 2px; background: var(--cx-rule); }
+.cx-phase:last-child::before { display: none; }
+.cx-dot { position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 5px var(--lt-bg); }
+.cx-s--b .cx-dot { box-shadow: 0 0 0 5px var(--lt-bg2); }
+.cx-phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.cx-phase h3 { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); font-size: clamp(19px, 1.7vw, 25px); }
+.cx-tag { font-family: var(--grotesk); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--cx-acc); border: 1px solid currentColor; padding: 3px 10px; border-radius: 999px; }
+.cx-phase p { margin-top: 6px; color: var(--cx-muted); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.65; max-width: 62ch; }
+
+/* ── Inversión ───────────────────────────────────────────────── */
+.cx-deco { opacity: .55; }
+.cx-pkgs { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+.cx-pkgs--1 { --n: 1; max-width: 560px; } .cx-pkgs--2 { --n: 2; } .cx-pkgs--3 { --n: 3; } .cx-pkgs--4 { --n: 4; }
+.cx-pkg { position: relative; background: var(--lt-card); border: var(--bd) solid var(--cx-rule); border-radius: var(--r); padding: clamp(24px, 2.6vw, 38px) clamp(20px, 2.2vw, 32px); display: flex; flex-direction: column; gap: 14px; min-width: 0; break-inside: avoid; }
+.cx-pkg.is-rec { border-color: var(--brand); border-width: 2px; }
+.cx-pkg:has(.pd-pick[aria-pressed='true']), .cx-pkg.is-chosen { border-color: var(--brand); border-width: 2px; background: var(--tint); box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 26%, transparent); }
+.cx-badge { align-self: flex-start; font-family: var(--grotesk); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--brand); color: var(--on-brand); }
+.cx-pkg-name { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); text-transform: var(--head-tt); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.15; }
+.cx-price-v { font-family: var(--head); font-weight: var(--head-w); letter-spacing: -.03em; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.1; overflow-wrap: anywhere; color: var(--cx-ink); display: flex; flex-direction: column; gap: 4px; }
+.cx-price-v small { font-family: var(--hanken); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--cx-muted); font-style: normal; }
+.cx-lines { display: flex; flex-direction: column; }
+.cx-line { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid var(--cx-rule); font-size: 15px; line-height: 1.45; }
+.cx-line-d { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.cx-line-d small { display: block; color: var(--cx-muted); font-size: 13px; margin-top: 2px; }
+.cx-line-disc { color: var(--cx-acc); font-style: normal; font-weight: 650; }
+.cx-leader { flex: 1 1 8px; }
+.cx-line-amt { white-space: nowrap; font-weight: 650; }
+.cx-pkg .cx-lines { margin-bottom: 10px; }
+.cx-pkg .pd-pick { margin-top: auto; }
+.cx-table { background: var(--lt-card); border: var(--bd) solid var(--cx-rule); border-radius: var(--r); padding: clamp(20px, 3vw, 40px); max-width: 880px; }
+.cx-table .cx-line { font-size: clamp(15px, 1.2vw, 18px); }
+.cx-total { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-top: 18px; border-top: 2px solid var(--cx-ink); margin-top: 6px; font-family: var(--head); font-weight: var(--head-w); font-size: clamp(20px, 2.2vw, 32px); }
+.cx-validity { color: var(--dk-muted); font-size: 14px; }
+
+/* ── Resultados, FAQ, condiciones, pasos ─────────────────────── */
+.cx-cases { display: grid; gap: clamp(16px, 2vw, 26px); }
+.cx-case { background: var(--lt-card); border: var(--bd) solid var(--cx-rule); border-radius: var(--r); padding: clamp(22px, 2.6vw, 36px); break-inside: avoid; }
+.cx-case h3 { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); font-size: clamp(19px, 1.7vw, 25px); margin-bottom: 14px; }
+.cx-case dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 28px; }
+.cx-case dt { font-family: var(--grotesk); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--cx-muted); margin-bottom: 4px; }
+.cx-case dd { font-size: 15.5px; line-height: 1.6; }
+.cx-case .is-win dd { font-weight: 650; color: var(--cx-acc); }
+.cx-faq { display: grid; gap: 0; }
+.cx-faq > div { padding: clamp(16px, 2vw, 24px) 0; border-top: 1px solid var(--cx-rule); break-inside: avoid; }
+.cx-faq dt { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); font-size: clamp(18px, 1.5vw, 22px); }
+.cx-faq dd { margin-top: 8px; color: var(--cx-muted); font-size: 16px; line-height: 1.7; max-width: 64ch; }
+.cx-terms { display: grid; gap: 12px; }
+.cx-terms li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.65; max-width: 66ch; break-inside: avoid; }
+.cx-terms li::before { content: ''; position: absolute; left: 4px; top: .7em; width: 8px; height: 8px; background: var(--brand); border-radius: calc(var(--r) / 4); }
+.cx-steps { display: grid; gap: 16px; counter-reset: st; }
+.cx-steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: baseline; break-inside: avoid; }
+.cx-steps li > span { font-family: var(--head); font-size: clamp(26px, 2.4vw, 36px); font-weight: 300; color: var(--cx-acc); line-height: 1; }
+.cx-steps p { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; }
+.cx-note { margin-top: 10px; font-size: 14px; color: var(--cx-muted); max-width: 60ch; padding: 12px 14px; background: color-mix(in srgb, var(--cx-acc) 8%, transparent); border-radius: calc(var(--r) * .7); }
+
+/* ── Continuar (reutiliza el formulario de la propuesta clásica) ── */
+.cx-accept-sec .cx-in { padding-block: clamp(56px, 8vw, 110px); display: grid; justify-items: center; gap: 2rem; }
+.cx-accept-wrap { width: 100%; max-width: 660px; }
+.cx-accept-wrap .pd-accept { background: var(--lt-card); border: var(--bd) solid var(--cx-rule); border-radius: var(--r); max-width: none; }
+.cx-accept-wrap .pd-accept h2 { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-ls); font-size: clamp(26px, 2.6vw, 38px); }
+.cx-accept-wrap .pd-field { background: var(--lt-bg); border-radius: calc(var(--r) * .8); border-color: var(--cx-rule); color: var(--cx-ink); }
+.cx-accept-wrap .pd-btn { border-radius: var(--btn-r, 12px); background: var(--lt-card); color: var(--cx-ink); border-color: var(--cx-rule); }
+.cx-accept-wrap .pd-btn-primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.cx-accept-wrap .pd-next { background: var(--lt-bg); color: var(--cx-muted); }
+.cx-accept-wrap .pd-next strong { color: var(--cx-ink); }
+.cx-accept-wrap .pd-done, .cx-accept-wrap .pd-expired { border-radius: var(--r); }
+.cx-accept-wrap .pd-done h2 { font-family: var(--head); }
+.cx-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2rem 2.4rem; text-align: left; }
+.cx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 1.8rem var(--pad-x) 2.2rem; border-top: 1px solid var(--lt-rule); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--lt-muted); }
+
+/* Elegir paquete */
+.cx-root .pd-pick { align-items: center; line-height: 1.2; font-family: var(--head); border-radius: calc(var(--r) * .8); background: transparent; color: var(--cx-ink); border: 1.5px solid color-mix(in srgb, var(--cx-ink) 30%, transparent); }
+.cx-root .pd-pick:hover { border-color: var(--cx-ink); }
+.cx-root .pd-pick[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.cx-root .pd-gate { border-color: var(--cx-rule); border-radius: calc(var(--r) * .8); }
+.cx-root .pd-chosen { border-radius: calc(var(--r) * .8); }
+
+/* ── Responsivo ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .cx-s .cx-in { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .cx-head { position: static; flex-direction: row; align-items: baseline; gap: 14px; }
+  .cx-cards, .cx-checks.is-two { grid-template-columns: minmax(0, 1fr); }
+  .cx-pkgs, .cx-pkgs--2, .cx-pkgs--3, .cx-pkgs--4 { grid-template-columns: minmax(0, 1fr); }
+  .cx-steps li { grid-template-columns: 40px minmax(0, 1fr); }
+}
+
+/* ── PDF ─────────────────────────────────────────────────────── */
+.sx[data-print].cx-root .cx-s { break-inside: auto; }
+.sx[data-print].cx-root .cx-price { break-inside: avoid; }
+.sx[data-print].cx-root .cx-head { position: static; }
+.sx[data-print].cx-root .cx-pkgs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.sx[data-print].cx-root .cx-pkg { padding: 22px 16px; }
+.sx[data-print].cx-root .cx-line { flex-direction: column; gap: 2px; }
+.sx[data-print].cx-root .cx-table .cx-line { flex-direction: row; }
+.sx[data-print].cx-root .cx-leader { display: none; }
+.sx[data-print].cx-root .cx-lead-sec .cx-in { padding-block: 48px; }
+.sx[data-print].cx-root .cx-accept-sec, .sx[data-print].cx-root .pd-noprint { display: none !important; }
+
+/* ═══════════════ MUNDO BANCA ═══════════════ */
+.sx-w-bank.cx-root {
+  --head: var(--newsreader); --head-w: 380; --head-ls: -.018em; --r: 2px; --bd: 1px;
+  --lt-bg: var(--b-paper); --lt-bg2: var(--b-paper2); --lt-ink: var(--b-ink); --lt-muted: var(--b-muted); --lt-rule: var(--b-rule); --lt-card: color-mix(in srgb, var(--b-paper) 55%, white);
+  --dk-bg: var(--b-dark); --dk-ink: var(--b-paper); --dk-muted: color-mix(in srgb, var(--b-paper) 66%, transparent); --dk-rule: color-mix(in srgb, var(--b-paper) 24%, transparent);
+  --btn-r: 2px;
+}
+.sx-w-bank .cx-no::before { content: '§ '; }
+.sx-w-bank .cx-no { letter-spacing: .24em; border-top: 1px solid var(--cx-rule); padding-top: 12px; width: fit-content; min-width: 84px; color: var(--cx-muted); }
+.sx-w-bank .cx-h { font-variation-settings: 'opsz' 48; }
+.sx-w-bank .cx-lead { font-variation-settings: 'opsz' 60; font-weight: 340; }
+.sx-w-bank .cx-prose, .sx-w-bank .cx-phase p, .sx-w-bank .cx-card p, .sx-w-bank .cx-faq dd { font-family: var(--newsreader); }
+.sx-w-bank .cx-prose { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.72; }
+.sx-w-bank .cx-card-no { -webkit-text-stroke: 1px var(--cx-acc); color: transparent; font-size: clamp(40px, 4vw, 64px); }
+.sx-w-bank .cx-tick { background: transparent; color: var(--cx-acc); border: 1px solid var(--cx-acc); border-radius: 0; }
+.sx-w-bank .cx-badge { border-radius: 0; letter-spacing: .24em; }
+.sx-w-bank .cx-tag { border-radius: 0; }
+.sx-w-bank .cx-dot { border-radius: 0; transform: rotate(45deg) scale(.7); }
+.sx-w-bank .cx-deco { background: repeating-linear-gradient(90deg, transparent 0 11px, color-mix(in srgb, var(--b-paper) 7%, transparent) 11px 12px), radial-gradient(120% 90% at 100% 0, color-mix(in srgb, var(--brand-lift) 22%, transparent), transparent 60%); }
+.sx-w-bank .cx-pkg { box-shadow: 0 1px 0 var(--b-rule); }
+.sx-w-bank .cx-price-v { font-weight: 300; font-variation-settings: 'opsz' 72; }
+
+/* ═══════════════ MUNDO CALZADO / MODA ═══════════════ */
+.sx-w-retail.cx-root {
+  --head: var(--bricolage); --head-w: 800; --head-ls: -.025em; --r: 20px; --bd: 3px; --btn-r: 999px;
+  --lt-bg: var(--r-paper); --lt-bg2: #fff; --lt-ink: var(--r-ink); --lt-muted: #4b4640; --lt-rule: var(--r-ink); --lt-acc: var(--r-ink); --lt-card: #fff;
+  --dk-bg: var(--r-ink); --dk-ink: #fff; --dk-muted: color-mix(in srgb, #fff 72%, transparent); --dk-rule: color-mix(in srgb, #fff 30%, transparent); --dk-acc: var(--r-b);
+  font-family: var(--grotesk);
+}
+.sx-w-retail .cx-no { background: var(--r-a); color: var(--r-a-on); padding: 6px 14px; border-radius: 999px; width: fit-content; transform: rotate(-3deg); border: 2px solid var(--r-ink); letter-spacing: .14em; }
+.sx-w-retail .cx-h, .sx-w-retail .cx-lead { text-transform: none; }
+.sx-w-retail .cx-lead { font-weight: 800; font-size: clamp(30px, 4.4vw, 72px); line-height: 1.04; letter-spacing: -.03em; max-width: 24ch; }
+.sx-w-retail .cx-card, .sx-w-retail .cx-pkg, .sx-w-retail .cx-case, .sx-w-retail .cx-table { box-shadow: 5px 5px 0 var(--r-a); }
+.sx-w-retail .cx-card:nth-child(even) { box-shadow: 5px 5px 0 var(--r-b); }
+.sx-w-retail .cx-card-no { font-weight: 800; color: var(--r-ink); background: var(--r-b); width: fit-content; padding: 4px 12px; border-radius: 999px; font-size: 18px; border: 2px solid var(--r-ink); }
+.sx-w-retail .cx-tick { background: var(--r-b); color: var(--r-ink); border: 2px solid var(--r-ink); border-radius: 50%; }
+.sx-w-retail .cx-tag { background: var(--r-b); color: var(--r-b-on); border: 2px solid var(--r-ink); font-weight: 700; }
+.sx-w-retail .cx-dot { background: var(--r-a); border: 3px solid var(--r-ink); box-shadow: none !important; }
+.sx-w-retail .cx-phase::before { background: var(--r-ink); }
+.sx-w-retail .cx-pkg.is-rec { border-color: var(--r-ink); background: color-mix(in srgb, var(--r-b) 22%, white); }
+.sx-w-retail .cx-badge { background: var(--r-a); color: var(--r-a-on); border: 2px solid var(--r-ink); transform: rotate(-3deg); }
+.sx-w-retail .cx-price-v { font-weight: 800; }
+.sx-w-retail .cx-deco { background: radial-gradient(circle at 97% 6%, color-mix(in srgb, var(--r-a) 85%, transparent) 0 110px, transparent 111px), radial-gradient(circle at 2% 96%, color-mix(in srgb, var(--r-b) 80%, transparent) 0 130px, transparent 131px); opacity: .9; }
+.sx-w-retail .pd-pick, .sx-w-retail .pd-btn { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.sx-w-retail .cx-accept-wrap .pd-accept { box-shadow: 6px 6px 0 var(--r-a); }
+.sx-w-retail .cx-accept-wrap .pd-btn-primary { background: var(--r-ink); color: #fff; border-color: var(--r-ink); box-shadow: 4px 4px 0 var(--r-a); }
+.sx-w-retail .cx-tick, .sx-w-retail .cx-pkg { color: var(--cx-ink); }
+.sx-w-retail .cx-terms li::before { background: var(--r-a); border: 2px solid var(--r-ink); border-radius: 50%; width: 11px; height: 11px; }
+
+/* ═══════════════ MUNDO RESTAURANTES / HOSPITALIDAD ═══════════════ */
+.sx-w-hospitality.cx-root {
+  --head: var(--fraunces); --head-w: 440; --head-ls: -.02em; --r: 22px; --bd: 1px; --btn-r: 999px;
+  --lt-bg: var(--hs-paper); --lt-bg2: var(--hs-paper2); --lt-ink: var(--hs-ink); --lt-muted: var(--hs-muted); --lt-rule: color-mix(in srgb, var(--hs-ink) 24%, transparent); --lt-acc: var(--hs-acc); --lt-card: color-mix(in srgb, var(--hs-paper) 60%, white);
+  --dk-bg: var(--hs-dark); --dk-ink: var(--hs-paper); --dk-muted: color-mix(in srgb, var(--hs-paper) 68%, transparent); --dk-rule: color-mix(in srgb, var(--hs-paper) 34%, transparent); --dk-acc: var(--brand-lift);
+}
+.sx-w-hospitality .cx-no { font-family: var(--fraunces); font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 20px; font-weight: 500; }
+.sx-w-hospitality .cx-no::before { content: '✦ '; }
+.sx-w-hospitality .cx-h, .sx-w-hospitality .cx-lead { font-variation-settings: 'opsz' 72; }
+.sx-w-hospitality .cx-lead { font-style: italic; font-weight: 380; }
+.sx-w-hospitality .cx-card-no { font-style: italic; }
+.sx-w-hospitality .cx-card { border-style: dashed; border-width: 1.5px; border-radius: 120px 120px var(--r) var(--r); padding-top: clamp(38px, 4vw, 56px); text-align: center; align-items: center; }
+.sx-w-hospitality .cx-tick { background: var(--hs-acc); color: #fff; border-radius: 50%; }
+.sx-w-hospitality .cx-leader { border-bottom: 2px dotted color-mix(in srgb, currentColor 45%, transparent); transform: translateY(-4px); }
+.sx-w-hospitality .cx-pkg { border-radius: 150px 150px var(--r) var(--r); padding-top: clamp(40px, 4.4vw, 62px); align-items: stretch; }
+.sx-w-hospitality .cx-pkg > .cx-pkg-name, .sx-w-hospitality .cx-pkg > .cx-price-v, .sx-w-hospitality .cx-pkg > .cx-badge { text-align: center; align-self: center; }
+.sx-w-hospitality .cx-price-v { font-style: italic; }
+.sx-w-hospitality .cx-tag { border-style: dotted; }
+.sx-w-hospitality .cx-dot { background: var(--hs-acc); }
+.sx-w-hospitality .cx-deco { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--hs-paper) 18%, transparent) 1.2px, transparent 1.6px); background-size: 22px 22px; }
+.sx-w-hospitality .cx-total { border-top: 2px dotted var(--cx-ink); }
+.sx-w-hospitality .cx-accept-wrap .pd-accept { border-radius: 40px; }
+.sx-w-hospitality .cx-terms li::before { content: '✦'; background: none; color: var(--hs-acc); width: auto; height: auto; top: 0; font-size: 12px; line-height: 1.9; }
+
+/* ═══════════════ MUNDO CONSTRUCCIÓN / INMOBILIARIO ═══════════════ */
+.sx-w-construction.cx-root {
+  --head: var(--bricolage); --head-w: 800; --head-ls: -.02em; --head-tt: uppercase; --r: 0px; --bd: 2px; --btn-r: 0px;
+  --lt-bg: var(--cn-concrete); --lt-bg2: var(--cn-concrete2); --lt-ink: var(--cn-ink); --lt-muted: #55575c; --lt-rule: var(--cn-ink); --lt-card: #fff;
+  --dk-bg: var(--cn-ink); --dk-ink: var(--cn-concrete); --dk-muted: color-mix(in srgb, var(--cn-concrete) 62%, transparent); --dk-rule: color-mix(in srgb, var(--cn-concrete) 30%, transparent); --dk-acc: var(--cn-sig);
+  font-family: var(--grotesk);
+}
+.sx-w-construction .cx-no { background: var(--cn-ink); color: var(--cn-sig); padding: 6px 12px; width: fit-content; letter-spacing: .16em; }
+.sx-w-construction .cx-no::before { content: 'SEC. '; }
+.sx-w-construction .cx-h { font-size: clamp(22px, 2.3vw, 34px); }
+.sx-w-construction .cx-in--price .cx-h { font-size: clamp(34px, 5vw, 76px); }
+.sx-w-construction .cx-lead { font-size: clamp(26px, 3.6vw, 56px); line-height: 1.05; max-width: 26ch; }
+.sx-w-construction .cx-s--a, .sx-w-construction .cx-s--b { background-image: linear-gradient(color-mix(in srgb, var(--cn-ink) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cn-ink) 7%, transparent) 1px, transparent 1px); background-size: 40px 40px; }
+.sx-w-construction .cx-card, .sx-w-construction .cx-pkg, .sx-w-construction .cx-case, .sx-w-construction .cx-table { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.sx-w-construction .cx-card-no { background: var(--cn-sig); color: var(--cn-ink); width: fit-content; padding: 4px 10px; font-family: var(--grotesk); font-size: 14px; font-weight: 700; letter-spacing: .1em; }
+.sx-w-construction .cx-tick { background: var(--cn-ink); color: var(--cn-sig); }
+.sx-w-construction .cx-tag { background: var(--cn-sig); color: var(--cn-ink); border: 0; border-radius: 0; font-weight: 700; }
+.sx-w-construction .cx-dot { border-radius: 0; background: var(--cn-ink); box-shadow: none !important; width: 16px; height: 16px; left: 2px; }
+.sx-w-construction .cx-phase::before { left: 9px; width: 3px; background: repeating-linear-gradient(180deg, var(--cn-ink) 0 8px, transparent 8px 14px); }
+.sx-w-construction .cx-badge { background: var(--cn-sig); color: var(--cn-ink); border-radius: 0; }
+.sx-w-construction .cx-pkg.is-rec { border-color: var(--cn-ink); background: color-mix(in srgb, var(--cn-sig) 24%, white); border-width: 3px; }
+.sx-w-construction .cx-price-v, .sx-w-construction .cx-total { text-transform: none; }
+.sx-w-construction .cx-price::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 3; background: repeating-linear-gradient(-45deg, var(--cn-sig) 0 14px, var(--cn-ink) 14px 28px); }
+.sx-w-construction .cx-terms li::before { background: var(--cn-ink); border-radius: 0; }
+.sx-w-construction .cx-note { border-left: 4px solid var(--cn-sig); border-radius: 0; background: color-mix(in srgb, var(--cn-ink) 6%, transparent); }
+.sx-w-construction .pd-pick, .sx-w-construction .pd-btn { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.sx-w-construction .cx-accept-wrap .pd-btn-primary { background: var(--cn-ink); color: var(--cn-sig); border-color: var(--cn-ink); }
+.sx-w-construction .cx-accept-wrap .pd-accept { border-width: 2px; }
+
+/* ═══════════════ MUNDO SALUD / CLÍNICAS ═══════════════ */
+.sx-w-health.cx-root {
+  --head: var(--bricolage); --head-w: 700; --head-ls: -.02em; --r: 28px; --bd: 1px; --btn-r: 999px;
+  --lt-bg: var(--hl-paper); --lt-bg2: var(--hl-paper2); --lt-ink: var(--hl-ink); --lt-muted: var(--hl-muted); --lt-rule: color-mix(in srgb, var(--hl-acc) 28%, transparent); --lt-acc: color-mix(in srgb, var(--hl-acc) 78%, var(--hl-ink)); --lt-card: #fff;
+  --dk-bg: var(--hl-dark); --dk-ink: var(--hl-paper); --dk-muted: color-mix(in srgb, var(--hl-paper) 70%, transparent); --dk-rule: color-mix(in srgb, var(--hl-paper) 26%, transparent); --dk-acc: var(--brand-lift);
+}
+.sx-w-health .cx-no { background: color-mix(in srgb, var(--hl-acc) 14%, transparent); color: var(--lt-acc); padding: 6px 14px; border-radius: 999px; width: fit-content; letter-spacing: .14em; }
+.sx-w-health .cx-dk .cx-no { background: color-mix(in srgb, #fff 14%, transparent); color: var(--dk-ink); }
+.sx-w-bank .cx-dk .cx-no { color: var(--dk-muted); }
+.sx-w-health .cx-lead { font-weight: 650; }
+.sx-w-health .cx-card, .sx-w-health .cx-pkg, .sx-w-health .cx-case, .sx-w-health .cx-table { box-shadow: 0 1px 0 color-mix(in srgb, var(--hl-acc) 14%, transparent), 0 34px 60px -38px color-mix(in srgb, var(--hl-dark) 38%, transparent); border-color: transparent; }
+.sx-w-health .cx-card-no { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--hl-acc) 16%, transparent); color: var(--lt-acc); font-size: 17px; font-weight: 700; }
+.sx-w-health .cx-tick { background: color-mix(in srgb, var(--hl-acc) 18%, transparent); color: var(--lt-acc); border-radius: 50%; }
+.sx-w-health .cx-tag { background: color-mix(in srgb, var(--hl-acc) 12%, transparent); border-color: transparent; }
+.sx-w-health .cx-dot { background: var(--hl-acc); }
+.sx-w-health .cx-phase::before { background: color-mix(in srgb, var(--hl-acc) 30%, transparent); }
+.sx-w-health .cx-pkg.is-rec { border: 2px solid var(--hl-acc); }
+.sx-w-health .cx-deco { background: radial-gradient(60% 80% at 8% 0, color-mix(in srgb, var(--brand-lift) 34%, transparent), transparent 70%), radial-gradient(50% 70% at 100% 100%, color-mix(in srgb, var(--hl-acc) 40%, transparent), transparent 70%); opacity: .8; }
+.sx-w-health .cx-terms li::before { border-radius: 50%; background: var(--hl-acc); }
+.sx-w-health .cx-accept-wrap .pd-accept { box-shadow: 0 34px 60px -38px color-mix(in srgb, var(--hl-dark) 38%, transparent); border-color: transparent; }

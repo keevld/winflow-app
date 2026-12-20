@@ -6,6 +6,7 @@ import CommercialDocument from './CommercialDocument'
 import IntroDocument from './IntroDocument'
 import DeckDocument from './DeckDocument'
 import ScrollDocument, { coverSurface } from '../_scroll/ScrollDocument'
+import CommercialScroll from '../_scroll/commercial/CommercialScroll'
 import { resolveArt } from '@/lib/art'
 import { getTheme, resolveTheme, SURFACE_HEX, type MotionMode } from '@/lib/themes'
 import { luminance } from '@/lib/color'
@@ -77,6 +78,55 @@ export default async function PublicProposalPage({
       discount_pct: Number(r.discount_pct ?? 0),
     }))
     const expired = !!proposal.valid_until && Date.now() > new Date(`${proposal.valid_until}T23:59:59`).getTime()
+    const pdfHref = process.env.PDFSHIFT_API_KEY && !isPrint ? `/api/public/proposals/${slug}/pdf` : null
+
+    // Diseño por industria (propuestas nuevas): mismo «mundo» que las propuestas iniciales, con precios, paquetes y aceptar.
+    // Sin pista clara de industria, o si la propuesta usa el formato clásico, se cae al diseño de siempre.
+    if (proposal.design_format === 'scroll') {
+      const art = resolveArt({
+        id: proposal.id, basis: agency?.design_basis, world: proposal.design_world, seed: proposal.design_seed,
+        prospect: { industry: proposal.prospect_industry, company: proposal.prospect_company, website: proposal.prospect_website },
+        sender: { industry: agency?.industry, company: agency?.company_name, website: agency?.website },
+      })
+      if (art) {
+        const scrollLogoLight = logo && logoNeedsLightVariant(luminance(coverSurface(art, brandColor)), logoLumValue, !!logoBgValue) ? await logoOnDark(logo) : null
+        return (
+          <>
+            <ViewTracker slug={slug} disabled={isPreview || isPrint} />
+            <CommercialScroll
+              slug={slug}
+              content={content}
+              options={groupOptions(items)}
+              mode={proposal.pricing_mode as string}
+              art={art}
+              color={brandColor}
+              logo={logo}
+              logoLum={logoLumValue}
+              logoBg={logoBgValue}
+              logoLight={scrollLogoLight}
+              motion={proposal.design_motion === 'serious' ? 'serious' : 'dynamic'}
+              isPrint={isPrint}
+              about={brand?.about_agency?.trim() || null}
+              agencyName={agency?.company_name ?? ''}
+              prospectName={proposal.prospect_name ?? ''}
+              prospectTitle={proposal.prospect_title ?? ''}
+              prospectCompany={proposal.prospect_company ?? ''}
+              issuedAt={proposal.sent_at ?? proposal.created_at ?? null}
+              validUntil={proposal.valid_until ?? null}
+              bookingUrl={bookingUrl}
+              contact={{ name: agency?.contact_name ?? null, email: agency?.contact_email ?? null, phone: agency?.contact_phone ?? null }}
+              preview={isPreview}
+              canAccept={proposal.status === 'sent' && !isPreview}
+              expired={expired}
+              acceptedBy={proposal.accepted_by_name ?? null}
+              acceptedAt={proposal.accepted_at ?? null}
+              acceptedOption={proposal.accepted_option ?? null}
+              pdfHref={pdfHref}
+            />
+          </>
+        )
+      }
+    }
 
     return (
       <>
@@ -104,7 +154,7 @@ export default async function PublicProposalPage({
           logoLum={logoLumValue}
           logoLight={logoLight}
           logoBg={logoBgValue}
-          pdfHref={process.env.PDFSHIFT_API_KEY && !isPrint ? `/api/public/proposals/${slug}/pdf` : null}
+          pdfHref={pdfHref}
         />
       </>
     )

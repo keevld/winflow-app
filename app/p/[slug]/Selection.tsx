@@ -66,3 +66,16 @@ export function BarContinue() {
     </button>
   )
 }
+
+// Botón del dock flotante del diseño por industria: lleva a elegir paquete o a continuar.
+export function DockContinue() {
+  const { needsChoice, selected, current } = useSelection()
+  if (needsChoice && !selected) {
+    return <button type="button" className="is-cta" onClick={() => scrollToId('inversion')}>Elige un paquete</button>
+  }
+  return (
+    <button type="button" className="is-cta" onClick={() => scrollToId('continuar')}>
+      {needsChoice && current ? `Continuar con ${current.label}` : 'Continuar'}
+    </button>
+  )
+}

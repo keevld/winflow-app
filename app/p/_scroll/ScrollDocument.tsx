@@ -11,7 +11,7 @@ import { hospitality } from './worlds/hospitality'
 import { construction } from './worlds/construction'
 import { health } from './worlds/health'
 
-const WORLD_MAP: Record<World, WorldDef> = { bank, retail, hospitality, construction, health }
+export const WORLD_MAP: Record<World, WorldDef> = { bank, retail, hospitality, construction, health }
 
 /** Color de fondo de la portada del mundo elegido (el logo se adapta a él). */
 export function coverSurface(art: { world: World; seed: string }, brand: string): string {
@@ -19,7 +19,7 @@ export function coverSurface(art: { world: World; seed: string }, brand: string)
 }
 
 /** Versión del color de marca apta para texto sobre fondos oscuros (contraste ≥ 6). */
-function liftColor(brand: string, bg = '#111317'): string {
+export function liftColor(brand: string, bg = '#111317'): string {
   let c = brand
   for (let i = 0; i < 12 && contrast(c, bg) < 6; i++) c = mix(c, '#ffffff', 0.16)
   return c

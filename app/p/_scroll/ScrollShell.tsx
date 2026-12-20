@@ -12,12 +12,14 @@ interface Props {
   pdfHref: string | null
   bookingUrl: string | null
   agencyName: string
+  /** Botón extra del dock (p. ej. «Continuar» en la propuesta comercial). */
+  dockExtra?: ReactNode
 }
 
 // Contenedor interactivo de la propuesta en scroll: marca cada sección como «vista» al entrar en pantalla
 // (activa la animación de entrada), calcula el avance de lectura y el avance de cada sección (--p, para el parallax),
 // y muestra el dock flotante (PDF / agendar) cuando ya se pasó la portada.
-export default function ScrollShell({ children, className, attrs, style, motion, isPrint, pdfHref, bookingUrl, agencyName }: Props) {
+export default function ScrollShell({ children, className, attrs, style, motion, isPrint, pdfHref, bookingUrl, agencyName, dockExtra }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const animated = motion === 'dynamic' && !isPrint
 
@@ -77,10 +79,11 @@ export default function ScrollShell({ children, className, attrs, style, motion,
       {!isPrint && (
         <>
           <div className="sx-progress" aria-hidden><span /></div>
-          {(pdfHref || bookingUrl) && (
+          {(pdfHref || bookingUrl || dockExtra) && (
             <nav className="sx-dock" aria-label="Acciones de la propuesta">
               {pdfHref && <a href={pdfHref} download>Descargar PDF</a>}
-              {bookingUrl && <a className="is-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar llamada</a>}
+              {bookingUrl && <a className={dockExtra ? undefined : 'is-cta'} href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar llamada</a>}
+              {dockExtra}
             </nav>
           )}
           <span className="sx-sr">{agencyName}</span>
