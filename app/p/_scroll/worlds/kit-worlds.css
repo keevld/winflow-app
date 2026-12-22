@@ -467,3 +467,7 @@
 .sx-w-aurora.cx-root .cx-prose { font-size: clamp(18px, 1.5vw, 22px); }
 .sx-w-aurora.cx-root .cx-card p, .sx-w-aurora.cx-root .cx-phase p { font-size: clamp(16px, 1.25vw, 19px); }
 .sx-w-aurora.cx-root .cx-faq dd { font-size: 17px; }
+/* Aurora: el degradado va en cada palabra (con el degradado en el h1 y las palabras animadas el título quedaba invisible en el navegador) */
+.sx-w-aurora .kt-title { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; }
+.sx-w-aurora .kt-title .sx-w { background: linear-gradient(180deg, #fff 30%, color-mix(in srgb, var(--brand-lift) 65%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+.sx-w-aurora .kt-cover .sx-w { -webkit-text-fill-color: transparent; }
