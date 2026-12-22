@@ -415,3 +415,31 @@
 .sx-w-aurora.cx-root .cx-lead { font-size: clamp(22px, 2.9vw, 46px); font-weight: 300; line-height: 1.16; }
 .sx-w-aurora.cx-root .cx-card h3, .sx-w-aurora.cx-root .cx-pkg-name, .sx-w-aurora.cx-root .cx-faq dt, .sx-w-aurora.cx-root .cx-phase h3 { font-size: clamp(15px, 1.3vw, 19px); font-weight: 400; }
 .sx-w-aurora.cx-root .cx-price-v { font-size: clamp(20px, 2vw, 30px); font-weight: 300; }
+
+/* ═════════ REVISIÓN DE DISEÑO ═════════ */
+/* Etiquetas: minúsculas de frase en la letra del cuerpo, sin tracking (las mayúsculas separadas delatan lo hecho en automático). */
+.kt .kt-meta dt, .kt .kt-fig-l, .kt .kt-kicker { text-transform: none; letter-spacing: 0; font-family: var(--k-body); font-size: 13px; font-weight: 500; }
+.kt .kt-meta dt { font-size: 13px; opacity: .8; }
+.kt .kt-fig-l { font-size: 15px; }
+/* Números de tarjetas: solo donde hay un orden real; en el resto, una marca discreta */
+.kt .kt-cards--grid .kt-num, .kt .kt-cards--tiles .kt-num { font-size: 0; margin: 0 0 .9rem; display: block; height: 4px; width: 32px; background: var(--t-acc); border-radius: 2px; }
+.kt .kt-cards--grid .kt-num::before, .kt .kt-cards--tiles .kt-num::before { content: none; }
+
+/* Tecnología v2: sin esfera luminosa; rejilla de puntos, pistas escasas y plano */
+.sx-w-tech .kd-sparse { opacity: .9; mask-image: linear-gradient(90deg, transparent 0 35%, #000 70%); -webkit-mask-image: linear-gradient(90deg, transparent 0 35%, #000 70%); }
+.sx-w-tech .kt-label { background: none; padding: 0; color: var(--t-acc); font-family: var(--mono); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.sx-w-tech .kt-label::before { content: none; }
+.sx-w-tech .kt-figs--band .kt-fig { background: none; border: 0; border-left: 1px solid var(--t-rule); border-radius: 0; padding-left: clamp(16px, 2.4vw, 40px); backdrop-filter: none; }
+.sx-w-tech .kt-figs--band .kt-fig:first-child { border-left: 0; padding-left: 0; }
+.sx-w-tech .kt-cards--grid .kt-item { border: 1px solid var(--t-rule); border-top: 1px solid var(--t-rule); box-shadow: none; border-radius: 10px; }
+.sx-w-tech .kt-cards--grid .kt-num { background: var(--t-acc); }
+.sx-w-tech .kt-title::after { content: ''; display: inline-block; width: .5em; height: .86em; margin-left: .14em; vertical-align: -.04em; background: var(--t-acc); animation: kd-blink 1.1s steps(1) infinite; }
+.sx-w-tech .kt-cover .kt-title { color: var(--k-ond); }
+@media (prefers-reduced-motion: reduce) { .sx-w-tech .kt-title::after { animation: none; } }
+
+/* Despachos v2: portada de documento formal, título con filete de latón y datos al pie como pie de carta */
+.sx-w-professional .kt-cover--bottom .kt-cover-in { display: flex; flex-direction: column; justify-content: space-between; }
+.sx-w-professional .kt-cover--bottom .kt-meta { order: 3; margin-top: 0; border-top: 1px solid color-mix(in srgb, var(--k-gold) 55%, transparent); padding-top: 1.1rem; }
+.sx-w-professional .kt-cover--bottom .kt-cover-main { order: 2; align-self: flex-start; margin: auto 0; padding-left: clamp(18px, 2.4vw, 36px); border-left: 2px solid var(--k-gold); }
+.sx-w-professional .kt-top .kt-kicker { font-family: var(--newsreader); font-style: italic; font-size: 18px; letter-spacing: 0; text-transform: none; }
+.sx-w-professional .kt-product { font-family: var(--newsreader); font-style: italic; font-size: clamp(20px, 1.8vw, 28px); opacity: .85; }

@@ -157,14 +157,14 @@ const Aurora = () => <><i className="kd-blob kd-blob--1" /><i className="kd-blob
 const TECH: KitCfg = {
   id: 'tech',
   pal: s => choose(s, [
-    P('#e8effb', '#d8e3f6', '#0a0f1f', '#0c1322', '#4f5c7a', '#b9c8e2', '#ffffff', '#e8eeff'),
-    P('#e3f3ec', '#d0e8dc', '#07130f', '#0b1a15', '#4c6558', '#b5d3c4', '#ffffff', '#e6fff3'),
-    P('#ebe6fb', '#dcd5f4', '#100a22', '#150f28', '#5a5278', '#cbc2e8', '#ffffff', '#f0eaff'),
+    P('#eef1f5', '#e1e6ed', '#0b1220', '#0c1322', '#566074', '#c9d0dc', '#ffffff', '#e8eeff'),
+    P('#edf2f0', '#e0e8e5', '#08140f', '#0b1a15', '#566660', '#c8d3ce', '#ffffff', '#e6fff3'),
+    P('#f1f1ef', '#e5e5e2', '#101114', '#131418', '#5f6068', '#d0d0cc', '#ffffff', '#eeeeee'),
   ]),
   surface: pal => pal['--k-dark'],
   cover: 'left', coverTone: 'dark', statement: 'huge', text: 'split', cards: 'grid', duo: 'cards', metrics: 'band', closeTone: 'dark',
   label: i => `// ${pad(i)}`, kicker: '> propuesta',
-  decor: ({ rnd, where }) => where === 'cover' ? <><i className="kd-dots" /><Circuit rnd={rnd} /><i className="kd-orb" /></> : where === 'band' ? <i className="kd-dots" /> : <><i className="kd-dots" /><Circuit rnd={rnd} cls="kd-faint" /></>,
+  decor: ({ rnd, where }) => where === 'cover' ? <><i className="kd-dots" /><Circuit rnd={rnd} cls="kd-sparse" /></> : where === 'band' ? <i className="kd-dots" /> : <><i className="kd-dots" /><Circuit rnd={rnd} cls="kd-faint kd-sparse" /></>,
 }
 
 const EDUCATION: KitCfg = {

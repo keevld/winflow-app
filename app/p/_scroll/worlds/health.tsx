@@ -8,10 +8,9 @@ import './health.css'
 // una muela de trazo suave, destellos y anillos de progreso. Para dentistas, clínicas, bienestar, estética y todo lo que cuida a las personas.
 
 const PALETTES = [
-  { dark: '#0b3b43', paper: '#f1fbf9', paper2: '#e1f4f0', acc: '#12a3a0', ink: '#0c2a31', muted: '#4b6a70' }, // aqua
-  { dark: '#12402f', paper: '#f2faf5', paper2: '#e1f2e8', acc: '#1f9d6b', ink: '#10291f', muted: '#4e6b5d' }, // menta
-  { dark: '#12355c', paper: '#f1f7fc', paper2: '#e0edf7', acc: '#2b8fd6', ink: '#0f2740', muted: '#4c6580' }, // cielo
-  { dark: '#2f2a63', paper: '#f5f3fc', paper2: '#e8e4f7', acc: '#6b5bd6', ink: '#1f1b3a', muted: '#5b5779' }, // lavanda
+  { dark: '#0a3a40', paper: '#f6fafa', paper2: '#e6f0ef', acc: '#0e9a98', ink: '#0b2a2f', muted: '#4a6a6e' }, // quirófano
+  { dark: '#0f3d2c', paper: '#f6faf7', paper2: '#e5efe9', acc: '#1a9566', ink: '#0f2a20', muted: '#4c6a5c' }, // verde clínico
+  { dark: '#10345a', paper: '#f5f9fc', paper2: '#e3edf5', acc: '#2184c9', ink: '#0e2840', muted: '#4a647d' }, // azul hospital
 ]
 const palette = (seed: string) => pick(makeRng(seed + ':pal'), PALETTES)
 
@@ -39,36 +38,30 @@ const Sparkle = ({ cls = '', style }: { cls?: string; style?: Style }) => (
   </svg>
 )
 
-/** Muela de trazo suave dentro de una mancha orgánica con anillos. Todo generado. */
-function Hero({ seed, cls = '', tooth = true }: { seed: string; cls?: string; tooth?: boolean }) {
-  const rnd = makeRng(seed)
-  const b1 = blob(rnd, 8, 0.14)
-  const b2 = blob(rnd, 7, 0.2)
-  const id = 'hl-' + hash32(seed).toString(36)
-  const tilt = Math.round((rnd() - 0.5) * 14)
+/** Línea de electrocardiograma que cruza el ancho completo; es la firma de este mundo. */
+function Ecg({ cls = '', beats = 3 }: { cls?: string; beats?: number }) {
+  let x = 0
+  let path = 'M0 60'
+  const seg = 1200 / beats
+  for (let b = 0; b < beats; b++) {
+    path += `H${x + seg * 0.28}c8 0 12-14 20-14s10 14 18 14h14l8 10 16-92 14 110 8-28h${seg * 0.2}c14 0 20-18 36-18s20 18 34 18`
+    x += seg
+  }
+  path += 'H1200'
   return (
-    <svg className={`hl-hero ${cls}`} viewBox="-120 -120 240 240" aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--hl-blob1)" /><stop offset="1" stopColor="var(--hl-blob2)" /></linearGradient>
-      </defs>
-      <circle r="112" fill="none" stroke="var(--hl-line)" strokeWidth="1" strokeDasharray="2 7" className="hl-ring" />
-      <path d={b2} fill="var(--hl-blob3)" opacity=".55" transform="rotate(24) scale(1.12)" className="hl-b2" />
-      <path d={b1} fill={`url(#${id})`} className="hl-b1" />
-      <circle r="74" fill="none" stroke="var(--hl-paper)" strokeOpacity=".5" strokeWidth="1.2" />
-      {tooth && (
-        <g transform={`translate(-52 -58) scale(.52) rotate(${tilt} 100 110)`} className="hl-tooth">
-          <path d={TOOTH} fill="var(--hl-paper)" />
-          <path d={TOOTH} fill="none" stroke="var(--hl-acc)" strokeWidth="5" strokeLinejoin="round" opacity=".9" />
-          <path d="M58 44c-14 6-22 18-22 34" fill="none" stroke="var(--hl-acc)" strokeWidth="5" strokeLinecap="round" opacity=".45" />
-        </g>
-      )}
+    <svg className={`hl-ecg ${cls}`} viewBox="0 -40 1200 200" preserveAspectRatio="none" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke">
+      <path d={path} pathLength={1} className="sx-draw" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
+/** Símbolo de trazo fino: muela (dentistas) o cruz (medicina general). */
+function Mark({ cls = '', tooth = true }: { seed?: string; cls?: string; tooth?: boolean }) {
+  return (
+    <svg className={`hl-mark ${cls}`} viewBox="0 0 200 240" aria-hidden fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
       {tooth
-        ? <path d="M-34 66Q0 92 34 66" fill="none" stroke="var(--hl-paper)" strokeWidth="4" strokeLinecap="round" opacity=".9" />
-        : (
-          <g className="hl-tooth" transform={`rotate(${tilt})`}>
-            <polygon points="-15,-46 15,-46 15,-15 46,-15 46,15 15,15 15,46 -15,46 -15,15 -46,15 -46,-15 -15,-15" transform="translate(0 -2)" fill="var(--hl-paper)" stroke="var(--hl-acc)" strokeWidth="6" strokeLinejoin="round" />
-          </g>
-        )}
+        ? <path d={TOOTH} />
+        : <polygon points="70,20 130,20 130,90 200,90 200,150 130,150 130,220 70,220 70,150 0,150 0,90 70,90" transform="translate(0 0) scale(.92) translate(8 6)" />}
     </svg>
   )
 }
@@ -90,29 +83,22 @@ const Wave = ({ cls = '' }: { cls?: string }) => (
 function Cover({ c }: { c: Ctx }) {
   const { p, forWhom } = c
   const pal = palette(p.art.seed)
-  const flip = makeRng(p.art.seed + ':flip')() < 0.5
   return (
-    <header className={`sx-sec sx-cover hl-cover${flip ? ' is-flip' : ''}`}>
-      <div className="sx-bg" aria-hidden>
-        <i className="hl-wash hl-wash--a" /><i className="hl-wash hl-wash--b" />
-      </div>
+    <header className="sx-sec sx-cover hl-cover">
+      <div className="sx-bg" aria-hidden><Ecg cls="hl-ecg--cover" beats={3} /></div>
       <div className="sx-in hl-cover-in">
-        <div className="hl-cover-text">
-          <div className="hl-top"><LogoMark p={p} surface={pal.paper} /></div>
+        <div className="hl-top"><LogoMark p={p} surface={pal.paper} /></div>
+        <div className="hl-cover-main">
           <h1 className={`hl-title${forWhom.length > 14 ? ' hl-title--long' : ''}`}><Words text={forWhom} /></h1>
           {p.product && <p className="hl-product sx-r" style={d(6)}>{p.product}</p>}
-          <dl className="hl-meta sx-r" style={d(8)}>
-            {p.prospectName && <div><dt>Para</dt><dd>{p.prospectName}</dd></div>}
-            {p.agencyName && <div><dt>De parte de</dt><dd>{p.agencyName}</dd></div>}
-            {p.issuedAt && <div><dt>Fecha</dt><dd>{longDate(p.issuedAt)}</dd></div>}
-          </dl>
         </div>
-        <div className="hl-cover-art sx-r" style={d(3)}>
-          <Hero seed={p.art.seed + ':cover'} tooth={!!p.art.dental} />
-          <Sparkle cls="hl-sp hl-sp--a" /><Sparkle cls="hl-sp hl-sp--b" /><Sparkle cls="hl-sp hl-sp--c" />
-        </div>
+        <Mark cls="hl-cover-mark sx-r" tooth={!!p.art.dental} />
+        <dl className="hl-meta sx-r" style={d(8)}>
+          {p.prospectName && <div><dt>Para</dt><dd>{p.prospectName}</dd></div>}
+          {p.agencyName && <div><dt>De parte de</dt><dd>{p.agencyName}</dd></div>}
+          {p.issuedAt && <div><dt>Fecha</dt><dd>{longDate(p.issuedAt)}</dd></div>}
+        </dl>
       </div>
-      <Wave cls="hl-cover-wave" />
     </header>
   )
 }
@@ -127,9 +113,7 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
       const dark = k > 0 && !near.includes('metrics') && !near.includes('closing')
       return (
         <section className={`sx-sec hl-sec ${dark ? 'hl-dark' : tone}`}>
-          <i className="hl-bgblob" style={{ '--r': `${Math.round(makeRng(seed)() * 60)}deg` } as Style} aria-hidden />
           <div className="sx-in hl-center">
-            <Sparkle cls="hl-sparkle--big sx-r" />
             <p className={`hl-statement${s.text.length > 170 ? ' is-long' : ''}`}><Words text={s.text} /></p>
           </div>
         </section>
@@ -140,8 +124,7 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
         <section className={`sx-sec hl-sec ${tone}`}>
           <div className="sx-in">
             <article className="hl-card hl-page sx-r" style={d(0)}>
-              <p className="hl-chip hl-chip--soft num"><i aria-hidden />Punto {pad(i)}</p>
-              {s.headline && <h2 className={`hl-h${s.headline.length > 100 ? ' is-long' : ''}`}><Words text={s.headline} /></h2>}
+                            {s.headline && <h2 className={`hl-h${s.headline.length > 100 ? ' is-long' : ''}`}><Words text={s.headline} /></h2>}
               <div className="hl-body"><p>{inline(s.body)}</p></div>
             </article>
           </div>
@@ -186,21 +169,14 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
     case 'metrics':
       return (
         <section className="sx-sec hl-sec hl-dark hl-metrics">
+          <div className="sx-bg" aria-hidden><Ecg cls="hl-ecg--band" beats={4} /></div>
           <div className="sx-in">
-            <p className="hl-chip hl-chip--dark sx-r" style={d(0)}><i aria-hidden />La propuesta en números</p>
-            <div className={`hl-rings hl-rings--${s.items.length}`}>
+            <div className={`hl-vitals hl-vitals--${s.items.length}`}>
               {s.items.map((m, j) => {
                 const v = splitValue(m.value)
                 return (
-                  <div key={j} className="hl-ring-wrap sx-r" style={d(2 + j * 2)}>
-                    <div className="hl-disc">
-                      <svg viewBox="-100 -100 200 200" aria-hidden fill="none" strokeLinecap="round">
-                        <circle r="88" stroke="var(--hl-line)" strokeWidth="6" />
-                        <circle r="88" stroke="var(--hl-acc2)" strokeWidth="6" pathLength={1} strokeDasharray={`${0.58 + j * 0.13} 1`} transform="rotate(-90)" />
-                        <circle r="70" stroke="var(--hl-line)" strokeWidth="1" strokeDasharray="1.5 6" className="hl-spin" />
-                      </svg>
-                      <span className="hl-fig num"><CountUp value={v.num} animate={p.motion === 'dynamic' && !p.isPrint} />{v.unit && <small>{v.unit}</small>}</span>
-                    </div>
+                  <div key={j} className="hl-vital sx-r" style={d(2 + j * 2)}>
+                    <span className="hl-fig num"><CountUp value={v.num} animate={p.motion === 'dynamic' && !p.isPrint} />{v.unit && <small>{v.unit}</small>}</span>
                     <p className="hl-fig-l">{m.label}</p>
                   </div>
                 )
@@ -214,11 +190,10 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
         <section className="sx-sec hl-sec hl-dark hl-closing">
           <div className="sx-in hl-close">
             <div className="hl-close-text">
-              <Sparkle cls="hl-sparkle--big sx-r" />
               <p className="hl-statement hl-statement--close"><Words text={s.text} /></p>
               <div className="hl-close-row sx-r" style={d(8)}>{c.cta}{c.contact}</div>
             </div>
-            <div className="hl-close-art sx-r" style={d(3)}><Hero seed={seed + ':a'} cls="hl-hero--close" tooth={!!p.art.dental} /></div>
+            <div className="hl-close-art sx-r" style={d(3)}><Mark cls="hl-close-mark" tooth={!!p.art.dental} /></div>
           </div>
           <footer className="hl-foot"><span>{p.agencyName}</span>{p.issuedAt && <span>{longDate(p.issuedAt)}</span>}</footer>
         </section>
