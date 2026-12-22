@@ -202,9 +202,28 @@ function Scene({ step }: { step: string }) {
   }
 }
 
+function Ctrl({ onPrev, onNext, onToggle, paused, label }: { onPrev: () => void; onNext: () => void; onToggle: () => void; paused: boolean; label: string }) {
+  return (
+    <div className="mc" role="group" aria-label={label}>
+      <button type="button" className="mc-b mc-prev" onClick={onPrev} aria-label="Anterior">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" className="mc-b mc-next" onClick={onNext} aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button type="button" className="mc-b mc-play" onClick={onToggle} aria-label={paused ? 'Reproducir' : 'Pausar'} aria-pressed={paused}>
+        {paused
+          ? <svg viewBox="0 0 24 24" aria-hidden><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" /></svg>
+          : <svg viewBox="0 0 24 24" aria-hidden><path d="M8 5v14M16 5v14" /></svg>}
+      </button>
+    </div>
+  )
+}
+
 export default function ProcessDemo() {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [hover, setHover] = useState(false)
   const [visible, setVisible] = useState(false)
   const [reduced, setReduced] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -229,7 +248,8 @@ export default function ProcessDemo() {
     return () => io.disconnect()
   }, [])
 
-  const playing = visible && !paused && !reduced
+  // Mientras el cursor está sobre la imagen no avanza solo, para que se pueda usar con calma.
+  const playing = visible && !paused && !reduced && !hover
   useEffect(() => {
     if (!playing) return
     const t = setTimeout(() => setI(v => (v + 1) % STEPS.length), STEP_MS)
@@ -237,6 +257,7 @@ export default function ProcessDemo() {
   }, [i, playing])
 
   const step = STEPS[i]
+  const go = (d: number) => setI(v => (v + d + STEPS.length) % STEPS.length)
 
   return (
     <div
@@ -272,8 +293,11 @@ export default function ProcessDemo() {
               </button>
             )}
           </div>
-          <div className="wd-screen" key={step.key}>
-            <Scene step={step.key} />
+          <div className="wd-view" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+            <div className="wd-screen" key={step.key}>
+              <Scene step={step.key} />
+            </div>
+            <Ctrl onPrev={() => go(-1)} onNext={() => go(1)} onToggle={() => setPaused(v => !v)} paused={paused} label="Controles del recorrido" />
           </div>
         </div>
         <p className="wd-caption">

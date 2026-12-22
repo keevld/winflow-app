@@ -12,11 +12,30 @@ const STYLES = [
 
 const MS = 5200
 
+function Ctrl({ onPrev, onNext, onToggle, paused, label }: { onPrev: () => void; onNext: () => void; onToggle: () => void; paused: boolean; label: string }) {
+  return (
+    <div className="mc" role="group" aria-label={label}>
+      <button type="button" className="mc-b mc-prev" onClick={onPrev} aria-label="Anterior">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" className="mc-b mc-next" onClick={onNext} aria-label="Siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button type="button" className="mc-b mc-play" onClick={onToggle} aria-label={paused ? 'Reproducir' : 'Pausar'} aria-pressed={paused}>
+        {paused
+          ? <svg viewBox="0 0 24 24" aria-hidden><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" /></svg>
+          : <svg viewBox="0 0 24 24" aria-hidden><path d="M8 5v14M16 5v14" /></svg>}
+      </button>
+    </div>
+  )
+}
+
 export default function Reel() {
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [inView, setInView] = useState(false)
   const [reduced, setReduced] = useState(false)
+  const [hover, setHover] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -32,7 +51,8 @@ export default function Reel() {
     }
   }, [])
 
-  const running = playing && inView && !reduced
+  // Mientras el cursor está sobre la imagen no avanza solo.
+  const running = playing && inView && !reduced && !hover
 
   useEffect(() => {
     if (!running) return
@@ -40,6 +60,7 @@ export default function Reel() {
     return () => clearTimeout(t)
   }, [running, i])
 
+  const go = (d: number) => setI(v => (v + d + STYLES.length) % STYLES.length)
   const pick = (n: number) => {
     setI(n)
     setPlaying(false)
@@ -47,7 +68,7 @@ export default function Reel() {
 
   return (
     <div className="rl" ref={root}>
-      <div className="rl-stage">
+      <div className="rl-stage" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
         {STYLES.map((s, n) => {
           const d = (n - i + STYLES.length) % STYLES.length
           const pos = d === 0 ? 'now' : d === 1 ? 'next' : d === STYLES.length - 1 ? 'prev' : 'far'
@@ -57,6 +78,7 @@ export default function Reel() {
             </figure>
           )
         })}
+        <Ctrl onPrev={() => go(-1)} onNext={() => go(1)} onToggle={() => setPlaying(p => !p)} paused={!playing} label="Controles de los ejemplos" />
       </div>
       <div className="rl-list" role="tablist" aria-label="Ejemplos de propuesta">
         {STYLES.map((s, n) => (
