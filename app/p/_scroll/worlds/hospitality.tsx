@@ -9,10 +9,10 @@ import './hospitality.css'
 // líneas punteadas de menú, platos concentricos y ornamentos de ramita. Para comida, hoteles, eventos y todo lo que se disfruta.
 
 const PALETTES = [
-  { dark: '#2b1810', paper: '#f6ecda', paper2: '#efe0c3', acc: '#b8452b', ink: '#2a1a12', muted: '#6e5b4d' }, // terracota
-  { dark: '#1f2616', paper: '#f3efdf', paper2: '#e8e2c8', acc: '#a0522d', ink: '#1f2616', muted: '#5e6250' }, // oliva
-  { dark: '#2a0e18', paper: '#f7ece4', paper2: '#eddccf', acc: '#8c2f3b', ink: '#2a0e18', muted: '#6d5559' }, // vino
-  { dark: '#0f2a33', paper: '#f4efe3', paper2: '#e7e0cf', acc: '#c4572e', ink: '#0f2a33', muted: '#4f636a' }, // mar
+  { dark: '#242b14', paper: '#e4e8cf', paper2: '#d5dbb6', acc: '#b8452b', ink: '#242b14', muted: '#596140' }, // oliva
+  { dark: '#1d2b24', paper: '#dfe9dc', paper2: '#cfdfcb', acc: '#a0522d', ink: '#1d2b24', muted: '#52675a' }, // salvia
+  { dark: '#2a0e18', paper: '#ecdde1', paper2: '#e0cad1', acc: '#8c2f3b', ink: '#2a0e18', muted: '#6d5559' }, // vino
+  { dark: '#0f2a33', paper: '#dbe8ea', paper2: '#c9dce0', acc: '#c4572e', ink: '#0f2a33', muted: '#4a6168' }, // mar
 ]
 const MOTIFS = ['star', 'diamond', 'scallop', 'dots'] as const
 type Motif = (typeof MOTIFS)[number]

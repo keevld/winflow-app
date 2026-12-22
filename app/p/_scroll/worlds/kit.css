@@ -5,6 +5,7 @@
 @import '@fontsource-variable/playfair-display/wght-italic.css';
 @import '@fontsource-variable/outfit/index.css';
 @import '@fontsource-variable/caveat/index.css';
+@import '@fontsource-variable/big-shoulders-display/wght';
 
 /* ── KIT DE MUNDOS ───────────────────────────────────────────────
    Estructura común de los mundos nuevos (sectores y neutros). Cada mundo fija sus variables (--k-*) en kit-worlds.css
@@ -17,6 +18,7 @@
   --playfair: 'Playfair Display Variable', Georgia, serif;
   --outfit: 'Outfit Variable', var(--hanken);
   --caveat: 'Caveat Variable', cursive;
+  --shoulders: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --k-acc: var(--brand-ink); --k-acc-d: var(--brand-lift);
   --k-head: var(--hanken); --k-head-w: 650; --k-head-ls: -.02em; --k-head-tt: none; --k-head-st: normal;
   --k-body: var(--hanken); --k-r: 12px; --k-bd: 1px;

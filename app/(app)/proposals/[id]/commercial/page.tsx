@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { Proposal } from '@/lib/types'
-import { SECTOR_WORLDS, NEUTRAL_WORLDS, WORLD_LABEL, type World } from '@/lib/art'
+import { SECTOR_CHOICES, NEUTRAL_WORLDS, WORLD_LABEL, choiceLabel, type DesignChoice } from '@/lib/art'
 import { Loading, PageHeader } from '../../../ui'
 import {
   EMPTY_CONTENT,
@@ -59,7 +59,7 @@ export default function CommercialEditorPage() {
   const [designError, setDesignError] = useState('')
 
   // El diseño se guarda al momento (no depende de «Guardar cambios»); se ve con «Vista previa».
-  async function saveDesign(patch: { format?: 'scroll'; world?: World | null; seed?: string }) {
+  async function saveDesign(patch: { format?: 'scroll'; world?: DesignChoice | null; seed?: string }) {
     setProposal(p => p ? { ...p, ...(patch.format ? { design_format: patch.format } : {}), ...('world' in patch ? { design_world: patch.world ?? null } : {}), ...(patch.seed ? { design_seed: patch.seed } : {}) } : p)
     setDesignError('')
     try {
@@ -438,7 +438,7 @@ export default function CommercialEditorPage() {
         <Card title="Diseño">
           <p className="text-xs text-gray-400 -mt-2">Cómo verá la propuesta tu cliente. Se guarda al elegir; usa «Vista previa» para verlo. «Automático» lee la industria del prospecto y, si no la reconoce, usa un diseño neutro.</p>
           {(() => {
-            const chip = (w: World | null, label: string) => {
+            const chip = (w: DesignChoice | null, label: string) => {
               const selected = proposal.design_format === 'scroll' && (proposal.design_world ?? null) === w
               return (
                 <button key={w ?? 'auto'} type="button" aria-pressed={selected}
@@ -457,7 +457,7 @@ export default function CommercialEditorPage() {
                 </div>
                 <div>
                   <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Por sector</p>
-                  <div className="flex flex-wrap gap-2">{SECTOR_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                  <div className="flex flex-wrap gap-2">{SECTOR_CHOICES.map(w => chip(w, choiceLabel(w)))}</div>
                 </div>
                 <div>
                   <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Neutros (sirven para cualquier negocio)</p>

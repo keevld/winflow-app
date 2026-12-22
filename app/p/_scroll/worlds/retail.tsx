@@ -215,7 +215,7 @@ function Section({ s, i, k, c }: { s: Parameters<WorldDef['Section']>[0]['s']; i
 
 function retailVars(seed: string, brand: string): Style {
   const pp = pop(seed, brand)
-  return { '--r-a': pp.a, '--r-b': pp.b, '--r-ink': '#0c0c0e', '--r-paper': '#f4efe6', '--r-a-on': onColor(pp.a), '--r-b-on': onColor(pp.b) } as Style
+  return { '--r-a': pp.a, '--r-b': pp.b, '--r-ink': '#0c0c0e', '--r-paper': '#e7e0fa', '--r-a-on': onColor(pp.a), '--r-b-on': onColor(pp.b) } as Style
 }
 
 export const retail: WorldDef = { vars: retailVars, surface: () => '#ffffff', Cover, Section: props => Section(props) }

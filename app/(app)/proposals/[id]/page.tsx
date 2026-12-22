@@ -8,7 +8,7 @@ import type { Proposal } from '@/lib/types'
 import { getEngagementStatus, ENGAGEMENT_TONE_CLASS } from '@/lib/engagement'
 import FollowupsCard from './FollowupsCard'
 import { THEMES, type ThemeId } from '@/lib/themes'
-import { SECTOR_WORLDS, NEUTRAL_WORLDS, WORLD_LABEL, type World } from '@/lib/art'
+import { SECTOR_CHOICES, NEUTRAL_WORLDS, WORLD_LABEL, choiceLabel, type DesignChoice } from '@/lib/art'
 import { BrowserFrame, IconAlert, IconCheck, IconSend, IconShield, Loading, PageHeader, Segmented, Steps } from '../../ui'
 
 const TIMEOUT_MS = 150_000
@@ -47,7 +47,7 @@ export default function ProposalPage() {
   const [designError, setDesignError] = useState('')
 
   // Cambia formato / tema / movimiento de lo que verá el cliente y refresca la vista previa.
-  async function saveDesign(patch: { theme?: ThemeId | null; motion?: 'serious' | 'dynamic'; format?: 'scroll' | 'deck' | 'document'; world?: World | null; seed?: string | null }) {
+  async function saveDesign(patch: { theme?: ThemeId | null; motion?: 'serious' | 'dynamic'; format?: 'scroll' | 'deck' | 'document'; world?: DesignChoice | null; seed?: string | null }) {
     setProposal(p => p ? {
       ...p,
       ...('theme' in patch ? { design_theme: patch.theme ?? null } : {}),
@@ -572,7 +572,7 @@ export default function ProposalPage() {
                   <div>
                     <p className="mb-1.5 text-xs text-gray-500">Diseño</p>
                     {(() => {
-                      const chip = (w: World | null, label: string) => {
+                      const chip = (w: DesignChoice | null, label: string) => {
                         const selected = (proposal.design_world ?? null) === w
                         return (
                           <button
@@ -600,7 +600,7 @@ export default function ProposalPage() {
                           </div>
                           <div>
                             <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Por sector</p>
-                            <div className="flex flex-wrap gap-2">{SECTOR_WORLDS.map(w => chip(w, WORLD_LABEL[w]))}</div>
+                            <div className="flex flex-wrap gap-2">{SECTOR_CHOICES.map(w => chip(w, choiceLabel(w)))}</div>
                           </div>
                           <div>
                             <p className="mb-1 text-[11px] uppercase tracking-wide text-gray-400">Neutros (sirven para cualquier negocio)</p>

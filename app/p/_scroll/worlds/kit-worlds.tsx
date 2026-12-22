@@ -157,9 +157,9 @@ const Aurora = () => <><i className="kd-blob kd-blob--1" /><i className="kd-blob
 const TECH: KitCfg = {
   id: 'tech',
   pal: s => choose(s, [
-    P('#f3f6fb', '#e7edf7', '#0a0f1f', '#0c1322', '#566079', '#ccd5e6', '#ffffff', '#e8eeff'),
-    P('#f1f7f4', '#e4efe9', '#07130f', '#0b1a15', '#52675e', '#c8d9d0', '#ffffff', '#e6fff3'),
-    P('#f6f3fc', '#ece7f8', '#100a22', '#150f28', '#5f5878', '#d6cfe8', '#ffffff', '#f0eaff'),
+    P('#e8effb', '#d8e3f6', '#0a0f1f', '#0c1322', '#4f5c7a', '#b9c8e2', '#ffffff', '#e8eeff'),
+    P('#e3f3ec', '#d0e8dc', '#07130f', '#0b1a15', '#4c6558', '#b5d3c4', '#ffffff', '#e6fff3'),
+    P('#ebe6fb', '#dcd5f4', '#100a22', '#150f28', '#5a5278', '#cbc2e8', '#ffffff', '#f0eaff'),
   ]),
   surface: pal => pal['--k-dark'],
   cover: 'left', coverTone: 'dark', statement: 'huge', text: 'split', cards: 'grid', duo: 'cards', metrics: 'band', closeTone: 'dark',
@@ -170,35 +170,35 @@ const TECH: KitCfg = {
 const EDUCATION: KitCfg = {
   id: 'education',
   pal: s => choose(s, [
-    P('#fff8e8', '#ffefc4', '#1c2a5a', '#1c2a5a', '#58628a', '#e6d6a6', '#ffffff', '#fff8e8'),
-    P('#f2f8ef', '#e1efd9', '#173a2e', '#173a2e', '#56705f', '#cfdfc2', '#ffffff', '#f2f8ef'),
-    P('#fff2ee', '#ffe2d8', '#3a1d4a', '#3a1d4a', '#7a5a86', '#efcdc1', '#ffffff', '#fff2ee'),
+    P('#dcefff', '#fff0b3', '#1c2a5a', '#1c2a5a', '#4a5a8c', '#b3d2f0', '#ffffff', '#e8f4ff'),
+    P('#dff4e6', '#ffe5c7', '#173a2e', '#173a2e', '#4d6b5a', '#b4dcc1', '#ffffff', '#e9f8ee'),
+    P('#eee3ff', '#ffdfe8', '#3a1d4a', '#3a1d4a', '#725286', '#d4c0f0', '#ffffff', '#f6eeff'),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'center', coverTone: 'light', statement: 'center', text: 'stack', cards: 'tiles', duo: 'cards', metrics: 'band', closeTone: 'light',
   label: i => `Lección ${pad(i)}`, kicker: 'Propuesta',
-  decor: ({ rnd, where }) => where === 'cover' || where === 'close' ? <><i className="kd-graph" /><Doodles rnd={rnd} /></> : <i className="kd-graph" />,
+  decor: ({ rnd, where }) => where === 'band' ? <i className="kd-graph" /> : <><i className="kd-graph" /><Doodles rnd={rnd} /></>,
 }
 
 const PROFESSIONAL: KitCfg = {
   id: 'professional',
   pal: s => choose(s, [
-    P('#eef1f4', '#e2e7ec', '#14202e', '#14202e', '#5a6676', '#b9c3cf', '#f9fafb', '#eef1f4'),
-    P('#f1f4ef', '#e4e9e0', '#0f2a22', '#10261f', '#5c6c63', '#bccbbd', '#fafcf9', '#f1f4ef'),
-    P('#f4eff0', '#e9e1e3', '#2b1220', '#2a1420', '#6e5a62', '#d2c1c6', '#fbf8f9', '#f4eff0'),
+    P('#ffffff', '#edf0f5', '#0f2038', '#0f2038', '#566377', '#ccd4df', '#ffffff', '#ffffff', { '--k-gold': '#a88c52' }),
+    P('#ffffff', '#ecf1ee', '#10281f', '#10281f', '#58695f', '#c9d6cd', '#ffffff', '#ffffff', { '--k-gold': '#a88c52' }),
+    P('#ffffff', '#eeeef1', '#1b1d22', '#1b1d22', '#5d6068', '#d0d1d7', '#ffffff', '#ffffff', { '--k-gold': '#a88c52' }),
   ]),
   surface: pal => pal['--k-dark'],
   cover: 'bottom', coverTone: 'dark', statement: 'side', text: 'split', cards: 'rows', duo: 'split', metrics: 'row', closeTone: 'light',
-  label: i => `${i}.0`, kicker: 'Documento confidencial',
-  decor: ({ where }) => where === 'cover' ? <><i className="kd-ruled" /><b className="kd-sect">§</b></> : <i className="kd-ruled" />,
+  label: i => `${i}.0`, kicker: 'Propuesta de servicios',
+  decor: ({ where }) => where === 'cover' ? <i className="kd-frame" /> : null,
 }
 
 const MOBILITY: KitCfg = {
   id: 'mobility',
   pal: s => choose(s, [
-    P('#f1f1ee', '#e4e4df', '#131517', '#131517', '#5d6166', '#c9c9c3', '#ffffff', '#f1f1ee', { '--k-signal': '#ffd400' }),
-    P('#eef1f2', '#e0e5e8', '#0c1a24', '#0c1a24', '#566670', '#c3cfd5', '#ffffff', '#eef1f2', { '--k-signal': '#ff8a00' }),
-    P('#f3f0ec', '#e7e2da', '#1a1411', '#1a1411', '#665d54', '#d0c7bb', '#ffffff', '#f3f0ec', { '--k-signal': '#e8ff3a' }),
+    P('#e1e4e7', '#d1d6db', '#131517', '#131517', '#555b61', '#b4bbc1', '#f6f7f8', '#e1e4e7', { '--k-signal': '#ffd400' }),
+    P('#dde6ed', '#cbd7e1', '#0c1a24', '#0c1a24', '#4f6370', '#b0c0cc', '#f5f9fb', '#dde6ed', { '--k-signal': '#ff8a00' }),
+    P('#e2e5e0', '#d2d6cf', '#14171a', '#14171a', '#585e59', '#b8bdb6', '#f7f8f6', '#e2e5e0', { '--k-signal': '#e8ff3a' }),
   ]),
   surface: pal => pal['--k-dark'],
   cover: 'bottom', coverTone: 'dark', statement: 'huge', text: 'split', cards: 'tiles', duo: 'split', metrics: 'stack', closeTone: 'dark',
@@ -210,8 +210,8 @@ const BEAUTY: KitCfg = {
   id: 'beauty',
   pal: s => choose(s, [
     P('#faf3ee', '#f2e6de', '#2a1c1a', '#2a1c1a', '#7a655d', '#e0cdbf', '#fffaf6', '#faf3ee', { '--k-gold': '#b98a5e' }),
-    P('#f3f5ef', '#e6eadf', '#1f2a24', '#1f2a24', '#667366', '#d3dac8', '#fbfcf8', '#f3f5ef', { '--k-gold': '#a38a55' }),
-    P('#f7f1f6', '#eee3ed', '#2b1f2e', '#2b1f2e', '#76667a', '#dccbdc', '#fcf8fb', '#f7f1f6', { '--k-gold': '#b08a78' }),
+    P('#f1f4ec', '#e3e9da', '#1d2a23', '#1d2a23', '#637165', '#cfd8c3', '#fbfcf8', '#f1f4ec', { '--k-gold': '#a38a55' }),
+    P('#f6efee', '#ecdfdd', '#262122', '#262122', '#76686a', '#dccbc9', '#fcf8f7', '#f6efee', { '--k-gold': '#b08a78' }),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'center', coverTone: 'light', statement: 'center', text: 'stack', cards: 'grid', duo: 'cards', metrics: 'row', closeTone: 'dark',
@@ -222,9 +222,9 @@ const BEAUTY: KitCfg = {
 const INDUSTRIAL: KitCfg = {
   id: 'industrial',
   pal: s => choose(s, [
-    P('#e9ecef', '#dde2e7', '#12181f', '#12181f', '#5a6672', '#b6c0ca', '#f8f9fa', '#e9ecef'),
-    P('#ecebe7', '#e0dfd9', '#1c1a17', '#1c1a17', '#66625a', '#c2beb4', '#faf9f7', '#ecebe7'),
-    P('#e8edf0', '#d9e1e6', '#0d1c26', '#0d1c26', '#546875', '#b3c3cd', '#f7fafb', '#e8edf0'),
+    P('#d3dbe3', '#c1ccd8', '#12181f', '#12181f', '#4d5a67', '#a7b4c1', '#eef2f6', '#e9eef3'),
+    P('#d3dad1', '#c1cbbe', '#161b16', '#161b16', '#4f5b4f', '#a6b3a3', '#eef2ec', '#e9eee7'),
+    P('#d8dae1', '#c7cad4', '#13151c', '#13151c', '#555a68', '#adb2c0', '#f1f2f6', '#eceef3'),
   ]),
   surface: pal => pal['--k-dark'],
   cover: 'split', coverTone: 'dark', statement: 'side', text: 'split', cards: 'grid', duo: 'cards', metrics: 'row', closeTone: 'dark',
@@ -235,9 +235,9 @@ const INDUSTRIAL: KitCfg = {
 const GREEN: KitCfg = {
   id: 'green',
   pal: s => choose(s, [
-    P('#f3f1e7', '#e8e6d6', '#16301f', '#16301f', '#5d6a55', '#c9cdb4', '#fbfaf3', '#f3f1e7'),
-    P('#f6efe6', '#ebe1d2', '#2c2417', '#2c2417', '#6f6354', '#d6c8b2', '#fcf8f2', '#f6efe6'),
-    P('#eef3f1', '#dfe9e6', '#10302e', '#10302e', '#556c69', '#c2d4d0', '#f9fcfb', '#eef3f1'),
+    P('#dde9d7', '#cbdfc3', '#15301f', '#15301f', '#4d6553', '#afc7a6', '#f3f8ef', '#e9f1e4'),
+    P('#d8e8e3', '#c4ddd6', '#0f2e2c', '#0f2e2c', '#4a6965', '#a9cbc3', '#f2faf8', '#e4f2ef'),
+    P('#e5ecd4', '#d6e1bb', '#1d2e14', '#1d2e14', '#586b48', '#bccb9f', '#f6f9ee', '#eef3e0'),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'left', coverTone: 'light', statement: 'side', text: 'split', cards: 'tiles', duo: 'split', metrics: 'band', closeTone: 'dark',
@@ -248,8 +248,8 @@ const GREEN: KitCfg = {
 const MINIMAL: KitCfg = {
   id: 'minimal',
   pal: s => choose(s, [
-    P('#ffffff', '#f6f6f3', '#0e0e0f', '#0e0e0f', '#6b6b70', '#e4e4df', '#ffffff', '#ffffff'),
-    P('#fbfaf7', '#f1efe9', '#141414', '#141414', '#707069', '#e3e0d8', '#ffffff', '#fbfaf7'),
+    P('#ffffff', '#f3f3f4', '#0e0e0f', '#0e0e0f', '#6b6b70', '#e2e2e5', '#ffffff', '#ffffff'),
+    P('#fafafa', '#eeeeef', '#141414', '#141414', '#6e6e72', '#e0e0e2', '#ffffff', '#fafafa'),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'bottom', coverTone: 'light', statement: 'huge', text: 'stack', cards: 'rows', duo: 'split', metrics: 'row', closeTone: 'light',
@@ -260,8 +260,8 @@ const MINIMAL: KitCfg = {
 const SWISS: KitCfg = {
   id: 'swiss',
   pal: s => choose(s, [
-    P('#f2f2ef', '#e8e8e4', '#111111', '#111111', '#62625e', '#c8c8c2', '#ffffff', '#f2f2ef'),
-    P('#f4f5f7', '#e9ebef', '#0e1116', '#0e1116', '#5f6672', '#cbd0d8', '#ffffff', '#f4f5f7'),
+    P('#ffffff', 'color-mix(in srgb, var(--brand) 11%, #ffffff)', '#111111', '#111111', '#5f6064', '#d3d4d8', '#ffffff', '#ffffff'),
+    P('#f5f7fa', 'color-mix(in srgb, var(--brand) 15%, #f5f7fa)', '#0e1116', '#0e1116', '#5f6672', '#cbd0d8', '#ffffff', '#f5f7fa'),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'left', coverTone: 'light', statement: 'side', text: 'split', cards: 'grid', duo: 'split', metrics: 'stack', closeTone: 'dark',
@@ -284,9 +284,9 @@ const AURORA: KitCfg = {
 const BAUHAUS: KitCfg = {
   id: 'bauhaus',
   pal: s => choose(s, [
-    P('#f3ecdc', '#e9dfc8', '#171717', '#171717', '#5e574a', '#c9bfa6', '#fbf6ea', '#f3ecdc', { '--k-p1': '#e63b2e', '--k-p2': '#1f4fd8', '--k-p3': '#f5c400' }),
-    P('#f1ede4', '#e6e0d2', '#161616', '#161616', '#5c584e', '#c8c1b0', '#faf7ef', '#f1ede4', { '--k-p1': '#f26a21', '--k-p2': '#0e7a5f', '--k-p3': '#f2c230' }),
-    P('#efeae0', '#e3dccd', '#15151a', '#15151a', '#5b5a60', '#c6c0b0', '#faf7f0', '#efeae0', { '--k-p1': '#d6336c', '--k-p2': '#2b59c3', '--k-p3': '#ffc233' }),
+    P('#ffffff', '#eceef1', '#171717', '#171717', '#585b61', '#c9ccd2', '#ffffff', '#ffffff', { '--k-p1': '#e63b2e', '--k-p2': '#1f4fd8', '--k-p3': '#f5c400' }),
+    P('#f7f8f9', '#e8ebee', '#161616', '#161616', '#575a5f', '#c6c9cf', '#ffffff', '#f7f8f9', { '--k-p1': '#f26a21', '--k-p2': '#0e7a5f', '--k-p3': '#f2c230' }),
+    P('#ffffff', '#edeff3', '#15151a', '#15151a', '#585960', '#c8cad1', '#ffffff', '#ffffff', { '--k-p1': '#d6336c', '--k-p2': '#2b59c3', '--k-p3': '#ffc233' }),
   ]),
   surface: pal => pal['--k-bg'],
   cover: 'split', coverTone: 'light', statement: 'side', text: 'split', cards: 'tiles', duo: 'cards', metrics: 'band', closeTone: 'dark',
@@ -297,10 +297,11 @@ const BAUHAUS: KitCfg = {
 const MANIFESTO: KitCfg = {
   id: 'manifesto',
   pal: s => choose(s, [
-    P('#efece4', '#e4e0d5', '#0a0a0a', '#0a0a0a', '#5a5851', '#c4c0b4', '#f9f7f1', '#efece4'),
-    P('#f4f4f1', '#e9e9e4', '#0b0b0b', '#0b0b0b', '#5d5d58', '#cacac3', '#ffffff', '#f4f4f1'),
+    P('#ffffff', 'color-mix(in srgb, var(--brand) 13%, #ffffff)', '#0a0a0a', '#0a0a0a', '#55555a', '#cfcfd3', '#ffffff', '#ffffff'),
+    P('#f2f2f3', 'color-mix(in srgb, var(--brand) 16%, #f2f2f3)', '#0b0b0b', '#0b0b0b', '#58585d', '#cbcbd0', '#ffffff', '#f2f2f3'),
   ]),
   surface: pal => pal['--k-bg'],
+  hyphen: true,
   cover: 'poster', coverTone: 'light', statement: 'huge', text: 'stack', cards: 'rows', duo: 'split', metrics: 'stack', closeTone: 'dark',
   label: i => `(${pad(i)})`, kicker: '→ propuesta',
   decor: ({ where }) => where === 'cover' ? <i className="kd-bar" /> : null,

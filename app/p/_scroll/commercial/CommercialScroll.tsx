@@ -1,3 +1,4 @@
+import { hyphenateEs } from '@/lib/hyphen-es'
 import type { CSSProperties, ReactNode } from 'react'
 import '../scroll.css'
 // Elegir paquete y aceptar son los mismos componentes de la propuesta clásica: traen sus estilos base de aquí y este mundo los viste.
@@ -123,6 +124,8 @@ function Case({ company, result }: { company: string; result: string }) {
 export default function CommercialScroll(p: CommercialScrollProps) {
   const { content: c, options } = p
   const world = WORLD_MAP[p.art.world]
+  // En el mundo de tipografía gigante las palabras largas se cortan por sílabas, no a media sílaba.
+  const hy = (t: string) => (p.art.world === 'manifesto' ? hyphenateEs(t) : t)
   const packages = p.mode === 'packages' && options.length > 1
   const title = c.title || `Propuesta para ${p.prospectCompany || p.prospectName}`
   const forWhom = p.prospectCompany || p.prospectName
@@ -159,7 +162,7 @@ export default function CommercialScroll(p: CommercialScrollProps) {
         <div className="sx-in cx-in">
           <header className="cx-head sx-r" style={d(0)}>
             <span className="cx-no num">{pad(num)}</span>
-            <h2 className="cx-h">{t}</h2>
+            <h2 className="cx-h">{hy(t)}</h2>
           </header>
           <div className="cx-body">{children}</div>
         </div>
@@ -253,7 +256,7 @@ export default function CommercialScroll(p: CommercialScrollProps) {
                     {options.map((o, j) => (
                       <article key={o.key} className={`cx-pkg cx-lt sx-r${o.recommended ? ' is-rec' : ''}${p.acceptedOption === o.key ? ' is-chosen' : ''}`} style={d(2 + j * 2)}>
                         {o.recommended && <span className="cx-badge">Recomendada</span>}
-                        <h3 className="cx-pkg-name">{o.label}</h3>
+                        <h3 className="cx-pkg-name">{hy(o.label)}</h3>
                         <PriceText text={itemsTotalsText(o.items)} />
                         <Lines items={o.items} compact />
                         {selectable && <PickButton optionKey={o.key} />}

@@ -80,18 +80,19 @@
 .sx-w-education .kt-cover .kt-cover-main { margin-block: auto; }
 .sx-w-education .kt-title::after { content: ''; display: block; width: min(60%, 280px); height: 14px; margin: .2em auto 0; background: var(--brand); mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14'><path d='M2 9c20-10 32 6 52-2s32-8 52 0 32 6 52-2 32-6 56 2' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14'><path d='M2 9c20-10 32 6 52-2s32-8 52 0 32 6 52-2 32-6 56 2' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat; }
 
-/* — Despachos y consultoría: cláusulas, serif de contrato, papel rayado — */
-.sx-w-professional { --k-body: var(--newsreader); --k-head: var(--hanken); --k-head-w: 650; --k-head-ls: .01em; --k-head-tt: uppercase; --k-r: 2px; }
-.sx-w-professional .kt-title { font-size: clamp(38px, 7.2vw, 120px); letter-spacing: -.01em; line-height: 1; max-width: 13ch; }
-.sx-w-professional .kt-statement { font-family: var(--newsreader); text-transform: none; letter-spacing: -.015em; font-weight: 420; font-size: clamp(28px, 3.7vw, 58px); }
-.sx-w-professional .kt-h { font-size: clamp(22px, 2.3vw, 36px); letter-spacing: .03em; }
-.sx-w-professional .kt-h3 { text-transform: none; letter-spacing: -.01em; font-family: var(--newsreader); font-weight: 600; }
-.sx-w-professional .kt-body, .sx-w-professional .kt-p { font-family: var(--newsreader); }
-.sx-w-professional .kt-kicker { border: 1px solid currentColor; padding: 5px 12px; transform: rotate(-2deg); color: var(--k-acc-d); letter-spacing: .18em; }
-.sx-w-professional .kt-cover.kt-d::before { content: ''; position: absolute; left: clamp(20px, 3.2vw, 44px); top: 0; bottom: 0; width: 5px; border-inline: 1px solid color-mix(in srgb, var(--brand-lift) 60%, transparent); z-index: 1; }
-.sx-w-professional .kt-num { font-family: var(--mono); font-size: 14px; font-weight: 500; margin: 0; }
-.sx-w-professional .kt-cards--rows .kt-num { font-size: 15px; }
-.sx-w-professional .kt-sec.kt-a::before, .sx-w-professional .kt-sec.kt-b::before { content: ''; position: absolute; left: clamp(14px, 2.4vw, 40px); top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--brand) 55%, transparent); z-index: 1; }
+/* — Despachos y consultoría: sobrio, serif editorial, marco fino y un solo acento latón — */
+.sx-w-professional { --k-head: var(--newsreader); --k-head-w: 470; --k-head-ls: -.02em; --k-r: 2px; --k-gold: #a88c52; }
+.sx-w-professional .kt-title { font-size: clamp(42px, 7.4vw, 124px); line-height: .98; max-width: 14ch; font-variation-settings: 'opsz' 72; }
+.sx-w-professional .kt-statement { font-weight: 420; font-size: clamp(28px, 3.7vw, 58px); letter-spacing: -.02em; font-variation-settings: 'opsz' 60; }
+.sx-w-professional .kt-h { font-size: clamp(24px, 2.5vw, 40px); }
+.sx-w-professional .kt-h3 { font-weight: 560; font-size: clamp(19px, 1.7vw, 26px); }
+.sx-w-professional .kt-kicker { letter-spacing: .2em; font-size: 11px; color: var(--k-gold); text-transform: uppercase; }
+.sx-w-professional .kt-label { color: var(--k-gold); font-family: var(--newsreader); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 18px; font-weight: 500; }
+.sx-w-professional .kt-d .kt-label { color: var(--k-gold); }
+.sx-w-professional .kt-num { font-family: var(--newsreader); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); color: var(--k-gold); margin: 0; }
+.sx-w-professional .kt-meta { border-top-color: color-mix(in srgb, var(--k-gold) 55%, transparent); }
+.sx-w-professional .kt-cards--rows .kt-item { border-top-color: var(--k-rule); }
+.kd-frame { inset: clamp(14px, 2.2vw, 30px); border: 1px solid color-mix(in srgb, var(--k-gold, #a88c52) 60%, transparent); outline: 1px solid color-mix(in srgb, var(--k-gold, #a88c52) 28%, transparent); outline-offset: 6px; }
 
 /* — Automotriz y logística: asfalto, señal amarilla, tipografía ancha — */
 .sx-w-mobility { --k-head: var(--unbounded); --k-head-w: 650; --k-head-ls: -.04em; --k-head-tt: uppercase; --k-r: 4px; }
@@ -123,16 +124,19 @@
 .sx-w-beauty .kt-fig-l { border-top-color: var(--k-gold); }
 .sx-w-beauty .sx-btn { letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
 
-/* — Industria y manufactura: ficha técnica, malla hexagonal, engranes — */
-.sx-w-industrial { --k-head: var(--bricolage); --k-head-w: 800; --k-head-ls: -.03em; --k-head-tt: uppercase; --k-r: 2px; --k-bd: 2px; }
-.sx-w-industrial .kt-title { font-stretch: 78%; max-width: 10ch; font-size: clamp(50px, 9vw, 148px); line-height: .9; }
-.sx-w-industrial .kt-statement, .sx-w-industrial .kt-h3 { text-transform: none; font-stretch: 90%; }
+/* — Industria y manufactura: ficha técnica, tipografía de rotulación industrial, malla hexagonal y engranes — */
+.sx-w-industrial { --k-head: var(--shoulders); --k-head-w: 800; --k-head-ls: 0; --k-head-tt: uppercase; --k-r: 2px; --k-bd: 2px; }
+.sx-w-industrial .kt-title { max-width: 9ch; font-size: clamp(66px, 13vw, 210px); line-height: .84; }
+.sx-w-industrial .kt-title--long { font-size: clamp(54px, 9.4vw, 150px); max-width: 11ch; }
+.sx-w-industrial .kt-statement { font-family: var(--hanken); text-transform: none; font-weight: 700; letter-spacing: -.025em; }
+.sx-w-industrial .kt-h { font-size: clamp(34px, 4vw, 64px); line-height: .92; font-weight: 750; }
+.sx-w-industrial .kt-h3 { font-family: var(--hanken); text-transform: none; font-weight: 700; letter-spacing: -.015em; }
+.sx-w-industrial .kt-fig-v { font-weight: 800; font-size: clamp(54px, 7vw, 120px); line-height: .9; }
 .sx-w-industrial .kt-label, .sx-w-industrial .kt-kicker { font-family: var(--mono); border: 1px solid var(--t-acc); padding: 4px 10px; width: fit-content; }
 .sx-w-industrial .kt-cards--grid .kt-item, .sx-w-industrial .kt-duo--cards .kt-col { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); border-top: 4px solid var(--t-acc); }
-.sx-w-industrial .kt-num { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; font-weight: 500; }
-.sx-w-industrial .kt-num::before { content: 'SPEC · '; opacity: .6; }
-.sx-w-industrial .kt-fig-v { font-stretch: 80%; }
-.sx-w-industrial .kt-cover.kt-d { background-image: linear-gradient(135deg, color-mix(in srgb, var(--k-ond) 5%, transparent), transparent 40%); }
+.sx-w-industrial .kt-num { font-family: var(--shoulders); font-size: clamp(34px, 3.4vw, 54px); font-weight: 800; letter-spacing: 0; line-height: 1; }
+.sx-w-industrial .kt-num::before { content: none; }
+.sx-w-industrial .kt-sec.kt-d, .sx-w-industrial .kt-cover.kt-d { background-image: repeating-linear-gradient(-45deg, transparent 0 22px, color-mix(in srgb, var(--k-ond) 3.5%, transparent) 22px 44px); }
 
 /* — Energía, agro y medio ambiente: curvas de nivel, verde tierra — */
 .sx-w-green { --k-head: var(--outfit); --k-head-w: 600; --k-head-ls: -.035em; --k-r: 30px; }
@@ -176,11 +180,15 @@
 .sx-w-swiss .kt-meta { max-width: 62%; }
 
 /* — Aurora: oscuro, malla de gradiente, vidrio — */
-.sx-w-aurora { --k-head: var(--grotesk); --k-head-w: 500; --k-head-ls: -.055em; --k-r: 22px; --k-acc: var(--brand-lift); --k-acc-d: var(--brand-lift); --btn-fg: var(--on-brand); }
-.sx-w-aurora .kt-title { font-size: clamp(48px, 10vw, 164px); max-width: 11ch; line-height: .94; background: linear-gradient(180deg, #fff 30%, color-mix(in srgb, var(--brand-lift) 65%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sx-w-aurora { --k-head: var(--unbounded); --k-head-w: 300; --k-head-ls: -.045em; --k-r: 22px; --k-acc: var(--brand-lift); --k-acc-d: var(--brand-lift); --btn-fg: var(--on-brand); }
+.sx-w-aurora .kt-title { font-size: clamp(34px, 6.2vw, 104px); max-width: 15ch; line-height: 1.04; background: linear-gradient(180deg, #fff 30%, color-mix(in srgb, var(--brand-lift) 65%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sx-w-aurora .kt-cover .sx-w { -webkit-text-fill-color: transparent; }
 .sx-w-aurora .kt-statement strong, .sx-w-aurora .kt-body strong, .sx-w-aurora .kt-p strong { box-shadow: none; color: var(--brand-lift); }
 .sx-w-aurora .kt-sec { position: relative; }
+.sx-w-aurora .kt-statement { font-size: clamp(22px, 3.1vw, 50px); line-height: 1.16; font-weight: 300; }
+.sx-w-aurora .kt-h { font-size: clamp(22px, 2.4vw, 38px); }
+.sx-w-aurora .kt-h3 { font-size: clamp(15px, 1.35vw, 20px); font-weight: 400; letter-spacing: -.03em; }
+.sx-w-aurora .kt-fig-v { font-size: clamp(34px, 4.6vw, 74px); font-weight: 300; }
 .sx-w-aurora .kt-cards--grid .kt-item, .sx-w-aurora .kt-duo--cards .kt-col, .sx-w-aurora .kt-figs--band .kt-fig { background: color-mix(in srgb, #fff 6%, transparent); border: 1px solid color-mix(in srgb, #fff 14%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent); }
 .sx-w-aurora .kt-label { color: var(--brand-lift); }
 .sx-w-aurora .kt-kicker { border: 1px solid color-mix(in srgb, #fff 24%, transparent); border-radius: 999px; padding: 6px 14px; backdrop-filter: blur(8px); }
@@ -214,8 +222,9 @@
 .sx-w-manifesto { --k-head: var(--syne); --k-head-w: 800; --k-head-ls: -.045em; --k-head-tt: uppercase; --k-r: 0px; }
 .sx-w-manifesto .kt-cover-in { padding-top: clamp(60px, 8vw, 120px); }
 .sx-w-manifesto .kt-title { line-height: .88; font-size: clamp(38px, 10.4vw, 170px); overflow-wrap: anywhere; }
-.sx-w-manifesto .kt-h3 { font-size: clamp(15px, 1.45vw, 21px); line-height: 1.25; }
-.sx-w-manifesto .kt-h { font-size: clamp(22px, 2.6vw, 40px); }
+.sx-w-manifesto .kt-h3 { font-size: clamp(15px, 1.4vw, 20px); line-height: 1.25; }
+.sx-w-manifesto .kt-h { font-size: clamp(20px, 2.2vw, 34px); line-height: 1; }
+.sx-w-manifesto .kt-statement { font-size: clamp(24px, 3.4vw, 54px); }
 .sx-w-manifesto .kt-product { font-family: var(--syne); font-weight: 600; font-size: clamp(18px, 2vw, 30px); color: var(--k-ink); text-transform: none; max-width: 40ch; border-left: 6px solid var(--brand); padding-left: 16px; }
 .sx-w-manifesto .kt-statement { text-transform: none; font-weight: 700; letter-spacing: -.045em; }
 .sx-w-manifesto .kt-statement strong { box-shadow: none; background: var(--brand); color: var(--on-brand); padding: 0 .12em; }
@@ -322,7 +331,7 @@
 .sx-w-manifesto.cx-root .cx-no { font-family: var(--syne); font-weight: 700; font-size: 15px; letter-spacing: 0; color: var(--cx-ink); }
 .sx-w-manifesto.cx-root .cx-no::before { content: '('; } .sx-w-manifesto.cx-root .cx-no::after { content: ')'; }
 .sx-w-manifesto.cx-root .cx-lead { font-weight: 700; }
-.sx-w-manifesto.cx-root .cx-h { font-size: clamp(17px, 1.8vw, 28px); overflow-wrap: anywhere; line-height: 1.05; }
+.sx-w-manifesto.cx-root .cx-h { font-size: clamp(15px, 1.45vw, 22px); line-height: 1.05; overflow-wrap: break-word; hyphens: manual; }
 .sx-w-manifesto.cx-root .cx-in--price .cx-h { font-size: clamp(26px, 3.6vw, 56px); }
 .sx-w-manifesto.cx-root .cx-card h3, .sx-w-manifesto.cx-root .cx-pkg-name { font-size: clamp(15px, 1.35vw, 20px); }
 .sx-w-manifesto.cx-root .cx-card h3, .sx-w-manifesto.cx-root .cx-pkg-name, .sx-w-manifesto.cx-root .cx-faq dt, .sx-w-manifesto.cx-root .cx-phase h3 { text-transform: none; letter-spacing: -.03em; }
@@ -343,3 +352,66 @@
   .sx-w-bauhaus .kt-title { font-size: clamp(42px, 13vw, 90px); }
   .kd-ovals { opacity: .45; }
 }
+
+/* ═════════ AJUSTES DE COLOR (comercial) ═════════ */
+.sx-w-beauty.cx-root { --lt-acc: var(--k-gold); --dk-acc: var(--k-gold); }
+.sx-w-beauty.cx-root .cx-tick { background: transparent; color: var(--k-gold); border: 1px solid var(--k-gold); border-radius: 50%; }
+.sx-w-beauty.cx-root .cx-badge { background: var(--k-gold); color: #fff; }
+.sx-w-beauty.cx-root .cx-pkg.is-rec { background: color-mix(in srgb, var(--k-gold) 13%, var(--k-card)); border-color: var(--k-gold); }
+.sx-w-beauty.cx-root .pd-pick[aria-pressed='true'] { background: var(--k-gold); border-color: var(--k-gold); color: #fff; }
+.sx-w-beauty.cx-root .cx-terms li::before { background: var(--k-gold); border-radius: 50%; }
+.sx-w-beauty.cx-root .cx-dot { background: var(--k-gold); }
+.sx-w-beauty.cx-root .cx-deco { background: radial-gradient(60% 80% at 92% 0, color-mix(in srgb, var(--k-gold) 22%, transparent), transparent 70%); }
+.sx-w-beauty .kt-d .kt-num, .sx-w-beauty .kt-fig-v { color: inherit; }
+
+/* Geométrico: viñetas y números que siguen los colores primarios */
+.sx-w-bauhaus.cx-root .cx-terms li:nth-child(3n+1)::before, .sx-w-bauhaus.cx-root .cx-dot, .sx-w-bauhaus.cx-root .cx-phase:nth-child(3n+1) .cx-dot { background: var(--k-p1); }
+.sx-w-bauhaus.cx-root .cx-terms li:nth-child(3n+2)::before, .sx-w-bauhaus.cx-root .cx-phase:nth-child(3n+2) .cx-dot { background: var(--k-p2); }
+.sx-w-bauhaus.cx-root .cx-terms li:nth-child(3n)::before, .sx-w-bauhaus.cx-root .cx-phase:nth-child(3n) .cx-dot { background: var(--k-p3); }
+.sx-w-bauhaus.cx-root .cx-terms li::before { border-radius: 0; width: 10px; height: 10px; }
+.sx-w-bauhaus.cx-root .cx-terms li:nth-child(3n+2)::before { border-radius: 50%; }
+.sx-w-bauhaus.cx-root .cx-terms li:nth-child(3n)::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.sx-w-bauhaus.cx-root .cx-steps li:nth-child(3n+1) > span, .sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n+1) .cx-tick { color: var(--k-p1); }
+.sx-w-bauhaus.cx-root .cx-steps li:nth-child(3n+2) > span, .sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n+2) .cx-tick { color: var(--k-p2); }
+.sx-w-bauhaus.cx-root .cx-steps li:nth-child(3n) > span, .sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n) .cx-tick { color: var(--k-p3); }
+.sx-w-bauhaus.cx-root .cx-tick { background: var(--k-ink); border-radius: 0; }
+.sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n+1) .cx-tick { background: var(--k-p1); color: #fff; }
+.sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n+2) .cx-tick { background: var(--k-p2); color: #fff; border-radius: 50%; }
+.sx-w-bauhaus.cx-root .cx-checks li:nth-child(3n) .cx-tick { background: var(--k-p3); color: #111; }
+.sx-w-bauhaus .kt-list li:nth-child(3n+1)::before, .sx-w-bauhaus .kt-item:nth-child(3n+1) .kt-num { color: var(--k-p1); }
+.sx-w-bauhaus .kt-list li:nth-child(3n+2)::before, .sx-w-bauhaus .kt-item:nth-child(3n+2) .kt-num { color: var(--k-p2); }
+
+/* Corporativo: franja de marca en las secciones teñidas */
+.sx-w-swiss .kt-b { box-shadow: inset 8px 0 0 var(--brand); }
+.sx-w-swiss.cx-root .cx-s--b { box-shadow: inset 8px 0 0 var(--brand); }
+
+/* Educación: más color — secciones en azul y amarillo, tarjetas pegatina */
+.sx-w-education .kt-statement { font-size: clamp(30px, 4.2vw, 68px); }
+.sx-w-education .kt-d { background-image: radial-gradient(circle at 12% 18%, color-mix(in srgb, #ffc233 24%, transparent) 0 90px, transparent 91px), radial-gradient(circle at 92% 86%, color-mix(in srgb, var(--brand) 40%, transparent) 0 130px, transparent 131px); }
+.sx-w-education .kt-b .kt-label { background: var(--k-ink); color: var(--k-bg2); }
+.sx-w-education.cx-root .cx-s--b { background-image: radial-gradient(circle at 96% 12%, color-mix(in srgb, var(--brand) 18%, transparent) 0 70px, transparent 71px); }
+.sx-w-education.cx-root .cx-s--a { background-image: radial-gradient(circle at 4% 90%, color-mix(in srgb, #ffc233 28%, transparent) 0 80px, transparent 81px); }
+
+/* Despachos (comercial): sobrio, sin sello */
+.sx-w-professional.cx-root .cx-no::after { content: none; }
+.sx-w-professional.cx-root .cx-no { font-family: var(--newsreader); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 18px; font-weight: 500; color: var(--k-gold); }
+.sx-w-professional.cx-root .cx-card-no { color: var(--k-gold); font-family: var(--newsreader); }
+.sx-w-professional.cx-root .cx-tick { background: transparent; color: var(--k-gold); border: 1px solid var(--k-gold); border-radius: 50%; }
+.sx-w-professional.cx-root .cx-card h3, .sx-w-professional.cx-root .cx-pkg-name, .sx-w-professional.cx-root .cx-faq dt, .sx-w-professional.cx-root .cx-phase h3 { text-transform: none; font-family: var(--newsreader); font-weight: 560; }
+.sx-w-professional.cx-root .cx-prose, .sx-w-professional.cx-root .cx-faq dd, .sx-w-professional.cx-root .cx-card p, .sx-w-professional.cx-root .cx-phase p { font-family: var(--hanken); }
+.sx-w-professional.cx-root .cx-deco { background: none; }
+
+/* Industria (comercial): rotulación condensada */
+.sx-w-industrial.cx-root .cx-h { font-size: clamp(28px, 3vw, 46px); line-height: .92; font-weight: 750; }
+.sx-w-industrial.cx-root .cx-in--price .cx-h { font-size: clamp(40px, 5.4vw, 84px); }
+.sx-w-industrial.cx-root .cx-lead { font-family: var(--hanken); text-transform: none; font-weight: 700; letter-spacing: -.025em; }
+.sx-w-industrial.cx-root .cx-card h3, .sx-w-industrial.cx-root .cx-pkg-name, .sx-w-industrial.cx-root .cx-faq dt, .sx-w-industrial.cx-root .cx-phase h3 { font-family: var(--hanken); font-weight: 700; letter-spacing: -.015em; }
+.sx-w-industrial.cx-root .cx-card-no, .sx-w-industrial.cx-root .cx-price-v { font-family: var(--shoulders); font-weight: 800; }
+.sx-w-industrial.cx-root .cx-no { font-family: var(--mono); }
+
+/* Aurora (comercial): letra ancha y ligera */
+.sx-w-aurora.cx-root .cx-h { font-size: clamp(18px, 1.9vw, 28px); font-weight: 300; }
+.sx-w-aurora.cx-root .cx-in--price .cx-h { font-size: clamp(26px, 3.4vw, 52px); }
+.sx-w-aurora.cx-root .cx-lead { font-size: clamp(22px, 2.9vw, 46px); font-weight: 300; line-height: 1.16; }
+.sx-w-aurora.cx-root .cx-card h3, .sx-w-aurora.cx-root .cx-pkg-name, .sx-w-aurora.cx-root .cx-faq dt, .sx-w-aurora.cx-root .cx-phase h3 { font-size: clamp(15px, 1.3vw, 19px); font-weight: 400; }
+.sx-w-aurora.cx-root .cx-price-v { font-size: clamp(20px, 2vw, 30px); font-weight: 300; }

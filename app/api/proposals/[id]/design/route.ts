@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { isThemeId } from '@/lib/themes'
-import { isWorld } from '@/lib/art'
+import { isDesignChoice } from '@/lib/art'
 
 // Diseño de la propuesta que verá el cliente: formato (por industria / diapositivas / documento), estilo por industria, variante, tema y movimiento.
 // theme / world = null → «Automático».
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     patch.design_format = body.format
   }
   if ('world' in body) {
-    if (body.world !== null && !isWorld(body.world)) return NextResponse.json({ error: 'Estilo no válido' }, { status: 400 })
+    if (body.world !== null && !isDesignChoice(body.world)) return NextResponse.json({ error: 'Estilo no válido' }, { status: 400 })
     patch.design_world = body.world as string | null
   }
   if ('seed' in body) {

@@ -18,7 +18,7 @@ export const WORLD_LABEL: Record<World, string> = {
   retail: 'Calzado y moda',
   hospitality: 'Restaurantes y hospitalidad',
   construction: 'Construcción e inmobiliario',
-  health: 'Salud y clínicas',
+  health: 'Medicina y clínicas',
   tech: 'Tecnología y software',
   education: 'Educación y formación',
   professional: 'Despachos y consultoría',
@@ -39,6 +39,14 @@ export interface ArtDirection {
   seed: string
   /** Solo mundo salud: dibuja la muela si el sector es dental; en cualquier otra especialidad, un símbolo médico neutro. */
   dental?: boolean
+}
+
+/** Lo que la persona puede elegir en el selector: cualquier mundo, más «dental» (el mundo de salud con la muela en la portada). */
+export type DesignChoice = World | 'dental'
+export const SECTOR_CHOICES: DesignChoice[] = SECTOR_WORLDS.flatMap(w => (w === 'health' ? [w, 'dental' as const] : [w]))
+export const choiceLabel = (c: DesignChoice): string => (c === 'dental' ? 'Dentistas y odontología' : WORLD_LABEL[c])
+export function isDesignChoice(v: unknown): v is DesignChoice {
+  return v === 'dental' || isWorld(v)
 }
 
 export function isWorld(v: unknown): v is World {
@@ -117,7 +125,9 @@ export function resolveArt(o: { id: string; basis?: string | null; prospect: Par
   const subject = o.basis === 'self' ? o.sender : o.prospect
   const seed = o.seed && /^[a-z0-9]{1,16}$/i.test(o.seed) ? o.seed : o.id.replace(/-/g, '').slice(0, 8)
   // Sin pista clara de industria se usa uno de los diseños neutros (siempre el mismo para la misma propuesta).
+  if (o.world === 'dental') return { world: 'health', seed, dental: true }
   const world: World = isWorld(o.world) ? o.world : classifyWorld(subject.industry, subject.company, hostOf(subject.website)) ?? NEUTRAL_WORLDS[hash32(seed + o.id) % NEUTRAL_WORLDS.length]
-  const dental = world === 'health' && DENTAL.test([subject.industry, subject.company, hostOf(subject.website)].filter(Boolean).join(' '))
+  // «Medicina y clínicas» elegido a mano nunca lleva muela; en automático se dibuja solo si el sector es dental.
+  const dental = world === 'health' && o.world !== 'health' && DENTAL.test([subject.industry, subject.company, hostOf(subject.website)].filter(Boolean).join(' '))
   return dental ? { world, seed, dental } : { world, seed }
 }

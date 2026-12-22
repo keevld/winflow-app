@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import CountUp from '../CountUp'
 import { LogoMark, Words, d, inline, longDate, pad, splitValue, type Ctx, type Style, type WorldDef } from '../parts'
 import { makeRng, type World } from '@/lib/art'
+import { hyphenateEs } from '@/lib/hyphen-es'
 import './kit.css'
 
 // KIT DE MUNDOS — una sola estructura (portada, frase, texto, dúo, tarjetas, cifras, cierre) con variantes de composición,
@@ -26,6 +27,8 @@ export interface KitCfg {
   closeTone: 'light' | 'dark'
   /** Etiqueta numerada de cada sección («01», «§ 01», «KM 03»…). */
   label: (i: number) => string
+  /** Corta las palabras largas por sílabas (títulos enormes). */
+  hyphen?: boolean
   /** Texto pequeño sobre la portada («Propuesta»). */
   kicker?: string
   /** Gráficos generados; `where` dice en qué lugar se pintan. */
@@ -34,6 +37,7 @@ export interface KitCfg {
 
 export function makeKitWorld(cfg: KitCfg): WorldDef {
   const tone = (i: number) => (i % 2 ? 'kt-a' : 'kt-b')
+  const hy = (t: string) => (cfg.hyphen ? hyphenateEs(t) : t)
 
   function Cover({ c }: { c: Ctx }) {
     const { p, forWhom } = c
@@ -49,7 +53,7 @@ export function makeKitWorld(cfg: KitCfg): WorldDef {
             {cfg.kicker && <span className="kt-kicker">{cfg.kicker}</span>}
           </div>
           <div className="kt-cover-main">
-            <h1 className={`kt-title${forWhom.length > 16 ? ' kt-title--long' : forWhom.length <= 7 ? ' kt-title--short' : ''}`}><Words text={forWhom} /></h1>
+            <h1 className={`kt-title${forWhom.length > 16 ? ' kt-title--long' : forWhom.length <= 7 ? ' kt-title--short' : ''}`}><Words text={hy(forWhom)} /></h1>
             {p.product && <p className="kt-product sx-r" style={d(6)}>{p.product}</p>}
           </div>
           <dl className="kt-meta sx-r" style={d(8)}>
@@ -88,7 +92,7 @@ export function makeKitWorld(cfg: KitCfg): WorldDef {
             <div className={`sx-in kt-text kt-text--${cfg.text}${s.headline ? '' : ' kt-text--nohead'}`}>
               <header className="kt-text-head">
                 <Label i={i} />
-                {s.headline && <h2 className={`kt-h${s.headline.length > 100 ? ' is-long' : ''}`}><Words text={s.headline} /></h2>}
+                {s.headline && <h2 className={`kt-h${s.headline.length > 100 ? ' is-long' : ''}`}><Words text={hy(s.headline)} /></h2>}
               </header>
               <div className="kt-body sx-r" style={d(3)}><p>{inline(s.body)}</p></div>
             </div>
@@ -114,7 +118,7 @@ export function makeKitWorld(cfg: KitCfg): WorldDef {
             <div className={`sx-in kt-cards kt-cards--${cfg.cards}`}>
               <header className="kt-cards-head">
                 <Label i={i} />
-                {s.heading && <h2 className="kt-h kt-h--sm"><Words text={s.heading} /></h2>}
+                {s.heading && <h2 className="kt-h kt-h--sm"><Words text={hy(s.heading)} /></h2>}
               </header>
               <ol className="kt-list">
                 {s.items.map((it, j) => (
