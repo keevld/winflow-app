@@ -443,3 +443,27 @@
 .sx-w-professional .kt-cover--bottom .kt-cover-main { order: 2; align-self: flex-start; margin: auto 0; padding-left: clamp(18px, 2.4vw, 36px); border-left: 2px solid var(--k-gold); }
 .sx-w-professional .kt-top .kt-kicker { font-family: var(--newsreader); font-style: italic; font-size: 18px; letter-spacing: 0; text-transform: none; }
 .sx-w-professional .kt-product { font-family: var(--newsreader); font-style: italic; font-size: clamp(20px, 1.8vw, 28px); opacity: .85; }
+
+/* Aurora: tipografía más grande (la Unbounded ligera se leía chica) */
+.sx-w-aurora .kt-title { font-size: clamp(54px, 8.6vw, 148px); max-width: 13ch; line-height: 1; }
+.sx-w-aurora .kt-product { font-size: clamp(19px, 1.7vw, 26px); }
+.sx-w-aurora .kt-statement { font-size: clamp(30px, 4.3vw, 72px); font-weight: 300; line-height: 1.12; }
+.sx-w-aurora .kt-statement.is-long { font-size: clamp(26px, 3.2vw, 52px); }
+.sx-w-aurora .kt-h { font-size: clamp(28px, 3.3vw, 54px); font-weight: 300; }
+.sx-w-aurora .kt-h3 { font-size: clamp(19px, 1.8vw, 27px); font-weight: 400; }
+.sx-w-aurora .kt-body { font-size: clamp(18px, 1.55vw, 23px); }
+.sx-w-aurora .kt-p { font-size: clamp(16px, 1.3vw, 20px); }
+.sx-w-aurora .kt-fig-v { font-size: clamp(46px, 6.4vw, 104px); }
+.sx-w-aurora .kt-fig-l { font-size: 17px; }
+.sx-w-aurora .kt-meta dd { font-size: clamp(16px, 1.35vw, 20px); }
+.sx-w-aurora .kt .kt-meta dt, .sx-w-aurora .kt-meta dt { font-size: 14px; }
+.sx-w-aurora .kt-kicker { font-size: 14px; padding: 7px 16px; }
+.sx-w-aurora .kt-label { font-size: 18px; }
+.sx-w-aurora.cx-root .cx-h { font-size: clamp(24px, 2.6vw, 42px); }
+.sx-w-aurora.cx-root .cx-in--price .cx-h { font-size: clamp(30px, 4vw, 62px); }
+.sx-w-aurora.cx-root .cx-lead { font-size: clamp(28px, 3.8vw, 62px); }
+.sx-w-aurora.cx-root .cx-card h3, .sx-w-aurora.cx-root .cx-pkg-name, .sx-w-aurora.cx-root .cx-faq dt, .sx-w-aurora.cx-root .cx-phase h3 { font-size: clamp(18px, 1.6vw, 24px); }
+.sx-w-aurora.cx-root .cx-price-v { font-size: clamp(26px, 2.6vw, 40px); }
+.sx-w-aurora.cx-root .cx-prose { font-size: clamp(18px, 1.5vw, 22px); }
+.sx-w-aurora.cx-root .cx-card p, .sx-w-aurora.cx-root .cx-phase p { font-size: clamp(16px, 1.25vw, 19px); }
+.sx-w-aurora.cx-root .cx-faq dd { font-size: 17px; }
