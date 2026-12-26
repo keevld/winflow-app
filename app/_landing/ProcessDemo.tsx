@@ -188,8 +188,22 @@ function Scene({ step }: { step: string }) {
       return (
         <div className="wd-scene">
           <p className="wd-h">Enviada a Mariana</p>
-          <In d={200} className="wd-link"><i />winflowapp.com/p/casa-olmo<span>Enlace + PDF</span></In>
-          <In d={1100} className="wd-event"><i className="wd-eye" /><div><b>Mariana abrió la propuesta</b><span>Hace 5 min · 2 aperturas</span></div></In>
+          <div className="wd-send">
+            <div className="wd-send-info">
+              <In d={200} className="wd-link"><i /><u>winflowapp.com/p/casa-olmo</u><span>Enlace + PDF</span></In>
+              <In d={1100} className="wd-event"><i className="wd-eye" /><div><b>Mariana abrió la propuesta</b><span>Hace 5 min · 2 aperturas</span></div></In>
+            </div>
+            <In d={400} className="wd-sent">
+              <div className="wd-sent-cover">
+                <small>Estudio Brújula</small>
+                <b>Propuesta para Casa Olmo</b>
+              </div>
+              <div className="wd-sent-body">
+                <i style={{ width: '82%' }} />
+                <span>Aceptar propuesta</span>
+              </div>
+            </In>
+          </div>
           <In d={1900} className="wd-l-row"><p className="wd-l">Seguimientos automáticos</p><span className="wd-badge">Ritmo ajustado al sector</span></In>
           <ul className="wd-tl">
             <In d={2100} as="li" className="done"><b>Día 3</b><span>Enviado · Pregunta si pudo revisar la propuesta</span></In>

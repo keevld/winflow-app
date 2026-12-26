@@ -570,3 +570,28 @@ html { scroll-behavior: smooth; }
 /* Ejemplo de opciones sin cifras: lo que se ve es qué elige el cliente, no un precio de Winflow. */
 .lp-opts b { font-family: var(--display); font-size: 16px; line-height: 1.25; font-weight: 600; margin-top: 2px; }
 .lp-opts > div > small { line-height: 1.4; margin-top: 2px; }
+
+/* Paso 6: la propuesta enviada, a la derecha del enlace y de la apertura. */
+.wd-send { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 14px; align-items: start; }
+.wd-send-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.wd-event > div { min-width: 0; }
+.wd-link u { text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-sent { border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 28px -16px rgba(15, 42, 55, 0.45); }
+.wd-sent-cover { background: var(--navy); color: #fff; padding: 10px 12px 11px; display: grid; gap: 4px; }
+.wd-sent-cover small { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--peach); }
+.wd-sent-cover b { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 15px; line-height: 1.2; }
+.wd-sent-body { padding: 10px 12px 11px; display: grid; gap: 6px; }
+.wd-sent-body i { display: block; height: 5px; border-radius: 3px; background: #e6e2d8; }
+.wd-sent-body span { justify-self: start; margin-top: 2px; font-size: 10.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--navy); color: #fff; }
+@media (max-width: 560px) {
+  .wd-send { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; }
+  .wd-link { padding: 9px 11px; font-size: 12.5px; }
+  .wd-link span { display: none; }
+  .wd-event { padding: 9px 10px; gap: 9px; }
+  .wd-eye { width: 28px; height: 28px; background-size: 16px; }
+  .wd-event b { font-size: 12.5px; }
+  .wd-event span { font-size: 11.5px; }
+  .wd-sent-cover b { font-size: 12.5px; }
+  .wd-sent-cover small { letter-spacing: 0.02em; }
+  .wd-sent-body span { font-size: 9.5px; padding: 4px 9px; }
+}
