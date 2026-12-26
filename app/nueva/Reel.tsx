@@ -35,7 +35,6 @@ export default function Reel() {
   const [playing, setPlaying] = useState(true)
   const [inView, setInView] = useState(false)
   const [reduced, setReduced] = useState(false)
-  const [hover, setHover] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -51,8 +50,7 @@ export default function Reel() {
     }
   }, [])
 
-  // Mientras el cursor está sobre la imagen no avanza solo.
-  const running = playing && inView && !reduced && !hover
+  const running = playing && inView && !reduced
 
   useEffect(() => {
     if (!running) return
@@ -68,7 +66,7 @@ export default function Reel() {
 
   return (
     <div className="rl" ref={root}>
-      <div className="rl-stage" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+      <div className="rl-stage">
         {STYLES.map((s, n) => {
           const d = (n - i + STYLES.length) % STYLES.length
           const pos = d === 0 ? 'now' : d === 1 ? 'next' : d === STYLES.length - 1 ? 'prev' : 'far'

@@ -223,7 +223,6 @@ function Ctrl({ onPrev, onNext, onToggle, paused, label }: { onPrev: () => void;
 export default function ProcessDemo() {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [hover, setHover] = useState(false)
   const [visible, setVisible] = useState(false)
   const [reduced, setReduced] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -248,8 +247,7 @@ export default function ProcessDemo() {
     return () => io.disconnect()
   }, [])
 
-  // Mientras el cursor está sobre la imagen no avanza solo, para que se pueda usar con calma.
-  const playing = visible && !paused && !reduced && !hover
+  const playing = visible && !paused && !reduced
   useEffect(() => {
     if (!playing) return
     const t = setTimeout(() => setI(v => (v + 1) % STEPS.length), STEP_MS)
@@ -293,7 +291,7 @@ export default function ProcessDemo() {
               </button>
             )}
           </div>
-          <div className="wd-view" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+          <div className="wd-view">
             <div className="wd-screen" key={step.key}>
               <Scene step={step.key} />
             </div>
