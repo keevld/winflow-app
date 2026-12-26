@@ -202,10 +202,10 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <div className="lp-feature-visual" aria-hidden="true">
               <FlowField count={13} tone="dark" className="fv-waves" seed={4.1} speed={0.8}/>
               <div className="lp-mini">
-                <p className="lp-mini-h">Opciones de inversión</p>
+                <p className="lp-mini-h">Casa Olmo elige su plan</p>
                 <div className="lp-opts">
-                  <div><span>Esencial</span><b>$9,500<small>/mes</small></b></div>
-                  <div className="rec"><em>Recomendada</em><span>Crecimiento</span><b>$17,500<small>/mes</small></b><small>+ $14,500 una sola vez</small></div>
+                  <div><span>Esencial</span><b>Redes sociales</b><small>Calendario y reporte mensual</small></div>
+                  <div className="rec"><em>Recomendada</em><span>Crecimiento</span><b>Redes y campañas</b><small>Más sitio web, una sola vez</small></div>
                 </div>
                 <div className="lp-mock-actions"><span className="p">Aceptar propuesta</span><span>Descargar PDF</span></div>
               </div>

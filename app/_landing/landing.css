@@ -566,3 +566,7 @@ html { scroll-behavior: smooth; }
   .mc-play { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mc-b { transition: none; } }
+
+/* Ejemplo de opciones sin cifras: lo que se ve es qué elige el cliente, no un precio de Winflow. */
+.lp-opts b { font-family: var(--display); font-size: 16px; line-height: 1.25; font-weight: 600; margin-top: 2px; }
+.lp-opts > div > small { line-height: 1.4; margin-top: 2px; }
