@@ -4,7 +4,8 @@
 import { useEffect, useState } from 'react'
 
 // Barra fija: transparente sobre el azul del arranque; marfil en las secciones claras.
-export default function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
+export default function Nav({ loggedIn = false, lang = 'es' }: { loggedIn?: boolean; lang?: 'es' | 'en' }) {
+  const en = lang === 'en'
   const [tone, setTone] = useState<'dark' | 'light'>('dark')
 
   useEffect(() => {
@@ -31,20 +32,25 @@ export default function Nav({ loggedIn = false }: { loggedIn?: boolean }) {
   return (
     <header className="nv2" data-tone={tone}>
       <div className="nv2-in">
-        <a className="nv2-logo" href="#inicio" aria-label="Winflow, inicio">
+        <a className="nv2-logo" href="#inicio" aria-label={en ? 'Winflow, home' : 'Winflow, inicio'}>
           <img className="nv2-mark nv2-on-dark" src="/brand/winflow-mark-light.png" alt="" width={374} height={188} />
           <img className="nv2-mark nv2-on-light" src="/brand/winflow-mark.png" alt="" width={374} height={188} />
           <img className="nv2-word nv2-on-dark" src="/brand/winflow-word-light.png" alt="" width={582} height={114} />
           <img className="nv2-word nv2-on-light" src="/brand/winflow-word-dark.png" alt="" width={582} height={114} />
         </a>
-        <nav aria-label="Principal">
-          <a href="#como">Cómo funciona</a>
-          <a href="#estilos">Estilos</a>
-          <a href="#producto">Producto</a>
-          <a href="#piloto">Piloto fundador</a>
-          <a href="#preguntas">Preguntas</a>
-          <a className="nv2-login" href={loggedIn ? '/panel' : '/login'}>{loggedIn ? 'Ir a mi panel' : 'Entrar'}</a>
-          <a className="lp-btn lp-btn-primary lp-btn-small nv2-cta" href="#solicitar">Solicitar piloto</a>
+        <nav aria-label={en ? 'Main' : 'Principal'}>
+          <a href="#como">{en ? 'How it works' : 'Cómo funciona'}</a>
+          <a href="#estilos">{en ? 'Styles' : 'Estilos'}</a>
+          <a href="#producto">{en ? 'Product' : 'Producto'}</a>
+          <a href="#piloto">{en ? 'Founding pilot' : 'Piloto fundador'}</a>
+          <a href="#preguntas">{en ? 'FAQ' : 'Preguntas'}</a>
+          <span className="nv2-lang" role="group" aria-label={en ? 'Language' : 'Idioma'}>
+            <a className="nv2-lang-a" href="/" hrefLang="es-MX" lang="es" aria-current={en ? undefined : 'true'}>ES</a>
+            <i aria-hidden="true">|</i>
+            <a className="nv2-lang-a" href="/en" hrefLang="en" lang="en" aria-current={en ? 'true' : undefined}>EN</a>
+          </span>
+          <a className="nv2-login" href={loggedIn ? '/panel' : '/login'}>{loggedIn ? (en ? 'Go to my dashboard' : 'Ir a mi panel') : en ? 'Log in' : 'Entrar'}</a>
+          <a className="lp-btn lp-btn-primary lp-btn-small nv2-cta" href="#solicitar">{en ? 'Request pilot' : 'Solicitar piloto'}</a>
         </nav>
       </div>
     </header>

@@ -34,6 +34,7 @@ export async function middleware(request: NextRequest) {
   // Public routes — no auth required
   const isPublic =
     pathname === '/' ||
+    pathname === '/en' || // landing en inglés
     pathname === '/privacidad' ||
     pathname === '/nueva' || // redirige a «/» (antes era la vista previa)
     pathname.startsWith('/login') ||

@@ -5,6 +5,7 @@ import { outfit } from './_landing/font'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.winflowapp.com'),
+  alternates: { canonical: '/', languages: { 'es-MX': '/', en: '/en' } },
   title: 'Winflow: propuestas con la voz de tu empresa y seguimiento automático',
   description:
     'Winflow aprende cómo habla tu empresa y convierte la nota de tu llamada en una propuesta personalizada, con afirmaciones verificadas, página propia y seguimiento automático. Piloto fundador para negocios en LATAM.',

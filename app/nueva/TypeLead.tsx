@@ -17,7 +17,18 @@ const LINES: Seg[][] = [
   [{ t: 'Después le da ' }, { t: 'seguimiento por ti.', em: true }],
 ]
 
-const FULL = LINES.map(l => l.map(s => s.t).join('')).join(' ')
+const LINES_EN: Seg[][] = [
+  [
+    { t: 'Winflow learns ' },
+    { t: 'how your company talks', em: true },
+    { t: ' and turns what your client told you into ' },
+    { t: 'a proposal made for them,', em: true },
+    { t: ' with your brand and clear prices.' },
+  ],
+  [{ t: 'Then it ' }, { t: 'follows up for you.', em: true }],
+]
+
+const full = (lines: Seg[][]) => lines.map(l => l.map(s => s.t).join('')).join(' ')
 
 const STEP = 13 // ms por letra
 const jitter = (n: number) => ((n * 37) % 5) * 4 // un poco de irregularidad, siempre la misma
@@ -25,7 +36,7 @@ const jitter = (n: number) => ((n * 37) % 5) * 4 // un poco de irregularidad, si
 type Out = { ch: string; at: number; gap: number; last?: boolean }
 type Chunk = { em: boolean; chars: Out[]; end: number }
 
-function plan(): { lines: Chunk[][] } {
+function plan(LINES: Seg[][]): { lines: Chunk[][] } {
   let t = 0
   let n = 0
   const lines: Chunk[][] = []
@@ -52,14 +63,17 @@ function plan(): { lines: Chunk[][] } {
   return { lines }
 }
 
-const PLAN = plan()
+const PLAN = plan(LINES)
+const PLAN_EN = plan(LINES_EN)
 
-export default function TypeLead() {
+export default function TypeLead({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  const PLAN_X = lang === 'en' ? PLAN_EN : PLAN
+  const FULL = full(lang === 'en' ? LINES_EN : LINES)
   return (
     <p className="lp-lead lp-type">
       <span className="lead-sr">{FULL}</span>
       <span aria-hidden="true">
-        {PLAN.lines.map((chunks, li) => (
+        {PLAN_X.lines.map((chunks, li) => (
           <span key={li} className={li ? 'lead-2' : 'lead-1'}>
             {chunks.map((c, ci) => {
               const chars = c.chars.map((o, k) => (

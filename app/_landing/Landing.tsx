@@ -90,26 +90,28 @@ export function SiteNav({ simple = false, loggedIn = false }: { simple?: boolean
   )
 }
 
-export function SiteFooter({ loggedIn = false }: { loggedIn?: boolean }) {
+export function SiteFooter({ loggedIn = false, lang = 'es' }: { loggedIn?: boolean; lang?: 'es' | 'en' }) {
+  const en = lang === 'en'
+  const base = en ? '/en' : '/'
   return (
     <footer className="lp-footer">
       <div className="lp-footer-in">
         <div className="lp-footer-brand">
           <Logo light />
-          <p>Propuestas con la voz de tu agencia y seguimiento automático, para cerrar más rápido.</p>
+          <p>{en ? 'Proposals in your agency’s voice, with automatic follow-up, so you close faster.' : 'Propuestas con la voz de tu agencia y seguimiento automático, para cerrar más rápido.'}</p>
         </div>
         <div className="lp-footer-cols">
           <div>
-            <p className="lp-footer-h">Producto</p>
-            <a href="/#como">Cómo funciona</a>
-            <a href="/#piloto">Piloto fundador</a>
-            <a href="/#solicitar">Solicitar piloto</a>
+            <p className="lp-footer-h">{en ? 'Product' : 'Producto'}</p>
+            <a href={`${base}#como`}>{en ? 'How it works' : 'Cómo funciona'}</a>
+            <a href={`${base}#piloto`}>{en ? 'Founding pilot' : 'Piloto fundador'}</a>
+            <a href={`${base}#solicitar`}>{en ? 'Request pilot' : 'Solicitar piloto'}</a>
           </div>
           <div>
-            <p className="lp-footer-h">Contacto</p>
+            <p className="lp-footer-h">{en ? 'Contact' : 'Contacto'}</p>
             <a href="mailto:hola@winflowapp.com">hola@winflowapp.com</a>
-            <a href="/privacidad">Aviso de privacidad</a>
-            <a href={loggedIn ? '/panel' : '/login'}>{loggedIn ? 'Ir a mi panel' : 'Entrar a mi cuenta'}</a>
+            <a href="/privacidad">{en ? 'Privacy notice (Spanish)' : 'Aviso de privacidad'}</a>
+            <a href={loggedIn ? '/panel' : '/login'}>{loggedIn ? (en ? 'Go to my dashboard' : 'Ir a mi panel') : en ? 'Log in' : 'Entrar a mi cuenta'}</a>
           </div>
         </div>
       </div>
