@@ -17,7 +17,7 @@ const STEPS: Step[] = [
   {
     key: 'empresa',
     title: 'Llenas los datos de tu empresa',
-    text: 'Logo, colores, servicios, precios y casos de éxito. Lo haces una sola vez.',
+    text: 'Logo, colores, servicios y casos de éxito. Lo haces una sola vez.',
   },
   {
     key: 'voz',
@@ -32,8 +32,7 @@ const STEPS: Step[] = [
   {
     key: 'llamada',
     title: 'Tienes tu llamada o videollamada',
-    text: 'Muy pronto: conectas Zoom, Meet o Teams y la propuesta se redacta sola al colgar, sin que subas nada. Hoy pegas tus notas o la transcripción.',
-    soon: true,
+    text: 'Pegas el enlace de tu reunión de Zoom, Meet o Teams y un bot, con aviso a los participantes, la transcribe. La propuesta se arma con lo que se dijo, sin que subas nada. Para llamadas por teléfono, pegas tus notas.',
   },
   {
     key: 'redacta',
@@ -86,11 +85,11 @@ function Scene({ step }: { step: string }) {
             <In d={2200} className="wd-pop" as="span"><i style={{ background: '#f4efe6' }} /></In>
             <In d={2350} className="wd-pop" as="span"><i style={{ background: '#2b2b2b' }} /></In>
           </div>
-          <In d={2700} as="p" className="wd-l">Servicios y precios</In>
+          <In d={2700} as="p" className="wd-l">Tus servicios</In>
           <ul className="wd-list">
-            <In d={2900} as="li"><span>Redes sociales</span><b>desde $9,500/mes</b></In>
-            <In d={3150} as="li"><span>Campañas de anuncios</span><b>desde $6,000/mes</b></In>
-            <In d={3400} as="li"><span>Sitio web</span><b>$14,500 una vez</b></In>
+            <In d={2900} as="li"><span>Redes sociales</span><b>12 publicaciones al mes</b></In>
+            <In d={3150} as="li"><span>Campañas de anuncios</span><b>3 campañas activas</b></In>
+            <In d={3400} as="li"><span>Sitio web</span><b>Una sola vez</b></In>
           </ul>
           <In d={4000} className="wd-toast"><i className="wd-ok" />Perfil guardado. Solo se hace una vez.</In>
         </div>
@@ -137,7 +136,7 @@ function Scene({ step }: { step: string }) {
             <div className="wd-call-top">
               <i className="wd-rec" />
               <b>Videollamada con Mariana</b>
-              <em>Próximamente</em>
+              <em>Grabando</em>
             </div>
             <div className="wd-wave">
               {Array.from({ length: 28 }, (_, k) => (
@@ -149,11 +148,11 @@ function Scene({ step }: { step: string }) {
           <div className="wd-flow">
             <In d={1300} as="span">Cuelgas</In>
             <In d={1700} as="span" className="wd-arrow">→</In>
-            <In d={1900} as="span">Winflow toma los datos</In>
+            <In d={1900} as="span">Winflow transcribe</In>
             <In d={2300} as="span" className="wd-arrow">→</In>
             <In d={2500} as="span" className="wd-flow-end">Propuesta redactada, sin subir nada</In>
           </div>
-          <In d={3100} as="p" className="wd-l">Mientras llega: hoy pegas tus notas o la transcripción</In>
+          <In d={3100} as="p" className="wd-l">Si fue por teléfono: pegas tus notas o la transcripción</In>
           <In d={3200} className="wd-notes">
             <p><Type d={3500}>Quieren más reservas de lunes a jueves.</Type></p>
             <p><Type d={4500}>Decide Mariana, esta quincena.</Type></p>

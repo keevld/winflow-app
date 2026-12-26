@@ -595,3 +595,7 @@ html { scroll-behavior: smooth; }
   .wd-sent-cover small { letter-spacing: 0.02em; }
   .wd-sent-body span { font-size: 9.5px; padding: 4px 9px; }
 }
+
+/* Conexiones de videollamada: ya disponibles (borde sólido y color de «listo» en vez del punteado de «próximamente»). */
+.lp-conns.is-live div { border: 1.5px solid #cfe3da; background: #f5faf7; }
+.lp-conns.is-live em { color: #23705a; }

@@ -232,21 +232,21 @@ export default function NuevaEn({ loggedIn = false }: { loggedIn?: boolean }) {
 
           <div className="lp-feature">
             <div className="lp-feature-copy">
-              <h3>Your calls and video calls, connected <span className="lp-soon-tag">Coming soon</span></h3>
+              <h3>Your video calls, connected</h3>
               <p>
-                That is where we are heading: Winflow takes the data straight from your Zoom, Meet or Teams call, and the proposal is ready when you hang up. Today you can already paste your notes or the transcript and get the same result. Tell us in the form how you record your calls and we will prioritize accordingly.
+                Paste your Zoom, Google Meet or Microsoft Teams meeting link and a bot joins the video call, with notice to the participants, and transcribes it. Winflow builds the proposal from what was said, with nothing to download or upload. For phone calls, you still paste your notes or the transcript.
               </p>
             </div>
             <div className="lp-feature-visual" aria-hidden="true">
               <FlowField count={13} tone="dark" className="fv-waves" seed={1.1} speed={0.8}/>
               <div className="lp-mini">
                 <p className="lp-mini-h">From the call to the proposal</p>
-                <div className="lp-conns">
-                  <div><b>Zoom</b><em>Coming soon</em></div>
-                  <div><b>Google Meet</b><em>Coming soon</em></div>
-                  <div><b>Teams</b><em>Coming soon</em></div>
+                <div className="lp-conns is-live">
+                  <div><b>Zoom</b><em>Available</em></div>
+                  <div><b>Google Meet</b><em>Available</em></div>
+                  <div><b>Teams</b><em>Available</em></div>
                 </div>
-                <div className="lp-conn-now"><span className="lp-badge ok">Available today</span><b>Pasted notes or transcript</b></div>
+                <div className="lp-conn-now"><span className="lp-badge ok">By phone</span><b>Pasted notes or transcript</b></div>
               </div>
             </div>
           </div>
@@ -322,7 +322,7 @@ export default function NuevaEn({ loggedIn = false }: { loggedIn?: boolean }) {
             <details>
               <summary>Does it connect to my calls or my CRM?</summary>
               <p>
-                Not yet. Today you enter the prospect’s details and paste your notes or the transcript. Connecting to calls and video calls is next on the list.
+                To your video calls, yes: Zoom, Google Meet and Microsoft Teams. A bot joins the meeting (you let the participants know and admit it from the waiting room) and transcribes it. To phone calls, no: there you paste your notes or the transcript. It does not connect to a CRM yet.
               </p>
             </details>
             <details>

@@ -44,13 +44,13 @@ export default function Nav({ loggedIn = false, lang = 'es' }: { loggedIn?: bool
           <a href="#producto">{en ? 'Product' : 'Producto'}</a>
           <a href="#piloto">{en ? 'Founding pilot' : 'Piloto fundador'}</a>
           <a href="#preguntas">{en ? 'FAQ' : 'Preguntas'}</a>
+          <a className="nv2-login" href={loggedIn ? '/panel' : '/login'}>{loggedIn ? (en ? 'Go to my dashboard' : 'Ir a mi panel') : en ? 'Log in' : 'Entrar'}</a>
+          <a className="lp-btn lp-btn-primary lp-btn-small nv2-cta" href="#solicitar">{en ? 'Request pilot' : 'Solicitar piloto'}</a>
           <span className="nv2-lang" role="group" aria-label={en ? 'Language' : 'Idioma'}>
             <a className="nv2-lang-a" href="/" hrefLang="es-MX" lang="es" aria-current={en ? undefined : 'true'}>ES</a>
             <i aria-hidden="true">|</i>
             <a className="nv2-lang-a" href="/en" hrefLang="en" lang="en" aria-current={en ? 'true' : undefined}>EN</a>
           </span>
-          <a className="nv2-login" href={loggedIn ? '/panel' : '/login'}>{loggedIn ? (en ? 'Go to my dashboard' : 'Ir a mi panel') : en ? 'Log in' : 'Entrar'}</a>
-          <a className="lp-btn lp-btn-primary lp-btn-small nv2-cta" href="#solicitar">{en ? 'Request pilot' : 'Solicitar piloto'}</a>
         </nav>
       </div>
     </header>

@@ -237,23 +237,23 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
 
           <div className="lp-feature">
             <div className="lp-feature-copy">
-              <h3>Tus llamadas y videollamadas, conectadas <span className="lp-soon-tag">Próximamente</span></h3>
+              <h3>Tus videollamadas, conectadas</h3>
               <p>
-                Hacia allá vamos: que Winflow tome los datos directo de tu llamada por Zoom, Meet o Teams, y la propuesta esté lista al
-                colgar. Hoy ya puedes pegar tus notas o la transcripción y obtener el mismo resultado. Cuéntanos en el formulario cómo
-                registras tus llamadas y lo priorizamos con eso.
+                Pega el enlace de tu reunión de Zoom, Google Meet o Microsoft Teams y un bot entra a la videollamada, con aviso a los
+                participantes, y la transcribe. Winflow arma la propuesta con lo que se dijo, sin que descargues ni subas nada. Para
+                llamadas por teléfono, sigues pegando tus notas o la transcripción.
               </p>
             </div>
             <div className="lp-feature-visual" aria-hidden="true">
               <FlowField count={13} tone="dark" className="fv-waves" seed={1.1} speed={0.8}/>
               <div className="lp-mini">
                 <p className="lp-mini-h">De la llamada a la propuesta</p>
-                <div className="lp-conns">
-                  <div><b>Zoom</b><em>Próximamente</em></div>
-                  <div><b>Google Meet</b><em>Próximamente</em></div>
-                  <div><b>Teams</b><em>Próximamente</em></div>
+                <div className="lp-conns is-live">
+                  <div><b>Zoom</b><em>Disponible</em></div>
+                  <div><b>Google Meet</b><em>Disponible</em></div>
+                  <div><b>Teams</b><em>Disponible</em></div>
                 </div>
-                <div className="lp-conn-now"><span className="lp-badge ok">Disponible hoy</span><b>Notas o transcripción pegadas</b></div>
+                <div className="lp-conn-now"><span className="lp-badge ok">Por teléfono</span><b>Notas o transcripción pegadas</b></div>
               </div>
             </div>
           </div>
@@ -334,8 +334,9 @@ export default function Nueva({ loggedIn = false }: { loggedIn?: boolean }) {
             <details>
               <summary>¿Se conecta con mis llamadas o mi CRM?</summary>
               <p>
-                Todavía no. Hoy capturas los datos del prospecto y pegas tus notas o la transcripción. La conexión con llamadas y
-                videollamadas es lo siguiente en la lista.
+                A tus videollamadas sí: Zoom, Google Meet y Microsoft Teams. Un bot entra a la reunión (tú avisas a los participantes y lo
+                admites desde la sala de espera) y la transcribe. A llamadas por teléfono no: ahí pegas tus notas o la transcripción.
+                Con un CRM todavía no se conecta.
               </p>
             </details>
           </div>
