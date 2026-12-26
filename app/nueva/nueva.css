@@ -329,3 +329,11 @@ html:is([data-intro='skip']) .h1-wave .w3, html:not([data-intro]) .h1-wave .w3 {
 .nv2 nav .nv2-lang a:not([aria-current='true']):hover { opacity: 1; }
 .nv2 .nv2-cta { white-space: nowrap; }
 @media (max-width: 560px) { .nv2 nav { gap: 12px; } .nv2-lang { font-size: 13px; gap: 5px; } .nv2 .nv2-cta { padding: 9px 14px; font-size: 14px; } }
+
+/* Con sesión iniciada: «Solicitar piloto» primero y «Mi panel» a su derecha, como botón secundario con fondo. */
+.nv2 .nv2-dash { white-space: nowrap; font-weight: 600; }
+.nv2[data-tone='dark'] .nv2-dash { background: rgba(255, 255, 255, 0.16); color: #fff !important; border-color: rgba(255, 255, 255, 0.28); }
+.nv2[data-tone='dark'] .nv2-dash:hover { background: rgba(255, 255, 255, 0.26); }
+.nv2[data-tone='light'] .nv2-dash { background: #cfdfe4; color: var(--navy-deep) !important; border-color: transparent; }
+.nv2[data-tone='light'] .nv2-dash:hover { background: #bfd3da; }
+@media (max-width: 560px) { .nv2 .nv2-cta-in { display: none; } .nv2 .nv2-dash { padding: 9px 14px; font-size: 14px; } }
