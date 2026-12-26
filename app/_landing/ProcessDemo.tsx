@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 // y también se puede recorrer con clics. Solo se detiene con el botón de pausa (no al pasar el cursor:
 // la sección ocupa casi toda la pantalla y el cursor suele quedar encima). Las pantallas son ilustrativas (empresa de ejemplo).
 
-const STEP_MS = 15000
+const STEP_MS = 13000
 // Las animaciones internas se alargan para llenar el tiempo de cada paso y que dé tiempo a leer.
 const SLOW = 2
 const ms = (v: number) => `${Math.round(v * SLOW)}ms`

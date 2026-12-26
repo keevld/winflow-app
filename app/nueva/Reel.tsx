@@ -10,7 +10,7 @@ const STYLES = [
   { key: 'clinica', name: 'Clínica Sonrisa Norte', tag: 'Salud y clínicas', text: 'Winflow lee que es una clínica dental y propone un diseño sereno: aqua, formas suaves y esquinas redondeadas.', alt: 'Propuesta de ejemplo para una clínica dental: portada luminosa en tonos aqua con una muela y tarjetas de esquinas redondeadas' },
 ]
 
-const MS = 5200
+const MS = 3200
 
 function Ctrl({ onPrev, onNext, onToggle, paused, label }: { onPrev: () => void; onNext: () => void; onToggle: () => void; paused: boolean; label: string }) {
   return (
